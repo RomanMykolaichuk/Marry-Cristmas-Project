@@ -1,0 +1,44 @@
+name: S1 environment verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install candidate dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check environment
+        run: python scripts/preflight.py
+      - name: Run foundation tests
+        run: python -m pytest -q
+      - name: Record resolved packages
+        run: python -m pip freeze > resolved.txt
+      - name: Verify resolved package set in fresh environment
+        shell: bash
+        run: |
+          python -m venv verification-venv
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            PY=verification-venv/Scripts/python.exe
+          else
+            PY=verification-venv/bin/python
+          fi
+          "$PY" -m pip install -r resolved.txt
+          "$PY" scripts/preflight.py
+          "$PY" -m pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-${{ matrix.os }}
+          path: resolved.txt

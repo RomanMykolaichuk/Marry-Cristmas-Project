@@ -1,0 +1,22 @@
+{
+  "revision": 2,
+  "status": "candidate; not yet accepted",
+  "python": "3.12",
+  "sdk": {
+    "package": "mcp",
+    "major": 2,
+    "candidate_version": "2.3.0",
+    "documentation": "https://py.sdk.modelcontextprotocol.io/",
+    "release": "https://pypi.org/project/mcp/2.3.0/"
+  },
+  "target_operating_systems": [
+    "Windows",
+    "Ubuntu"
+  ],
+  "transport": "stdio",
+  "core_model_required": false,
+  "core_paid_service_required": false,
+  "dependency_lock_status": "pending platform-specific resolution and clean-install verification",
+  "app_dependencies": "added and pinned in S3; model adapters in S4",
+  "release_commit": null
+}

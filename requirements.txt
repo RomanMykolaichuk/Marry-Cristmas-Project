@@ -1,0 +1,4 @@
+# S1 candidate direct dependencies; full platform-specific locks pending CI.
+# Model Context Protocol (MCP) Python software development kit (SDK), version 2.
+mcp==2.3.0
+pytest==8.4.2

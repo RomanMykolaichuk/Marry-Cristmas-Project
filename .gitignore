@@ -1,0 +1,23 @@
+# Local secrets and private records
+.env
+.env.*
+!.env.example
+private/
+readiness.local.csv
+*.pem
+*.key
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+# Generated files and logs
+logs/
+*.log
+evidence.local/
+.DS_Store
