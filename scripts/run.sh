@@ -6,7 +6,7 @@ if [[ "${1:-}" == "--setup" ]]; then
   if [[ ! -x .venv/bin/python ]]; then
     python3.12 -m venv .venv
   fi
-  .venv/bin/python -m pip install -r requirements.txt
+  .venv/bin/python -m pip install -r locks/ubuntu-py312.txt
 fi
 if [[ ! -x .venv/bin/python ]]; then
   echo "Run bash scripts/run.sh --setup first." >&2

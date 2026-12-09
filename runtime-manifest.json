@@ -1,6 +1,6 @@
 {
   "revision": 2,
-  "status": "candidate; not yet accepted",
+  "status": "S1 clean-install and import checks passed on GitHub-hosted Windows and Ubuntu; committed locks pending recheck",
   "python": "3.12",
   "sdk": {
     "package": "mcp",
@@ -16,7 +16,12 @@
   "transport": "stdio",
   "core_model_required": false,
   "core_paid_service_required": false,
-  "dependency_lock_status": "pending platform-specific resolution and clean-install verification",
+  "dependency_lock_status": "Reconstructed from complete second-install log in run 48305760534",
   "app_dependencies": "added and pinned in S3; model adapters in S4",
-  "release_commit": null
+  "release_commit": null,
+  "verified_foundation_commit": "d99c6d98897999351db58602b0cefd8a6076b9b5",
+  "lock_paths": [
+    "locks/windows-py312.txt",
+    "locks/ubuntu-py312.txt"
+  ]
 }

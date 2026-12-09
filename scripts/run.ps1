@@ -8,7 +8,7 @@ if ($Setup) {
         py -3.12 -m venv .venv
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
-    & $Python -m pip install -r requirements.txt
+    & $Python -m pip install -r locks/windows-py312.txt
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 if (-not (Test-Path $Python)) { throw "Run scripts/run.ps1 -Setup first." }

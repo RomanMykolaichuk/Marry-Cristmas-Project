@@ -27,7 +27,8 @@ jobs:
           else
             PY=.venv/bin/python
           fi
-          "$PY" -m pip install -r requirements.txt
+          if [ "$RUNNER_OS" = "Windows" ]; then LOCK=locks/windows-py312.txt; else LOCK=locks/ubuntu-py312.txt; fi
+          "$PY" -m pip install -r "$LOCK"
           "$PY" scripts/preflight.py
           "$PY" -m pytest -q tests/test_foundation.py
           "$PY" -m pip freeze > resolved.txt
