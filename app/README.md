@@ -1,3 +1,37 @@
-# Local web host
+# Local web client — S3
 
-Reserved for S3 and S4: real direct MCP client, FastAPI local interface and optional model adapters. Not implemented yet.
+A local FastAPI host connects the browser to the real Model Context Protocol (MCP) server using standard input/output (stdio). The browser never invokes Python or a language model directly. No simulation, cloud service or application programming interface (API) key is used.
+
+## Launch from the repository root
+
+Windows (PowerShell):
+```powershell
+.\scripts\run.ps1 -Setup
+.\scripts\start_web.ps1
+```
+If scripts are restricted, use the equivalent manual commands:
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r locks/windows-py312.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+Ubuntu:
+```bash
+bash scripts/run.sh --setup
+bash scripts/start_web.sh
+```
+Open http://127.0.0.1:8000 in a browser. Stop with Ctrl+C. Do not expose this educational host on a public network.
+
+## Workflow
+1. Discover tools (real tools/list).
+2. Choose a tool; inspect its discovered schema and enter parameters.
+3. Execute (real tools/call) and inspect the structured result.
+4. Read the execution trace: connection, discovery, call, status and elapsed time.
+5. Try an invalid group C, then a valid call again.
+
+Health reports web-host readiness only. Successful discovery verifies the MCP connection. Calls launch a fresh local session; the browser retains up to 20 traces in memory, not on disk. The result pane never displays a synthetic fallback. The current generated form supports the simple reference schema; complex nested schemas will require further UI work.
+
+## Endpoints
+GET /api/health, GET /api/tools, POST /api/tools/call (JSON object with name and arguments). Validation, timeout, unknown tool and connection errors are surfaced. Host and origin restrictions, bounded JSON bodies, no cross-origin permission and local-only binding reduce exposure. This is not a production authentication system.
+
+See [manual acceptance](../docs/instructor/s3.md).

@@ -1,6 +1,6 @@
 {
   "revision": 2,
-  "status": "S1 clean-install and import checks passed on GitHub-hosted Windows and Ubuntu; committed locks pending recheck",
+  "status": "S1 and S2 hosted verification passed; S3 web runtime pending acceptance",
   "python": "3.12",
   "sdk": {
     "package": "mcp",
@@ -16,12 +16,17 @@
   "transport": "stdio",
   "core_model_required": false,
   "core_paid_service_required": false,
-  "dependency_lock_status": "Reconstructed from complete second-install log in run 48305760534",
-  "app_dependencies": "added and pinned in S3; model adapters in S4",
+  "dependency_lock_status": "S1 locks passed; S3 adds candidate FastAPI and annotated-doc pins; pending recheck",
+  "app_dependencies": {
+    "fastapi": "0.165.2",
+    "uvicorn": "0.56.0",
+    "annotated_doc": "0.0.7"
+  },
   "release_commit": null,
   "verified_foundation_commit": "d99c6d98897999351db58602b0cefd8a6076b9b5",
   "lock_paths": [
     "locks/windows-py312.txt",
     "locks/ubuntu-py312.txt"
-  ]
+  ],
+  "verified_reference_commit": "5597001ac1fdee820ac1620722094799932e9aa0"
 }

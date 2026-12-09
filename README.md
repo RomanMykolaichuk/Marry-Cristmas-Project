@@ -20,8 +20,8 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S2
+## Current implementation: S3
 
-The automated S1 foundation passed on Windows and Ubuntu. See [S1 verification evidence](docs/instructor/evidence/s1.md) and [setup instructions](docs/instructor/s1.md). The committed platform locks are now used by the launch scripts.
+The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
-The [Academic Research Toolbox](reference/README.md) implements three real read-only MCP tools. The reference server and test client use the verified candidate MCP SDK 2.3.0; protocol acceptance is pending the automated S2 test run. See [S2 acceptance checklist](docs/instructor/s2.md) and [GitHub Actions](https://github.com/RomanMykolaichuk/Marry-Cristmas-Project/actions). The local web interface and model integration remain planned.
+From the repository root, install the updated locks using `bash scripts/run.sh --setup` (Ubuntu) or `.\\scripts\\run.ps1 -Setup` (Windows), then launch using `bash scripts/start_web.sh` or `.\\scripts\\start_web.ps1`. Open http://127.0.0.1:8000. See [S3 acceptance](docs/instructor/s3.md) and [GitHub Actions](https://github.com/RomanMykolaichuk/Marry-Cristmas-Project/actions). S3 automated and physical acceptance are pending. No model integration yet.

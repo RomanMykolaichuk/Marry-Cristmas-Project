@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic Research Toolbox | Merry Christmas Project</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><div class="shell"><p class="eyebrow">MERRY CHRISTMAS PROJECT / DIRECT MODE</p>
+  <h1>Academic Research Toolbox</h1>
+  <p>Model Context Protocol (MCP) for Science &amp; Education</p></div></header>
+  <main class="shell">
+    <section class="intro"><div><h2>Discover. Execute. Verify.</h2>
+    <p>Explore real academic tools over standard input/output (stdio). No language model or application programming interface (API) key is needed.</p></div>
+    <button id="discover" type="button">Discover tools</button></section>
+    <p id="status" role="status" aria-live="polite">Ready to discover tools.</p>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="tools-heading"><h2 id="tools-heading">1. Available tools</h2>
+        <div id="tools"><p>Discover the tools published by your local server.</p></div>
+      </section>
+      <section class="panel" aria-labelledby="args-heading"><h2 id="args-heading">2. Parameters</h2>
+        <p id="description">Select a tool to inspect its parameters.</p>
+        <form id="tool-form"><div id="fields"></div><button id="execute" disabled>Execute tool</button></form>
+        <details><summary>Discovered input schema</summary><pre id="schema">No tool selected.</pre></details>
+      </section>
+      <section class="panel results" aria-labelledby="result-heading"><h2 id="result-heading">3. Structured result</h2>
+        <div id="summary"></div><pre id="result" tabindex="0">No execution yet.</pre>
+        <button type="button" class="secondary" id="copy" disabled>Copy result</button>
+      </section>
+      <section class="panel" aria-labelledby="trace-heading"><div class="panel-title"><h2 id="trace-heading">4. Execution trace</h2>
+        <button type="button" class="secondary" id="clear">Clear trace</button></div>
+        <p class="muted">Actual connection and protocol events. Kept only in this browser tab.</p>
+        <ol id="trace"></ol>
+      </section>
+    </div>
+    <section class="note"><h2>Try the reference case</h2><p>Discover the tools, select <code>calculate_learning_gain</code> and enter A. Expect 22.0 score points. Compare A and B to obtain 14.2 points. Try C to observe a real tool error.</p><p>These synthetic data illustrate descriptive calculations, not statistical significance or causal impact. No personal or confidential data should be entered.</p></section>
+  </main><footer class="shell">Merry Christmas Project · Sprint S3 · Local learning application</footer>
+</body>
+</html>

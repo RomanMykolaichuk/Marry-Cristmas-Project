@@ -1,4 +1,4 @@
-name: S1 and S2 verification
+name: S1 to S3 verification
 on:
   push:
   pull_request:
@@ -49,6 +49,8 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
           "$PY" -m scripts.smoke_mcp
+      - name: JavaScript syntax check
+        run: node --check app/static/app.js
       - uses: actions/upload-artifact@v4
         with:
           name: resolved-${{ matrix.os }}
