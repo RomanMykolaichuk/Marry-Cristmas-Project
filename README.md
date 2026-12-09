@@ -19,3 +19,7 @@ The sequence is independent of weekdays. Dates, time zone, meeting links and par
 The instructor plan uses two independent products: a static GitHub Pages learning site with a clearly labelled simulator, and a local Python application with a real MCP client and server. The simulator is not evidence of real protocol execution.
 
 See [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
+
+## Current implementation: S1
+
+The repository foundation is available; the reference MCP server is not implemented yet. See [S1 setup and acceptance instructions](docs/instructor/s1.md). Use Python 3.12, clone the repository, then follow the Windows or Ubuntu setup route. The selected Model Context Protocol (MCP) software development kit (SDK) version 2.3.0 is a candidate until clean installation and full dependency locks are verified. See [environment verification](https://github.com/RomanMykolaichuk/Marry-Cristmas-Project/actions) for actual results.

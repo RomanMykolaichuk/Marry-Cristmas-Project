@@ -21,3 +21,6 @@ logs/
 *.log
 evidence.local/
 .DS_Store
+
+.verification-venv/
+resolved.txt
