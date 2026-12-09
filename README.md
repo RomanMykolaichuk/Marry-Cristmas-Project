@@ -20,6 +20,8 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S1
+## Current implementation: S2
 
-The repository foundation is available; the reference MCP server is not implemented yet. See [S1 setup and acceptance instructions](docs/instructor/s1.md). Use Python 3.12, clone the repository, then follow the Windows or Ubuntu setup route. The selected Model Context Protocol (MCP) software development kit (SDK) version 2.3.0 is a candidate until clean installation and full dependency locks are verified. See [environment verification](https://github.com/RomanMykolaichuk/Marry-Cristmas-Project/actions) for actual results.
+The automated S1 foundation passed on Windows and Ubuntu. See [S1 verification evidence](docs/instructor/evidence/s1.md) and [setup instructions](docs/instructor/s1.md). The committed platform locks are now used by the launch scripts.
+
+The [Academic Research Toolbox](reference/README.md) implements three real read-only MCP tools. The reference server and test client use the verified candidate MCP SDK 2.3.0; protocol acceptance is pending the automated S2 test run. See [S2 acceptance checklist](docs/instructor/s2.md) and [GitHub Actions](https://github.com/RomanMykolaichuk/Marry-Cristmas-Project/actions). The local web interface and model integration remain planned.
