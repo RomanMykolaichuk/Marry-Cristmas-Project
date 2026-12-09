@@ -5,7 +5,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
@@ -22,41 +22,63 @@ app = FastAPI(title="Academic Research Toolbox", docs_url=None, redoc_url=None,
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
-@app.middleware("http")
-async def local_boundary(request: Request, call_next):
-    if request.method == "POST":
-        origin = request.headers.get("origin")
-        if origin and origin != str(request.base_url).rstrip("/"):
-            return JSONResponse({"detail": "Cross-origin requests are not allowed."}, 403)
-        if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
-            return JSONResponse({"detail": "Send application/json."}, 415)
-        # Bound the request before parsing JSON, including streamed requests.
-        size = 0
-        chunks = []
-        async for chunk in request.stream():
-            size += len(chunk)
-            if size > MAX_BODY:
-                return JSONResponse({"detail": "Request is too large."}, 413)
-            chunks.append(chunk)
-        body = b"".join(chunks)
-        sent = False
+class LocalBoundaryMiddleware:
+    """Limit and replay JSON bodies at the ASGI boundary, without consuming them twice."""
 
-        async def receive():
-            nonlocal sent
-            if not sent:
-                sent = True
-                return {"type": "http.request", "body": body, "more_body": False}
-            return await request.receive()
+    def __init__(self, app):
+        self.app = app
 
-        request = Request(request.scope, receive)
-    response = await call_next(request)
-    response.headers["Cache-Control"] = "no-store"
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; script-src 'self'; style-src 'self'; "
-        "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
-    )
-    return response
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        request = Request(scope)
+        if request.method == "POST":
+            origin = request.headers.get("origin")
+            if origin and origin != str(request.base_url).rstrip("/"):
+                return await JSONResponse({"detail": "Cross-origin requests are not allowed."}, 403)(scope, receive, send)
+            if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
+                return await JSONResponse({"detail": "Send application/json."}, 415)(scope, receive, send)
+            size, chunks = 0, []
+            while True:
+                message = await receive()
+                if message["type"] == "http.disconnect":
+                    return
+                chunk = message.get("body", b"")
+                size += len(chunk)
+                if size > MAX_BODY:
+                    return await JSONResponse({"detail": "Request is too large."}, 413)(scope, receive, send)
+                chunks.append(chunk)
+                if not message.get("more_body", False):
+                    break
+            body = b"".join(chunks)
+            original_receive = receive
+            sent = False
+
+            async def replay():
+                nonlocal sent
+                if not sent:
+                    sent = True
+                    return {"type": "http.request", "body": body, "more_body": False}
+                return await original_receive()
+
+            receive = replay
+
+        async def secured_send(message):
+            if message["type"] == "http.response.start":
+                from starlette.datastructures import MutableHeaders
+                headers = MutableHeaders(scope=message)
+                headers["Cache-Control"] = "no-store"
+                headers["X-Content-Type-Options"] = "nosniff"
+                headers["Content-Security-Policy"] = (
+                    "default-src 'self'; script-src 'self'; style-src 'self'; "
+                    "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+                )
+            await send(message)
+
+        await self.app(scope, receive, secured_send)
+
+
+app.add_middleware(LocalBoundaryMiddleware)
 
 
 class ToolRequest(BaseModel):
