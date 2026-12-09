@@ -1,0 +1,77 @@
+{
+  "project": "Merry Christmas Project",
+  "title": "Model Context Protocol (MCP) for Science & Education",
+  "revision": 2,
+  "language": "English",
+  "status": "planned pilot",
+  "participants": {
+    "minimum": 6,
+    "maximum": 8,
+    "confirmed": null
+  },
+  "instructors": 1,
+  "delivery": {
+    "platform": "BigBlueButton",
+    "time_zone": null,
+    "day1_date": null,
+    "day5_date": null,
+    "submission_due": null,
+    "days": [
+      {
+        "day": 0,
+        "mode": "asynchronous readiness",
+        "minutes_min": 45,
+        "minutes_max": 90,
+        "additional": true
+      },
+      {
+        "day": 1,
+        "mode": "live",
+        "minutes": 90,
+        "topic": "From Python Functions to MCP Servers",
+        "slot": null
+      },
+      {
+        "day": 2,
+        "mode": "independent",
+        "minutes": 180,
+        "topic": "My First Academic MCP Tools"
+      },
+      {
+        "day": 3,
+        "mode": "live",
+        "minutes": 90,
+        "topic": "Connecting MCP Servers to AI",
+        "slot": null
+      },
+      {
+        "day": 4,
+        "mode": "independent",
+        "minutes": 180,
+        "topic": "My Academic MCP Server"
+      },
+      {
+        "day": 5,
+        "mode": "live",
+        "minutes": 90,
+        "topic": "MCP Project Clinic",
+        "slot": null
+      }
+    ],
+    "core_minutes": 630,
+    "submission_days_after_day5": 7
+  },
+  "assessment": {
+    "required_tools": 3,
+    "real_protocol_required": true,
+    "llm_integration_required": false,
+    "paid_service_required": false,
+    "mode": "Pass / Revision required"
+  },
+  "support": {
+    "channel": null,
+    "day2_minutes": 30,
+    "day4_minutes": 30
+  },
+  "go_no_go_date": null
+}
