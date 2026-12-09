@@ -39,5 +39,7 @@ def test_discovery_schema():
                 assert set(by_name["compare_groups"].input_schema["required"]) == {"group_a", "group_b"}
                 for tool in by_name.values():
                     assert tool.description
+                    assert tool.output_schema is not None
+                    assert tool.output_schema["type"] == "object"
                     assert "path" not in tool.input_schema["properties"]
     asyncio.run(check())
