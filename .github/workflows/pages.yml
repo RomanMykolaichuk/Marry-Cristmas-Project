@@ -2,7 +2,7 @@ name: Deploy learning portal
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/check_offline.py', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/package_starters.py', 'starters/**', 'locks/**', 'scripts/check_offline.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

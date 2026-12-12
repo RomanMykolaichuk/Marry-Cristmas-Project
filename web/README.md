@@ -15,3 +15,6 @@ Open help.html for the five-minute recovery rule and fallback.html for manual/pr
 
 ## S11B optional VS Code lab
 vscode-lab.html and config/ contain public, credential-free examples for the current Copilot and deprecated Local formats. Included in the offline pack for reference only. Actual HTTP access and host tool calls need a verified server and appropriate account. No configuration is activated by opening the portal.
+
+## S11C starter lab
+The staged site includes fifteen standalone CP0–CP4 archives and individual SHA-256 checksums under downloads/starters/. The Essential offline archive contains the guide only. Each ZIP contains its own data, setup, probe and constraints. CP0 is plain Python; CP1–CP4 are actual MCP stdio. The model demo is optional and unverified until observed. Never overwrite personal work with a recovery archive.

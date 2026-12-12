@@ -1,9 +1,9 @@
 name: Learning portal verification
 on:
   push:
-    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/check_offline.py', '.github/workflows/portal.yml']
+    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/package_starters.py', 'starters/**', 'locks/**', 'scripts/check_offline.py', '.github/workflows/portal.yml']
   pull_request:
-    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/check_offline.py', '.github/workflows/portal.yml']
+    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/package_starters.py', 'starters/**', 'locks/**', 'scripts/check_offline.py', '.github/workflows/portal.yml']
   workflow_dispatch:
 permissions:
   contents: read
