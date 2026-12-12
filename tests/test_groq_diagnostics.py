@@ -1,7 +1,6 @@
 import asyncio
-import io
-import json
-from urllib.error import HTTPError
+import groq
+import httpx
 import pytest
 from app import providers, main
 from fastapi.testclient import TestClient
@@ -14,13 +13,13 @@ from fastapi.testclient import TestClient
     ("unexpected-secret-value", "exact cause is not verified"),
 ])
 def test_groq_denial_redacted(monkeypatch, code, text):
-    class Opener:
-        def open(self, request, timeout):
-            raise HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO(
-                json.dumps({"error": {"code": code, "message": "private-secret"}}).encode()))
-    monkeypatch.setattr(providers, "build_opener", lambda *a: Opener())
+    def handler(request):
+        return httpx.Response(403, json={"error":{"code": code, "message":"private-secret"}})
+    monkeypatch.setattr(providers, "groq_client", lambda key: groq.Groq(
+        api_key="dummy", max_retries=0, base_url="https://api.groq.com/openai/v1",
+        http_client=httpx.Client(transport=httpx.MockTransport(handler), trust_env=False)))
     with pytest.raises(providers.ProviderError) as exc:
-        providers.post_json("https://api.groq.com/openai/v1/chat/completions", {}, {})
+        providers.groq_request({"Authorization":"Bearer dummy"}, {"model":"test","messages":[{"role":"user","content":"test"}]})
     assert "HTTP 403" in str(exc.value)
     assert text in str(exc.value)
     assert "private-secret" not in str(exc.value)

@@ -27,7 +27,7 @@ def main() -> int:
         except importlib.metadata.PackageNotFoundError:
             failures.append(f"Missing package: {package}")
     try:
-        for module in ("fastapi", "uvicorn", "jsonschema", "groq"):
+        for module in ("fastapi", "uvicorn", "jsonschema", "groq", "ollama"):
             importlib.import_module(module)
         getattr(importlib.import_module("mcp"), "Client")
         getattr(importlib.import_module("mcp.server"), "MCPServer")

@@ -1,35 +1,32 @@
-"""Provider timeout and configuration tests without live model traffic."""
+"""Official SDK error and configuration tests; no live model traffic."""
 import asyncio
-from urllib.error import URLError
+import httpx
+import ollama
 import pytest
 from app import providers
 
 
 @pytest.mark.parametrize("failure,expected", [
-    (TimeoutError("private details"), "120 seconds"),
-    (URLError(TimeoutError("private details")), "120 seconds"),
-    (URLError(ConnectionRefusedError("private details")), "Cannot connect to Ollama"),
+    (httpx.ReadTimeout("private details"), "120 seconds"),
+    (ConnectionError("private details"), "Cannot connect to Ollama"),
+    (ollama.ResponseError("private details", 404), "model not found"),
+    (ollama.ResponseError("private details", 400), "HTTP 400"),
 ])
-def test_ollama_network_error_is_specific_and_redacted(monkeypatch, failure, expected):
+def test_ollama_error_is_specific_and_redacted(monkeypatch, failure, expected):
     monkeypatch.setattr(providers, "settings", lambda: {})
-    class FakeOpener:
-        def open(self, request, timeout):
-            assert timeout == 120
+    class FakeClient:
+        def chat(self, **kwargs):
             raise failure
-    monkeypatch.setattr(providers, "build_opener", lambda *a: FakeOpener())
+        def close(self):
+            pass
+    def client(host, timeout):
+        assert host == "http://127.0.0.1:11434"
+        assert timeout == 120
+        return FakeClient()
+    monkeypatch.setattr(providers, "ollama_client", client)
     with pytest.raises(providers.ProviderError, match=expected) as exc:
-        providers.post_json("http://127.0.0.1:11434/api/chat", {}, {})
+        providers.ollama_request("http://127.0.0.1:11434/api/chat", {})
     assert "private details" not in str(exc.value)
-
-
-def test_groq_keeps_existing_timeout(monkeypatch):
-    class FakeOpener:
-        def open(self, request, timeout):
-            assert timeout == 45
-            raise TimeoutError()
-    monkeypatch.setattr(providers, "build_opener", lambda *a: FakeOpener())
-    with pytest.raises(providers.ProviderError, match="Groq response timed out"):
-        providers.post_json("https://api.groq.com/openai/v1/chat/completions", {}, {})
 
 
 @pytest.mark.parametrize("value", ["0", "181", "abc"])
@@ -44,8 +41,8 @@ def test_optional_default_thinking_and_custom_timeout(monkeypatch):
     assert providers.ollama_timeout() == 180
     assert providers.ollama_think() is None
     monkeypatch.setattr(providers, "configuration", lambda p: ("test", "unused", {}))
-    def post(url, headers, payload):
+    def request(url, payload):
         assert "think" not in payload
         return {"message": {"content": "test"}}
-    monkeypatch.setattr(providers, "post_json", post)
+    monkeypatch.setattr(providers, "ollama_request", request)
     asyncio.run(providers.complete("ollama", [], []))

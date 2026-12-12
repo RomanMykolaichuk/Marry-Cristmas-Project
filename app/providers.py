@@ -1,13 +1,12 @@
-"""Local Ollama HTTP and official Groq SDK adapters; no secret in the browser."""
+"""Official Ollama and Groq SDK adapters; no secret in the browser."""
 import asyncio
 import json
 import os
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 
 import groq
 import httpx
+import ollama
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = {"OLLAMA_MODEL", "OLLAMA_BASE_URL", "OLLAMA_TIMEOUT_SECONDS", "OLLAMA_THINK", "GROQ_API_KEY", "GROQ_MODEL"}
@@ -85,11 +84,6 @@ def availability():
     return result
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
 def groq_error_message(status, data):
     """Map known error metadata only. Never return raw remote messages."""
     error = data.get("error", data) if isinstance(data, dict) else {}
@@ -130,15 +124,6 @@ def groq_error_message(status, data):
     return f"Groq request failed (HTTP {status})."
 
 
-def groq_http_error(exc):
-    try:
-        raw = exc.read(16385)
-        data = json.loads(raw) if len(raw) <= 16384 else {}
-    except (OSError, ValueError, TypeError):
-        data = {}
-    return groq_error_message(exc.code, data)
-
-
 def groq_client(key):
     # Explicit endpoint; no ambient proxy, base URL override, redirects or automatic retries.
     return groq.Groq(api_key=key, base_url="https://api.groq.com/openai/v1",
@@ -163,40 +148,39 @@ def groq_request(headers, payload):
         raise ProviderError("Groq SDK could not process the request. Check the model configuration.") from None
 
 
-def post_json(url, headers, payload):
-    # None represents a read-only GET (model catalogue).
-    request = Request(url, data=None if payload is None else json.dumps(payload).encode("utf-8"),
-                      headers={"Content-Type": "application/json", "Accept": "application/json",
-                               "User-Agent": "MCP-Academic-Toolbox/1.0", **headers},
-                      method="GET" if payload is None else "POST")
-    # No redirects, no implicit proxy, and never expose remote error bodies.
-    opener = build_opener(ProxyHandler({}), NoRedirect())
-    local = url.startswith(("http://127.0.0.1:11434/", "http://localhost:11434/"))
-    timeout = ollama_timeout() if local else GROQ_TIMEOUT
+def ollama_client(host, timeout):
+    # Explicit loopback endpoint, no ambient proxy or redirects.
+    return ollama.Client(host=host, timeout=timeout, trust_env=False, follow_redirects=False)
+
+
+def ollama_request(url, payload):
+    timeout = ollama_timeout()
+    client = None
     try:
-        with opener.open(request, timeout=timeout) as response:
-            raw = response.read(MAX_RESPONSE + 1)
-        if len(raw) > MAX_RESPONSE:
-            raise ProviderError("Provider response exceeded the size limit.")
-        data = json.loads(raw)
-        if not isinstance(data, dict):
-            raise ProviderError("Provider returned an invalid response.")
+        client = ollama_client(url.removesuffix("/api/chat"), timeout)
+        response = client.chat(**payload)
+        data = response.model_dump(mode="json", exclude_none=True)
+        if len(json.dumps(data).encode("utf-8")) > MAX_RESPONSE:
+            raise ProviderError("Ollama response exceeded the size limit.")
         return data
-    except HTTPError as exc:
-        if url.startswith("https://api.groq.com/"):
-            raise ProviderError(groq_http_error(exc)) from None
-        messages = {401: "Provider authentication failed.", 403: "Provider access denied.",
-                    404: "Model or provider endpoint not found.", 429: "Provider rate limit or quota reached."}
-        raise ProviderError(messages.get(exc.code, f"Provider request failed (HTTP {exc.code}).")) from None
-    except (URLError, TimeoutError, OSError) as exc:
-        reason = exc.reason if isinstance(exc, URLError) else exc
-        if isinstance(reason, TimeoutError):
-            message = f"Ollama did not respond within {timeout} seconds. Warm the model or choose a smaller one." if local else "Groq response timed out."
+    except ollama.ResponseError as exc:
+        status = exc.status_code
+        if status == 404:
+            message = "Ollama model not found. Check ollama list and OLLAMA_MODEL."
+        elif status == 400:
+            message = "Ollama HTTP 400: check model support for tools and thinking. Try OLLAMA_THINK=default."
         else:
-            message = "Cannot connect to Ollama on port 11434. Check /api/version and the running service." if local else "Cannot connect to Groq. Check the network."
+            message = f"Ollama request failed (HTTP {status})."
         raise ProviderError(message) from None
-    except (ValueError, UnicodeError):
-        raise ProviderError("Provider returned invalid JSON.") from None
+    except (httpx.TimeoutException, TimeoutError):
+        raise ProviderError(f"Ollama did not respond within {timeout} seconds. Warm the model or choose a smaller one.") from None
+    except (httpx.RequestError, ConnectionError, OSError):
+        raise ProviderError("Cannot connect to Ollama on port 11434. Check /api/version and the running service.") from None
+    except (ValueError, TypeError):
+        raise ProviderError("Ollama SDK returned an invalid response or request. Check the model configuration.") from None
+    finally:
+        if client is not None:
+            client.close()
 
 
 async def complete(provider, messages, tools):
@@ -218,7 +202,7 @@ async def complete(provider, messages, tools):
             payload.update({"temperature": 0.2, "max_completion_tokens": 1024})
         if tools:
             payload["tool_choice"] = "auto"
-    data = await asyncio.to_thread(groq_request, headers, payload) if provider == "groq" else await asyncio.to_thread(post_json, url, headers, payload)
+    data = await asyncio.to_thread(groq_request, headers, payload) if provider == "groq" else await asyncio.to_thread(ollama_request, url, payload)
     try:
         message = data["message"] if provider == "ollama" else data["choices"][0]["message"]
         if not isinstance(message, dict):
