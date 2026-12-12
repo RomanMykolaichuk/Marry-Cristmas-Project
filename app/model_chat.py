@@ -40,7 +40,9 @@ async def run_chat(provider, prompt, with_tools):
     events, calls = [], []
     identifier = str(uuid4())
     model = None
-    messages = [{"role": "system", "content": SYSTEM},
+    system = SYSTEM if with_tools else ("You are an academic learning assistant. No tools or dataset are available in this mode. "
+              "Do not attempt tool calls or invent dataset values. Explain missing information and the method when needed.")
+    messages = [{"role": "system", "content": system},
                 {"role": "user", "content": prompt}]
 
     def finish(status, answer=None, error=None):

@@ -29,11 +29,10 @@ def test_groq_denial_redacted(monkeypatch, code, text):
 
 def test_catalogue_check(monkeypatch):
     monkeypatch.setattr(providers, "configuration", lambda p: ("example", "unused", {"Authorization": "Bearer private"}))
-    def fake(url, headers, payload):
-        assert url == "https://api.groq.com/openai/v1/models"
+    def fake(headers, payload):
         assert payload is None
         return {"data": [{"id": "example"}]}
-    monkeypatch.setattr(providers, "post_json", fake)
+    monkeypatch.setattr(providers, "groq_request", fake)
     with TestClient(main.app, base_url="http://127.0.0.1:8000") as client:
         result = client.post("/api/providers/groq/check", json={})
         assert result.json()["listed"]
@@ -43,6 +42,6 @@ def test_catalogue_check(monkeypatch):
 
 def test_catalogue_missing_model(monkeypatch):
     monkeypatch.setattr(providers, "configuration", lambda p: ("example", "unused", {}))
-    monkeypatch.setattr(providers, "post_json", lambda *a: {"data": []})
+    monkeypatch.setattr(providers, "groq_request", lambda *a: {"data": []})
     result = asyncio.run(providers.check_groq())
     assert result["ok"] and not result["listed"]

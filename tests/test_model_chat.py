@@ -112,5 +112,6 @@ def test_native_http_payload(monkeypatch, provider):
         assert payload["tool_choice"] == "auto"
         return {"choices": [{"message": {"content": "test"}}]}
     monkeypatch.setattr(providers, "post_json", fake_post)
+    monkeypatch.setattr(providers, "groq_request", lambda headers, payload: fake_post("https://example.invalid", headers, payload))
     _, message = asyncio.run(providers.complete(provider, [{"role": "user", "content": "test"}], [{"type": "function"}]))
     assert message["content"] == "test"

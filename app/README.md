@@ -59,3 +59,5 @@ Run checks in the web panel to inspect actual reference data, discovery, compari
 ## Instructor demonstration — S8
 
 Open http://127.0.0.1:8000/demo after starting the local host. Show source records, compare the same question with/without tools, run a real direct comparison, reject C and recover with A. Export observed evidence; no model account is needed for direct calls. See [S8 guide](../docs/instructor/s8.md). Do not forward the toolbox port.
+
+Groq now uses the official Python SDK. After updating, run start_windows.cmd or bash start_ubuntu.sh to install the new locked dependencies. To check a minimal Groq request locally: python -m scripts.probe_groq (inside the project virtual environment). No credentials or raw provider errors are printed. Ollama and direct MCP workflows are unchanged.
