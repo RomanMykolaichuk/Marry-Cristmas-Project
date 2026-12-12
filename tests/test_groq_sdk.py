@@ -9,17 +9,19 @@ from app import providers, model_chat
 
 def configure(monkeypatch, handler):
     monkeypatch.setattr(providers, "settings", lambda: {"GROQ_MODEL": "openai/gpt-oss-20b", "GROQ_API_KEY": "dummy"})
-    monkeypatch.setattr(providers, "groq_client", lambda key: groq.Groq(
-        api_key=key, base_url="https://api.groq.com/openai/v1", max_retries=0,
-        http_client=httpx.Client(transport=httpx.MockTransport(handler), trust_env=False)))
+    factory = providers.groq_client
+    monkeypatch.setattr(providers, "groq_client", lambda key: factory(key, transport=httpx.MockTransport(handler)))
 
 
 def test_sdk_payload_and_catalogue(monkeypatch):
     requests = []
     def handle(request):
         assert request.headers["Authorization"] == "Bearer dummy"
-        if request.url.path.endswith("/models"):
+        assert request.url.host == "api.groq.com"
+        if request.url.path == "/openai/v1/models":
             return httpx.Response(200, json={"object":"list","data":[{"id":"openai/gpt-oss-20b","object":"model","created":0,"owned_by":"openai"}]})
+        assert request.url.path == "/openai/v1/chat/completions"
+        assert request.method == "POST"
         payload = json.loads(request.content)
         requests.append(payload)
         return httpx.Response(200, json={"id":"test","object":"chat.completion","created":0,

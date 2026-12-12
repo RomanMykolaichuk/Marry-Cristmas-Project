@@ -124,11 +124,11 @@ def groq_error_message(status, data):
     return f"Groq request failed (HTTP {status})."
 
 
-def groq_client(key):
+def groq_client(key, *, transport=None):
     # Explicit endpoint; no ambient proxy, base URL override, redirects or automatic retries.
-    return groq.Groq(api_key=key, base_url="https://api.groq.com/openai/v1",
+    return groq.Groq(api_key=key, base_url="https://api.groq.com",
                      timeout=GROQ_TIMEOUT, max_retries=0,
-                     http_client=httpx.Client(trust_env=False, follow_redirects=False))
+                     http_client=httpx.Client(trust_env=False, follow_redirects=False, transport=transport))
 
 
 def groq_request(headers, payload):
