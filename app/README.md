@@ -59,3 +59,7 @@ Run checks in the web panel to inspect actual reference data, discovery, compari
 ## Instructor demonstration — S8
 
 Open http://127.0.0.1:8000/demo after starting the local host. Show source records, compare the same question with/without tools, run a real direct comparison, reject C and recover with A. Export observed evidence; no model account is needed for direct calls. See [S8 guide](../docs/instructor/s8.md). Do not forward the toolbox port.
+
+Groq now uses the official Python SDK. After updating, run start_windows.cmd or bash start_ubuntu.sh to install the new locked dependencies. To check a minimal Groq request locally: python -m scripts.probe_groq (inside the project virtual environment). No credentials or raw provider errors are printed. Ollama and direct MCP workflows are unchanged.
+
+Both providers now use their official Python SDKs. Run the setup launcher to install the updated locks. For Ollama use python -m scripts.probe_ollama; it checks the running local service and a short response, without downloading a model. The direct MCP mode still needs no running language model or provider account.

@@ -1,10 +1,12 @@
-"""Optional native HTTP adapters. No extra dependency or secret in the browser."""
+"""Official Ollama and Groq SDK adapters; no secret in the browser."""
 import asyncio
 import json
 import os
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
+
+import groq
+import httpx
+import ollama
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = {"OLLAMA_MODEL", "OLLAMA_BASE_URL", "OLLAMA_TIMEOUT_SECONDS", "OLLAMA_THINK", "GROQ_API_KEY", "GROQ_MODEL"}
@@ -82,23 +84,12 @@ def availability():
     return result
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
-def groq_http_error(exc):
-    """Only expose known provider codes, never raw remote messages or headers."""
-    code = None
-    try:
-        raw = exc.read(16385)
-        if len(raw) <= 16384:
-            data = json.loads(raw)
-            error = data.get("error", {}) if isinstance(data, dict) else {}
-            if isinstance(error, dict):
-                code = error.get("code")
-    except (OSError, ValueError, TypeError):
-        pass
+def groq_error_message(status, data):
+    """Map known error metadata only. Never return raw remote messages."""
+    error = data.get("error", data) if isinstance(data, dict) else {}
+    if not isinstance(error, dict):
+        error = {}
+    code, error_type, param = error.get("code"), error.get("type"), error.get("param")
     known = {
         "model_permission_blocked_org": "The organisation blocks this model. Ask its administrator to enable it.",
         "model_permission_blocked_project": "The project blocks this model. Check the project model permissions.",
@@ -106,54 +97,90 @@ def groq_http_error(exc):
         "permissions_error": "Check the organisation and project model permissions.",
         "model_not_found": "Check the configured model ID.",
         "model_decommissioned": "Choose a currently supported model.",
+        "tool_use_failed": "The model generated an invalid tool call. Try a simpler question.",
+        "context_length_exceeded": "The request exceeds the model context limit.",
+        "json_validate_failed": "The model generated an invalid structured response.",
     }
     if isinstance(code, str) and code in known:
-        return f"Groq HTTP {exc.code} ({code}): {known[code]}"
-    if exc.code == 403:
+        return f"Groq HTTP {status} ({code}): {known[code]}"
+    if status == 400:
+        types = {"invalid_request_error", "bad_request", "invalid_request"}
+        params = {"model", "messages", "temperature", "max_completion_tokens", "max_tokens",
+                  "reasoning_effort", "include_reasoning", "reasoning_format", "tools", "tool_choice", "stream"}
+        parts = ["Groq HTTP 400 Bad Request"]
+        if isinstance(error_type, str) and error_type in types:
+            parts.append("type: " + error_type)
+        if isinstance(param, str) and param in params:
+            parts.append("parameter: " + param)
+        return "; ".join(parts) + ". Run python -m scripts.probe_groq for a minimal local API test."
+    if status == 403:
         return "Groq HTTP 403 Forbidden: check organisation/project model permissions, service access and model terms. The exact cause is not verified."
-    if exc.code == 401:
+    if status == 401:
         return "Groq HTTP 401: check the API key for the selected project."
-    if exc.code == 404:
+    if status == 404:
         return "Groq HTTP 404: check the model ID or endpoint."
-    if exc.code == 429:
+    if status == 429:
         return "Groq HTTP 429: rate limit or quota reached."
-    return f"Groq request failed (HTTP {exc.code})."
+    return f"Groq request failed (HTTP {status})."
 
 
-def post_json(url, headers, payload):
-    # None represents a read-only GET (model catalogue).
-    request = Request(url, data=None if payload is None else json.dumps(payload).encode("utf-8"),
-                      headers={"Content-Type": "application/json", "Accept": "application/json",
-                               "User-Agent": "MCP-Academic-Toolbox/1.0", **headers},
-                      method="GET" if payload is None else "POST")
-    # No redirects, no implicit proxy, and never expose remote error bodies.
-    opener = build_opener(ProxyHandler({}), NoRedirect())
-    local = url.startswith(("http://127.0.0.1:11434/", "http://localhost:11434/"))
-    timeout = ollama_timeout() if local else GROQ_TIMEOUT
+def groq_client(key):
+    # Explicit endpoint; no ambient proxy, base URL override, redirects or automatic retries.
+    return groq.Groq(api_key=key, base_url="https://api.groq.com/openai/v1",
+                     timeout=GROQ_TIMEOUT, max_retries=0,
+                     http_client=httpx.Client(trust_env=False, follow_redirects=False))
+
+
+def groq_request(headers, payload):
+    """Official SDK for catalogue or chat, with bounded and redacted errors."""
+    key = headers.get("Authorization", "").removeprefix("Bearer ")
     try:
-        with opener.open(request, timeout=timeout) as response:
-            raw = response.read(MAX_RESPONSE + 1)
-        if len(raw) > MAX_RESPONSE:
-            raise ProviderError("Provider response exceeded the size limit.")
-        data = json.loads(raw)
-        if not isinstance(data, dict):
-            raise ProviderError("Provider returned an invalid response.")
+        with groq_client(key) as client:
+            response = client.models.list() if payload is None else client.chat.completions.create(**payload)
+            return response.model_dump(mode="json", exclude_none=True)
+    except groq.APIStatusError as exc:
+        raise ProviderError(groq_error_message(exc.status_code, exc.body)) from None
+    except groq.APITimeoutError:
+        raise ProviderError("Groq response timed out.") from None
+    except groq.APIConnectionError:
+        raise ProviderError("Cannot connect to Groq. Check the network.") from None
+    except (groq.GroqError, TypeError, ValueError):
+        raise ProviderError("Groq SDK could not process the request. Check the model configuration.") from None
+
+
+def ollama_client(host, timeout):
+    # Explicit loopback endpoint, no ambient proxy or redirects.
+    return ollama.Client(host=host, timeout=timeout, trust_env=False, follow_redirects=False)
+
+
+def ollama_request(url, payload):
+    timeout = ollama_timeout()
+    client = None
+    try:
+        client = ollama_client(url.removesuffix("/api/chat"), timeout)
+        response = client.chat(**payload)
+        data = response.model_dump(mode="json", exclude_none=True)
+        if len(json.dumps(data).encode("utf-8")) > MAX_RESPONSE:
+            raise ProviderError("Ollama response exceeded the size limit.")
         return data
-    except HTTPError as exc:
-        if url.startswith("https://api.groq.com/"):
-            raise ProviderError(groq_http_error(exc)) from None
-        messages = {401: "Provider authentication failed.", 403: "Provider access denied.",
-                    404: "Model or provider endpoint not found.", 429: "Provider rate limit or quota reached."}
-        raise ProviderError(messages.get(exc.code, f"Provider request failed (HTTP {exc.code}).")) from None
-    except (URLError, TimeoutError, OSError) as exc:
-        reason = exc.reason if isinstance(exc, URLError) else exc
-        if isinstance(reason, TimeoutError):
-            message = f"Ollama did not respond within {timeout} seconds. Warm the model or choose a smaller one." if local else "Groq response timed out."
+    except ollama.ResponseError as exc:
+        status = exc.status_code
+        if status == 404:
+            message = "Ollama model not found. Check ollama list and OLLAMA_MODEL."
+        elif status == 400:
+            message = "Ollama HTTP 400: check model support for tools and thinking. Try OLLAMA_THINK=default."
         else:
-            message = "Cannot connect to Ollama on port 11434. Check /api/version and the running service." if local else "Cannot connect to Groq. Check the network."
+            message = f"Ollama request failed (HTTP {status})."
         raise ProviderError(message) from None
-    except (ValueError, UnicodeError):
-        raise ProviderError("Provider returned invalid JSON.") from None
+    except (httpx.TimeoutException, TimeoutError):
+        raise ProviderError(f"Ollama did not respond within {timeout} seconds. Warm the model or choose a smaller one.") from None
+    except (httpx.RequestError, ConnectionError, OSError):
+        raise ProviderError("Cannot connect to Ollama on port 11434. Check /api/version and the running service.") from None
+    except (ValueError, TypeError):
+        raise ProviderError("Ollama SDK returned an invalid response or request. Check the model configuration.") from None
+    finally:
+        if client is not None:
+            client.close()
 
 
 async def complete(provider, messages, tools):
@@ -168,10 +195,14 @@ async def complete(provider, messages, tools):
         if think is not None:
             payload["think"] = think
     else:
-        payload.update({"temperature": 0.2, "max_completion_tokens": 1024})
+        if model in ("openai/gpt-oss-20b", "openai/gpt-oss-120b"):
+            payload.update({"max_completion_tokens": 4096, "reasoning_effort": "low",
+                            "include_reasoning": False})
+        else:
+            payload.update({"temperature": 0.2, "max_completion_tokens": 1024})
         if tools:
             payload["tool_choice"] = "auto"
-    data = await asyncio.to_thread(post_json, url, headers, payload)
+    data = await asyncio.to_thread(groq_request, headers, payload) if provider == "groq" else await asyncio.to_thread(ollama_request, url, payload)
     try:
         message = data["message"] if provider == "ollama" else data["choices"][0]["message"]
         if not isinstance(message, dict):
@@ -185,7 +216,7 @@ async def check_groq():
     """Explicit, read-only catalogue request; does not prove chat permission."""
     try:
         model, _, headers = configuration("groq")
-        data = await asyncio.to_thread(post_json, "https://api.groq.com/openai/v1/models", headers, None)
+        data = await asyncio.to_thread(groq_request, headers, None)
         entries = data.get("data")
         if not isinstance(entries, list):
             raise ProviderError("Groq returned an invalid model catalogue.")

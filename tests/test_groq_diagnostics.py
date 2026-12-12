@@ -1,7 +1,6 @@
 import asyncio
-import io
-import json
-from urllib.error import HTTPError
+import groq
+import httpx
 import pytest
 from app import providers, main
 from fastapi.testclient import TestClient
@@ -14,13 +13,13 @@ from fastapi.testclient import TestClient
     ("unexpected-secret-value", "exact cause is not verified"),
 ])
 def test_groq_denial_redacted(monkeypatch, code, text):
-    class Opener:
-        def open(self, request, timeout):
-            raise HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO(
-                json.dumps({"error": {"code": code, "message": "private-secret"}}).encode()))
-    monkeypatch.setattr(providers, "build_opener", lambda *a: Opener())
+    def handler(request):
+        return httpx.Response(403, json={"error":{"code": code, "message":"private-secret"}})
+    monkeypatch.setattr(providers, "groq_client", lambda key: groq.Groq(
+        api_key="dummy", max_retries=0, base_url="https://api.groq.com/openai/v1",
+        http_client=httpx.Client(transport=httpx.MockTransport(handler), trust_env=False)))
     with pytest.raises(providers.ProviderError) as exc:
-        providers.post_json("https://api.groq.com/openai/v1/chat/completions", {}, {})
+        providers.groq_request({"Authorization":"Bearer dummy"}, {"model":"test","messages":[{"role":"user","content":"test"}]})
     assert "HTTP 403" in str(exc.value)
     assert text in str(exc.value)
     assert "private-secret" not in str(exc.value)
@@ -29,11 +28,10 @@ def test_groq_denial_redacted(monkeypatch, code, text):
 
 def test_catalogue_check(monkeypatch):
     monkeypatch.setattr(providers, "configuration", lambda p: ("example", "unused", {"Authorization": "Bearer private"}))
-    def fake(url, headers, payload):
-        assert url == "https://api.groq.com/openai/v1/models"
+    def fake(headers, payload):
         assert payload is None
         return {"data": [{"id": "example"}]}
-    monkeypatch.setattr(providers, "post_json", fake)
+    monkeypatch.setattr(providers, "groq_request", fake)
     with TestClient(main.app, base_url="http://127.0.0.1:8000") as client:
         result = client.post("/api/providers/groq/check", json={})
         assert result.json()["listed"]
@@ -43,6 +41,6 @@ def test_catalogue_check(monkeypatch):
 
 def test_catalogue_missing_model(monkeypatch):
     monkeypatch.setattr(providers, "configuration", lambda p: ("example", "unused", {}))
-    monkeypatch.setattr(providers, "post_json", lambda *a: {"data": []})
+    monkeypatch.setattr(providers, "groq_request", lambda *a: {"data": []})
     result = asyncio.run(providers.check_groq())
     assert result["ok"] and not result["listed"]

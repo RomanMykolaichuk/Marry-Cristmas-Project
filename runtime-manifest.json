@@ -16,11 +16,13 @@
   "transport": "stdio",
   "core_model_required": false,
   "core_paid_service_required": false,
-  "dependency_lock_status": "S3 locks passed hosted verification; physical installation defect S3-DEP-01 remains open",
+  "dependency_lock_status": "Updated for both official SDKs; hosted and physical verification required",
   "app_dependencies": {
     "fastapi": "0.165.2",
     "uvicorn": "0.56.0",
-    "annotated_doc": "0.0.7"
+    "annotated_doc": "0.0.7",
+    "groq": "1.7.0",
+    "ollama": "0.6.5"
   },
   "release_commit": null,
   "verified_foundation_commit": "d99c6d98897999351db58602b0cefd8a6076b9b5",
@@ -29,5 +31,5 @@
     "locks/ubuntu-py312.txt"
   ],
   "verified_reference_commit": "5597001ac1fdee820ac1620722094799932e9aa0",
-  "model_adapters": "Native HTTP using Python standard library; no additional dependency"
+  "model_adapters": "Official Ollama Python SDK 0.6.5 and Groq Python SDK 1.7.0"
 }

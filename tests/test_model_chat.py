@@ -94,7 +94,7 @@ def test_provider_status_excludes_key(monkeypatch):
 
 
 @pytest.mark.parametrize("provider", ["ollama", "groq"])
-def test_native_http_payload(monkeypatch, provider):
+def test_sdk_adapter_payload(monkeypatch, provider):
     monkeypatch.setattr(providers, "configuration", lambda name: (
         "test-model", "https://example.invalid", {"Authorization": "Bearer dummy"} if name == "groq" else {}))
     monkeypatch.setattr(providers, "settings", lambda: {})
@@ -111,6 +111,7 @@ def test_native_http_payload(monkeypatch, provider):
         assert headers["Authorization"] == "Bearer dummy"
         assert payload["tool_choice"] == "auto"
         return {"choices": [{"message": {"content": "test"}}]}
-    monkeypatch.setattr(providers, "post_json", fake_post)
+    monkeypatch.setattr(providers, "ollama_request", lambda url, payload: fake_post(url, {}, payload))
+    monkeypatch.setattr(providers, "groq_request", lambda headers, payload: fake_post("https://example.invalid", headers, payload))
     _, message = asyncio.run(providers.complete(provider, [{"role": "user", "content": "test"}], [{"type": "function"}]))
     assert message["content"] == "test"
