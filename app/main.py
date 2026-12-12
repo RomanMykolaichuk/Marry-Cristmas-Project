@@ -13,6 +13,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from reference.client import create_client
 from reference import research
+from app import providers, model_chat
+from typing import Literal
 
 STATIC = Path(__file__).resolve().parent / "static"
 TIMEOUT = 20
@@ -185,6 +187,25 @@ async def call_tool(body: ToolRequest):
         return JSONResponse(payload, code)
     except Exception as exc:
         return failure(start, identifier, events, exc)
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    provider: Literal["ollama", "groq"]
+    prompt: str = Field(min_length=1, max_length=1500)
+    with_tools: bool = True
+
+
+@app.get("/api/providers")
+async def provider_status():
+    return {"providers": providers.availability(),
+            "note": "Configured does not mean a live connection has been verified."}
+
+
+@app.post("/api/chat")
+async def chat(body: ChatRequest):
+    result = await model_chat.run_chat(body.provider, body.prompt, body.with_tools)
+    return JSONResponse(result, 200 if result["ok"] else 503)
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

@@ -50,7 +50,24 @@
         <ol id="trace"></ol>
       </section>
     </div>
+    <section class="panel chat-panel" aria-labelledby="chat-heading">
+      <div class="panel-title"><h2 id="chat-heading">5. AI chat (optional)</h2><button id="chat-reset" type="button" class="secondary">Clear chat</button></div>
+      <p>Compare a model answer without data access with a model answer backed by real Model Context Protocol (MCP) calls. Direct tools above remain available without a model.</p>
+      <p class="muted">Each question is an independent experiment. Groq sends the question and tool results to a cloud service. Use synthetic or public data only; never enter secrets.</p>
+      <form id="chat-form">
+        <div class="chat-options"><div><label for="provider">Model provider</label><select id="provider"><option value="ollama">Ollama (local)</option><option value="groq">Groq (cloud)</option></select></div>
+        <div><label for="chat-mode">Experiment mode</label><select id="chat-mode"><option value="with-tools">With real MCP tools</option><option value="without-tools">Without tools (baseline)</option></select></div></div>
+        <p id="provider-status" role="status" class="muted">Checking configuration…</p>
+        <label for="chat-prompt">Academic question</label>
+        <textarea id="chat-prompt" rows="3" maxlength="1500" required>Which group had the larger mean paired gain? Give both gains, the difference in points and the evidence for your answer.</textarea>
+        <button id="chat-send" type="submit">Ask model</button>
+      </form>
+      <p id="chat-status" role="status" aria-live="polite" class="muted">No model request yet.</p>
+      <h3>Model answer</h3><pre id="chat-answer">No answer yet.</pre>
+      <h3>Actual tool-call evidence</h3><pre id="chat-evidence">No tool calls yet.</pre>
+      <button id="chat-copy" type="button" class="secondary" disabled>Copy evidence</button>
+    </section>
     <section class="note"><h2>Try the reference case</h2><p>Discover the tools, select <code>calculate_learning_gain</code> and enter A. Expect 22.0 score points. Compare A and B to obtain 14.2 points. Try C to observe a real tool error.</p><p>These synthetic data illustrate descriptive calculations, not statistical significance or causal impact. No personal or confidential data should be entered.</p></section>
-  </main><footer class="shell">Merry Christmas Project · Sprint S3 · Local learning application</footer>
+  </main><footer class="shell">Merry Christmas Project · Sprint S4 · Local learning application</footer>
 </body>
 </html>

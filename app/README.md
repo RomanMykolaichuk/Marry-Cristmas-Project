@@ -39,3 +39,7 @@ See [manual acceptance](../docs/instructor/s3.md).
 ## Inspect the source data
 
 Select **View synthetic dataset** beside Discover tools. The table loads all validated records from the same local CSV used by the reference server. Gain is calculated in the browser as post-test minus pre-test. Use Refresh data to reload the source; Hide synthetic dataset collapses the table. The read-only GET /api/dataset route is deliberately separate from MCP execution and does not add a protocol trace or a fourth tool. No new dependencies are needed.
+
+## Optional AI chat — S4
+
+Follow [model setup and acceptance](../docs/instructor/s4.md). Use the same question in Without tools and With real MCP tools modes, then inspect the evidence. A tool-backed status means at least one real MCP call succeeded, not that the answer is correct. Direct mode does not require configuration. No new dependencies are needed. Live provider acceptance remains pending.

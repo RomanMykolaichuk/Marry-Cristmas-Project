@@ -150,3 +150,47 @@ $("view-dataset").addEventListener("click", () => {
   if (show) loadDataset();
 });
 $("refresh-dataset").addEventListener("click", loadDataset);
+
+let chatBusy = false, configuration = {}, lastEvidence = null;
+async function checkProviders() {
+  try {
+    const data = await request("/api/providers"); configuration = data.providers; showProvider();
+  } catch { $("provider-status").textContent = "Configuration check unavailable. Direct tools remain usable."; }
+}
+function showProvider() {
+  const info = configuration[$("provider").value];
+  $("provider-status").textContent = !info ? "Configuration not checked." :
+    info.configured ? "Configured model: " + info.model + " (live connection not yet verified)." : info.note;
+}
+$("provider").addEventListener("change", showProvider);
+function clearChat() {
+  lastEvidence = null; $("chat-copy").disabled = true;
+  $("chat-answer").textContent = "No answer yet."; $("chat-evidence").textContent = "No tool calls yet.";
+  $("chat-status").textContent = "No model request yet.";
+}
+$("chat-reset").addEventListener("click", clearChat);
+$("chat-form").addEventListener("submit", async event => {
+  event.preventDefault(); if (chatBusy) return;
+  const prompt = $("chat-prompt").value.trim(); if (!prompt) return;
+  clearChat(); chatBusy = true; $("chat-send").disabled = true; $("chat-reset").disabled = true;
+  $("chat-status").textContent = "Waiting for model and optional MCP calls…";
+  try {
+    const response = await fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({provider:$("provider").value, prompt, with_tools:$("chat-mode").value==="with-tools"})});
+    const data = await response.json(); addTrace(data.trace);
+    if (!data.evidence_status) throw new Error("Request was rejected.");
+    $("chat-status").textContent = data.evidence_status === "tool_backed" ?
+      "MCP call succeeded. Verify the model wording against the actual result." :
+      "Evidence status: " + data.evidence_status + ". No verified final answer is implied.";
+    $("chat-answer").textContent = data.answer || data.error || "No answer.";
+    lastEvidence = JSON.stringify({provider:data.provider,model:data.model,status:data.evidence_status,calls:data.calls,trace:data.trace},null,2);
+    $("chat-evidence").textContent = lastEvidence; $("chat-copy").disabled = false;
+  } catch (error) { $("chat-status").textContent = "Model request failed: " + error.message + ". Try direct tools."; }
+  finally { chatBusy = false; $("chat-send").disabled = false; $("chat-reset").disabled = false; }
+});
+$("chat-copy").addEventListener("click", async () => {
+  if (!lastEvidence) return;
+  try { await navigator.clipboard.writeText(lastEvidence); $("chat-status").textContent = "Evidence copied."; }
+  catch { $("chat-status").textContent = "Select and copy the evidence manually."; }
+});
+checkProviders();
