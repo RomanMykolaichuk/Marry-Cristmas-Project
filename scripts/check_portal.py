@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import csv
+from xml.etree import ElementTree
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 
@@ -25,6 +26,11 @@ class Portal(HTMLParser):
 
 
 def main():
+    icon = WEB / "favicon.svg"
+    assert ElementTree.parse(icon).getroot().tag == "{http://www.w3.org/2000/svg}svg"
+    assert icon.read_bytes() == (WEB.parent / "app/static/favicon.svg").read_bytes()
+    for file in WEB.glob("*.html"):
+        assert 'rel="icon" type="image/svg+xml" href="favicon.svg"' in file.read_text(encoding="utf-8"), file
     html = (WEB / "index.html").read_text(encoding="utf-8")
     parser = Portal()
     parser.feed(html)
