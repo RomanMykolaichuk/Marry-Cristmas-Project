@@ -7,8 +7,26 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYS = {"OLLAMA_MODEL", "OLLAMA_BASE_URL", "GROQ_API_KEY", "GROQ_MODEL"}
+KEYS = {"OLLAMA_MODEL", "OLLAMA_BASE_URL", "OLLAMA_TIMEOUT_SECONDS", "OLLAMA_THINK", "GROQ_API_KEY", "GROQ_MODEL"}
 MAX_RESPONSE = 1_000_000
+GROQ_TIMEOUT = 45
+
+
+def ollama_timeout():
+    try:
+        value = int(settings().get("OLLAMA_TIMEOUT_SECONDS", "120"))
+        if not 15 <= value <= 180:
+            raise ValueError
+        return value
+    except ValueError:
+        raise ProviderError("OLLAMA_TIMEOUT_SECONDS must be an integer from 15 to 180.") from None
+
+
+def ollama_think():
+    value = settings().get("OLLAMA_THINK", "false").strip().lower()
+    if value not in ("false", "true", "default"):
+        raise ProviderError("OLLAMA_THINK must be false, true or default.")
+    return None if value == "default" else value == "true"
 
 
 class ProviderError(Exception):
@@ -42,6 +60,8 @@ def configuration(provider):
             raise ProviderError("Ollama must use the local default port 11434.")
         if not model:
             raise ProviderError("Set OLLAMA_MODEL in the local .env file.")
+        ollama_timeout()
+        ollama_think()
         return model, base + "/api/chat", {}
     if provider == "groq":
         model, key = cfg.get("GROQ_MODEL", "").strip(), cfg.get("GROQ_API_KEY", "").strip()
@@ -72,8 +92,10 @@ def post_json(url, headers, payload):
                       headers={"Content-Type": "application/json", **headers}, method="POST")
     # No redirects, no implicit proxy, and never expose remote error bodies.
     opener = build_opener(ProxyHandler({}), NoRedirect())
+    local = url.startswith(("http://127.0.0.1:11434/", "http://localhost:11434/"))
+    timeout = ollama_timeout() if local else GROQ_TIMEOUT
     try:
-        with opener.open(request, timeout=45) as response:
+        with opener.open(request, timeout=timeout) as response:
             raw = response.read(MAX_RESPONSE + 1)
         if len(raw) > MAX_RESPONSE:
             raise ProviderError("Provider response exceeded the size limit.")
@@ -85,8 +107,13 @@ def post_json(url, headers, payload):
         messages = {401: "Provider authentication failed.", 403: "Provider access denied.",
                     404: "Model or provider endpoint not found.", 429: "Provider rate limit or quota reached."}
         raise ProviderError(messages.get(exc.code, f"Provider request failed (HTTP {exc.code}).")) from None
-    except (URLError, TimeoutError, OSError):
-        raise ProviderError("Provider unavailable or timed out. Check the local service or network.") from None
+    except (URLError, TimeoutError, OSError) as exc:
+        reason = exc.reason if isinstance(exc, URLError) else exc
+        if isinstance(reason, TimeoutError):
+            message = f"Ollama did not respond within {timeout} seconds. Warm the model or choose a smaller one." if local else "Groq response timed out."
+        else:
+            message = "Cannot connect to Ollama on port 11434. Check /api/version and the running service." if local else "Cannot connect to Groq. Check the network."
+        raise ProviderError(message) from None
     except (ValueError, UnicodeError):
         raise ProviderError("Provider returned invalid JSON.") from None
 
@@ -97,7 +124,11 @@ async def complete(provider, messages, tools):
     if tools:
         payload["tools"] = tools
     if provider == "ollama":
-        payload["options"] = {"temperature": 0.2, "num_predict": 1024}
+        payload["options"] = {"temperature": 0.2, "num_predict": 512}
+        payload["keep_alive"] = "30m"
+        think = ollama_think()
+        if think is not None:
+            payload["think"] = think
     else:
         payload.update({"temperature": 0.2, "max_completion_tokens": 1024})
         if tools:
