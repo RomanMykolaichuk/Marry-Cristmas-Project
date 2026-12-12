@@ -1,4 +1,4 @@
-name: S1 to S3 verification
+name: S1 to S4 verification
 on:
   push:
   pull_request:
@@ -49,6 +49,8 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
           "$PY" -m scripts.smoke_mcp
+      - name: Setup-and-start check-only route
+        run: python scripts/setup_and_start.py --check-only
       - name: JavaScript syntax check
         run: node --check app/static/app.js
       - uses: actions/upload-artifact@v4

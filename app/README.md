@@ -43,3 +43,7 @@ Select **View synthetic dataset** beside Discover tools. The table loads all val
 ## Optional AI chat — S4
 
 Follow [model setup and acceptance](../docs/instructor/s4.md). Use the same question in Without tools and With real MCP tools modes, then inspect the evidence. A tool-backed status means at least one real MCP call succeeded, not that the answer is correct. Direct mode does not require configuration. No new dependencies are needed. Live provider acceptance remains pending.
+
+## Simplified installation and launch
+
+Windows: double-click `start_windows.cmd` in the project root, or run `py -3.12 scripts/setup_and_start.py`. Ubuntu: `bash start_ubuntu.sh` (Python 3.12 and venv are required). These launchers use the same platform locks, create `.venv` if absent, install libraries, run preflight and a real smoke test, then start the host. An existing incomplete virtual environment is not deleted. Rename it if instructed and retry. The launchers do not install Python itself or bypass institutional restrictions. For diagnosis, add `--check-only` to the Python or Ubuntu command. S3-DEP-01 remains open pending a clean physical installation.
