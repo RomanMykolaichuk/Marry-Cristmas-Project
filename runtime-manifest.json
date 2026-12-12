@@ -1,6 +1,6 @@
 {
   "revision": 2,
-  "status": "S5 diagnostics and regression coverage; physical setup and live model checks remain open",
+  "status": "S11A separate authenticated instructor HTTP hub; physical tunnel and live models remain open",
   "python": "3.12",
   "sdk": {
     "package": "mcp",
@@ -31,5 +31,10 @@
     "locks/ubuntu-py312.txt"
   ],
   "verified_reference_commit": "5597001ac1fdee820ac1620722094799932e9aa0",
-  "model_adapters": "Official Ollama Python SDK 0.6.5 and Groq Python SDK 1.7.0"
+  "model_adapters": "Official Ollama Python SDK 0.6.5 and Groq Python SDK 1.7.0",
+  "transports": {
+    "reference": "stdio",
+    "instructor_hub": "streamable-http",
+    "hub_port": 8765
+  }
 }
