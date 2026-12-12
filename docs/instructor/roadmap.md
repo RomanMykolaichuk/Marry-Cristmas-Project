@@ -24,3 +24,5 @@ Prioritise P0 before P1; if time is short, defer advanced delivery rather than r
 Each sprint records exact version and observed evidence. Use temporary sprint branches and passing Windows/Ubuntu checks before merge. Remove merged branches manually if the connector cannot delete them. Never force-push. S11C publishes CP0–CP4 recovery archives with SHA-256 checksums, separately from personal work.
 
 Status note: S12 automated checks passed and were merged. Physical acceptance is deferred per D17; S13 prepares the runbooks and rehearsal record without claiming the sessions were rehearsed. S14 and S15 may prepare readiness and release-candidate materials; go/no-go remains an instructor decision based on actual evidence.
+
+S14 provides readiness materials, not verified attendance. The blank roster and communication drafts are public templates only; actual records remain private. No launch decision is made by the local summary.

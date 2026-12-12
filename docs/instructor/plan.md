@@ -36,3 +36,6 @@ For pre-release acceptance use the [S12 participant journey guide](s12.md), foll
 
 ## Detailed instructor delivery kit (S13)
 Use the [S13 dashboard](s13.md), [Day 1](rehearsal/day1.md), [Day 3](rehearsal/day3.md), [Day 5](rehearsal/day5.md), [independent work](rehearsal/independent.md) and [cue sheet](rehearsal/cue-sheet.md). Physical rehearsal and human tests are deferred, not passed. Essential is the default; keep remote/AI demonstrations optional and disabled unless verified.
+
+## Participant readiness (S14)
+Use the [S14 guide](s14.md) and [Get Ready page](../../web/get-ready.html). Collect only short private replies, record actual checks and confirm 6–8 participants. No invitations or meeting bookings are implied. Keep optional technical readiness independent of Essential and retain the deferred human gates for the S15 go/no-go.

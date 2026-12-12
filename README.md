@@ -22,7 +22,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S13 instructor rehearsal materials
+## Current implementation: S14 participant readiness materials
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -61,3 +61,6 @@ See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real brow
 
 ### Instructor delivery kit
 [Instructor rehearsal dashboard](docs/instructor/s13.md) · [Quick cue sheet](docs/instructor/rehearsal/cue-sheet.md). Detailed English 90-minute live runbooks for Days 1, 3 and 5, independent missions, demonstration prompts, recovery choices and a rehearsal record template. Physical rehearsals are deferred at the instructor's request; no unperformed test is marked PASS.
+
+### Participant readiness
+[Five-minute Get Ready page](web/get-ready.html) · [Instructor S14 guide](docs/instructor/s14.md) · [Communication drafts](docs/instructor/readiness/messages.md). The portal collects no readiness data. Copy the blank roster into private/ for local aggregate reporting; never publish completed records. Actual readiness, meeting arrangements and physical gates remain open.

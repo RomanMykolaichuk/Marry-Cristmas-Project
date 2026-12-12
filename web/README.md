@@ -21,3 +21,6 @@ The staged site includes fifteen standalone CP0–CP4 archives and individual SH
 
 ## S12 journey checks
 CP0 runs ordinary Python without installing MCP. The portal provides direct no-JavaScript recovery links. Automated browser and fresh-starter checks run in the Participant journey workflow; novice timings and actual meeting/VS Code access remain physical acceptance items.
+
+## S14 readiness
+get-ready.html and readiness-reply.txt are included in the public and offline portal. They do not collect or send data; participants reply privately. No actual readiness records are published. The meeting access check remains independent of offline learning access.
