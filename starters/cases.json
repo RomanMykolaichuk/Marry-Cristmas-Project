@@ -1,0 +1,194 @@
+{
+  "research": {
+    "title": "Research Data Analyst",
+    "csv": "research",
+    "data": "research_data.csv",
+    "limit": "Observed paired differences do not establish causation.",
+    "adapt": "Change a synthetic post-test score by a known amount, predict the new mean, then update the expected checks and verify. For example, add 5 to the first A post-test: A mean gain becomes 23.0 and A–B becomes 15.2.",
+    "tools": [
+      {
+        "name": "get_group_data",
+        "signature": "group: str",
+        "args": "group",
+        "schema": "GroupData",
+        "description": "Retrieve synthetic records for A or B.",
+        "valid": {
+          "group": "A"
+        },
+        "expected": {
+          "group": "A",
+          "count": 5
+        },
+        "invalid": {
+          "group": "C"
+        }
+      },
+      {
+        "name": "calculate_learning_gain",
+        "signature": "group: str",
+        "args": "group",
+        "schema": "LearningGain",
+        "description": "Compute mean paired score gain in points.",
+        "valid": {
+          "group": "B"
+        },
+        "expected": {
+          "group": "B",
+          "mean_gain": 7.8
+        },
+        "invalid": {
+          "group": "C"
+        }
+      },
+      {
+        "name": "compare_groups",
+        "signature": "group_a: str, group_b: str",
+        "args": "group_a, group_b",
+        "schema": "GroupComparison",
+        "description": "Compare distinct groups, first minus second.",
+        "valid": {
+          "group_a": "A",
+          "group_b": "B"
+        },
+        "expected": {
+          "mean_gain_a": 22,
+          "mean_gain_b": 7.8,
+          "difference": 14.2
+        },
+        "invalid": {
+          "group_a": "A",
+          "group_b": "A"
+        }
+      }
+    ]
+  },
+  "literature": {
+    "title": "Academic Literature Assistant",
+    "csv": "literature",
+    "data": "literature.csv",
+    "limit": "All titles are fictional. Metadata cannot establish findings or publication quality.",
+    "adapt": "Add a fictional education entry with a 2026 year and review method. Predict the new filter count and update the test before running it.",
+    "tools": [
+      {
+        "name": "get_reference",
+        "signature": "id: str",
+        "args": "id",
+        "schema": "Reference",
+        "description": "Look up a fictional metadata record by ID.",
+        "valid": {
+          "id": "L2"
+        },
+        "expected": {
+          "id": "L2",
+          "title": "Academic writing support",
+          "year": 2025
+        },
+        "invalid": {
+          "id": "L9"
+        }
+      },
+      {
+        "name": "filter_references",
+        "signature": "topic: str, min_year: int",
+        "args": "topic, min_year",
+        "schema": "Selection",
+        "description": "Find metadata by topic and minimum year.",
+        "valid": {
+          "topic": "education",
+          "min_year": 2025
+        },
+        "expected": {
+          "ids": [
+            "L2",
+            "L5"
+          ],
+          "count": 2
+        },
+        "invalid": {
+          "topic": "education",
+          "min_year": 1900
+        }
+      },
+      {
+        "name": "count_by_method",
+        "signature": "topic: str",
+        "args": "topic",
+        "schema": "MethodCounts",
+        "description": "Count recorded research methods in a topic.",
+        "valid": {
+          "topic": "research"
+        },
+        "expected": {
+          "counts": {
+            "review": 1,
+            "survey": 1,
+            "case study": 1
+          }
+        },
+        "invalid": {
+          "topic": "unknown"
+        }
+      }
+    ]
+  },
+  "planner": {
+    "title": "Research Project Planner",
+    "csv": "planner",
+    "data": "planner.csv",
+    "limit": "Planned hours are estimates, not actual productivity or a completion guarantee.",
+    "adapt": "Mark one pending synthetic task as done, predict the new remaining hours and completion percentage, then update your expected checks.",
+    "tools": [
+      {
+        "name": "list_phase_tasks",
+        "signature": "phase: str",
+        "args": "phase",
+        "schema": "Tasks",
+        "description": "Retrieve tasks and planned hours for one phase.",
+        "valid": {
+          "phase": "Experiment"
+        },
+        "expected": {
+          "phase": "Experiment",
+          "count": 2
+        },
+        "invalid": {
+          "phase": "unknown"
+        }
+      },
+      {
+        "name": "calculate_remaining_hours",
+        "signature": "phase: str",
+        "args": "phase",
+        "schema": "Remaining",
+        "description": "Sum pending planned hours for one phase or All.",
+        "valid": {
+          "phase": "All"
+        },
+        "expected": {
+          "remaining_hours": 20
+        },
+        "invalid": {
+          "phase": "unknown"
+        }
+      },
+      {
+        "name": "summarize_progress",
+        "signature": "phase: str",
+        "args": "phase",
+        "schema": "Progress",
+        "description": "Calculate completed-hour percentage for one phase or All.",
+        "valid": {
+          "phase": "All"
+        },
+        "expected": {
+          "completed_hours": 13,
+          "total_hours": 33,
+          "completed_percent": 39.4
+        },
+        "invalid": {
+          "phase": "unknown"
+        }
+      }
+    ]
+  }
+}

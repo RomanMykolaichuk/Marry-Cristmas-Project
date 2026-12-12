@@ -4,12 +4,13 @@ import hashlib
 import shutil
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from scripts.package_starters import build_starters
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 FILES = (
     "index.html", "missions.html", "cases.html", "playground.html", "demo-guide.html",
-    "help.html", "fallback.html", "vscode-lab.html",
+    "help.html", "fallback.html", "vscode-lab.html", "starter-lab.html",
     "config/copilot-remote.example.json", "config/copilot-loopback.example.json",
     "config/local-legacy-remote.example.json", "config/local-legacy-stdio.example.json", "style.css", "missions.css", "playground.css",
     "app.js", "playground-core.js", "playground.js", "favicon.svg", "project.avif",
@@ -52,6 +53,7 @@ def build(output):
             z.writestr(info, data)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     archive.with_suffix(".zip.sha256").write_text(digest + "  " + archive.name + "\n", encoding="ascii")
+    build_starters(output)
     return archive
 
 
