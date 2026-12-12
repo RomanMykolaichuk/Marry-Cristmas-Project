@@ -1,0 +1,14 @@
+{
+  "version": "v1.0.0-rc.1",
+  "status": "release-candidate",
+  "programme_revision": 3,
+  "freeze": "feature freeze; fixes only after review",
+  "delivery_authorized": false,
+  "physical_acceptance": "DEFERRED",
+  "optional_live_model": "NOT CHECKED",
+  "external_mcp": "NOT CHECKED",
+  "vscode_live_host": "NOT CHECKED",
+  "license_approval": "PENDING",
+  "base_commit": "746b66398b840d29f9d15373be4285a1c45b1ecd",
+  "build_identity": "Exact source commit recorded by release packaging; not a mutable branch identifier."
+}

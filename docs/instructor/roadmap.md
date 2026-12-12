@@ -26,3 +26,5 @@ Each sprint records exact version and observed evidence. Use temporary sprint br
 Status note: S12 automated checks passed and were merged. Physical acceptance is deferred per D17; S13 prepares the runbooks and rehearsal record without claiming the sessions were rehearsed. S14 and S15 may prepare readiness and release-candidate materials; go/no-go remains an instructor decision based on actual evidence.
 
 S14 provides readiness materials, not verified attendance. The blank roster and communication drafts are public templates only; actual records remain private. No launch decision is made by the local summary.
+
+S15: candidate v1.0.0-rc.1, [release gates](s15.md) and [instructor entry point](START-HERE.md). Feature freeze; release-candidate archive checks are distinct from human go/no-go. Do not interpret the development sprint count as delivery readiness.

@@ -24,3 +24,6 @@ CP0 runs ordinary Python without installing MCP. The portal provides direct no-J
 
 ## S14 readiness
 get-ready.html and readiness-reply.txt are included in the public and offline portal. They do not collect or send data; participants reply privately. No actual readiness records are published. The meeting access check remains independent of offline learning access.
+
+## Release candidate v1.0.0-rc.1
+See ../docs/instructor/s15.md for versioned backups and deferred acceptance gates. The public site contains participant learning materials only; the instructor kit and actual recorded evidence are separate artifacts. No live access is promised by the release version.

@@ -4,7 +4,7 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** planned pilot; implementation in progress. Revision MCP 3. All repository content and instruction are in English.
+**Status:** v1.0.0-rc.1 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
@@ -20,9 +20,9 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 [Learning portal source](web/index.html) · [Portal guide](web/README.md) · [Interactive Playground](web/playground.html). [Live learning portal](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/): instructor reported general site operation on 12 December; exact version and detailed physical checks remain unverified.
 
-See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
+Start with the [instructor dashboard](docs/instructor/START-HERE.md) and [release gates](docs/instructor/s15.md). See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S14 participant readiness materials
+## Current implementation: S15 release candidate
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -64,3 +64,6 @@ See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real brow
 
 ### Participant readiness
 [Five-minute Get Ready page](web/get-ready.html) · [Instructor S14 guide](docs/instructor/s14.md) · [Communication drafts](docs/instructor/readiness/messages.md). The portal collects no readiness data. Copy the blank roster into private/ for local aggregate reporting; never publish completed records. Actual readiness, meeting arrangements and physical gates remain open.
+
+### Release candidate
+[Version manifest](release.json) · [Changelog](CHANGELOG.md) · [S15 release instructions](docs/instructor/s15.md). The Release candidate verification workflow produces four versioned ZIP archives, exact commit provenance and SHA-256 checksums. It does not publish a GitHub Release, approve delivery or substitute for the deferred physical gates. Freeze features; use reviewed fixes and a new candidate version for changes after freeze.

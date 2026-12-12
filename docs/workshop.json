@@ -3,7 +3,7 @@
   "title": "Model Context Protocol (MCP) for Science & Education",
   "revision": 3,
   "language": "English",
-  "status": "planned pilot",
+  "status": "technical release candidate; pilot authorization pending",
   "participants": {
     "minimum": 6,
     "maximum": 8,
@@ -89,5 +89,6 @@
     "day2_minutes": 30,
     "day4_minutes": 30
   },
-  "go_no_go_date": null
+  "go_no_go_date": null,
+  "release_version": "v1.0.0-rc.1"
 }

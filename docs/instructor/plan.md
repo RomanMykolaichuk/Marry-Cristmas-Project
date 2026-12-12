@@ -39,3 +39,6 @@ Use the [S13 dashboard](s13.md), [Day 1](rehearsal/day1.md), [Day 3](rehearsal/d
 
 ## Participant readiness (S14)
 Use the [S14 guide](s14.md) and [Get Ready page](../../web/get-ready.html). Collect only short private replies, record actual checks and confirm 6–8 participants. No invitations or meeting bookings are implied. Keep optional technical readiness independent of Essential and retain the deferred human gates for the S15 go/no-go.
+
+## Release candidate
+Start with [START-HERE](START-HERE.md) and [S15 release instructions](s15.md). Version v1.0.0-rc.1 is a technical candidate; physical tests remain deferred and authorization NOT MADE.

@@ -1,6 +1,6 @@
 {
   "revision": 2,
-  "status": "S11A separate authenticated instructor HTTP hub; physical tunnel and live models remain open",
+  "status": "v1.0.0-rc.1 technical candidate; physical acceptance deferred; actual source SHA in BUILD-INFO.json",
   "python": "3.12",
   "sdk": {
     "package": "mcp",
@@ -16,7 +16,7 @@
   "transport": "stdio",
   "core_model_required": false,
   "core_paid_service_required": false,
-  "dependency_lock_status": "Updated for both official SDKs; hosted and physical verification required",
+  "dependency_lock_status": "Hosted Windows/Ubuntu verified through S14; final candidate CI and physical acceptance separate",
   "app_dependencies": {
     "fastapi": "0.165.2",
     "uvicorn": "0.56.0",
@@ -36,5 +36,6 @@
     "reference": "stdio",
     "instructor_hub": "streamable-http",
     "hub_port": 8765
-  }
+  },
+  "release_version": "v1.0.0-rc.1"
 }
