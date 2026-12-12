@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 FILES = (
     "index.html", "missions.html", "cases.html", "playground.html", "demo-guide.html",
-    "help.html", "fallback.html", "vscode-lab.html", "starter-lab.html",
+    "help.html", "fallback.html", "vscode-lab.html", "starter-lab.html", "get-ready.html", "readiness-reply.txt",
     "config/copilot-remote.example.json", "config/copilot-loopback.example.json",
     "config/local-legacy-remote.example.json", "config/local-legacy-stdio.example.json", "style.css", "missions.css", "playground.css",
     "app.js", "playground-core.js", "playground.js", "favicon.svg", "project.avif",
