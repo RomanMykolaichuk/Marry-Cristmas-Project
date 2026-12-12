@@ -51,3 +51,7 @@ Windows: double-click `start_windows.cmd` in the project root, or run `py -3.12 
 ## Project artwork
 
 The Merry Christmas Project artwork is bundled locally as `app/static/merry-christmas-project.avif` and shown in the home page header. It is a web-optimised version of the instructor-provided visual (780 × 439 pixels). No external image host or client-side script is required.
+
+## Local diagnostics — S5
+
+Run checks in the web panel to inspect actual reference data, discovery, comparison and rejection/recovery. Copy the report for support after reviewing it. For environment problems, run the diagnostic CLI from the project root with the virtual environment interpreter; if it cannot start, run the setup launcher first. The report intentionally excludes paths, credentials and raw logs. It does not contact model providers or prove browser usability.

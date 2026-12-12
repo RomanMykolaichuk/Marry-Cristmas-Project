@@ -13,7 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from reference.client import create_client
 from reference import research
-from app import providers, model_chat
+from app import providers, model_chat, diagnostics
 from typing import Literal
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -194,6 +194,11 @@ class ChatRequest(BaseModel):
     provider: Literal["ollama", "groq"]
     prompt: str = Field(min_length=1, max_length=1500)
     with_tools: bool = True
+
+
+@app.get("/api/diagnostics")
+async def local_diagnostics():
+    return await diagnostics.reference_checks()
 
 
 @app.get("/api/providers")

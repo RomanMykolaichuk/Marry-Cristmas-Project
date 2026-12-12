@@ -76,7 +76,14 @@
       <h3>Actual tool-call evidence</h3><pre id="chat-evidence">No tool calls yet.</pre>
       <button id="chat-copy" type="button" class="secondary" disabled>Copy evidence</button>
     </section>
+    <section class="panel diagnostics-panel" aria-labelledby="diagnostics-heading">
+      <div class="panel-title"><h2 id="diagnostics-heading">6. Local diagnostics</h2><button id="run-diagnostics" type="button" class="secondary">Run checks</button></div>
+      <p>Verify the reference dataset, real MCP connection, known calculations and error recovery. No model requests or keys are needed.</p>
+      <p id="diagnostics-status" role="status" aria-live="polite">Not checked.</p>
+      <pre id="diagnostics-report">Run checks to create a shareable report.</pre>
+      <button id="copy-diagnostics" type="button" class="secondary" disabled>Copy diagnostic report</button>
+    </section>
     <section class="note"><h2>Try the reference case</h2><p>Discover the tools, select <code>calculate_learning_gain</code> and enter A. Expect 22.0 score points. Compare A and B to obtain 14.2 points. Try C to observe a real tool error.</p><p>These synthetic data illustrate descriptive calculations, not statistical significance or causal impact. No personal or confidential data should be entered.</p></section>
-  </main><footer class="shell">Merry Christmas Project · Sprint S4 · Local learning application</footer>
+  </main><footer class="shell">Merry Christmas Project · Sprint S5 · Local learning application</footer>
 </body>
 </html>

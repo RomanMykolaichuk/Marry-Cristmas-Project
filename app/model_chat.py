@@ -66,7 +66,9 @@ async def run_chat(provider, prompt, with_tools):
             for round_index in range(MAX_ROUNDS):
                 events.append("Model request " + str(round_index + 1) + ": " + provider)
                 model, message = await providers.complete(provider, messages, definitions)
-                requested = message.get("tool_calls") or []
+                requested = message.get("tool_calls", [])
+                if requested is None:
+                    requested = []
                 if not isinstance(requested, list):
                     raise providers.ProviderError("Invalid model tool-call format.")
                 if not requested:
@@ -86,15 +88,22 @@ async def run_chat(provider, prompt, with_tools):
                              "tool_calls": requested}
                 if provider == "ollama" and isinstance(message.get("thinking"), str):
                     assistant["thinking"] = message["thinking"]
-                messages.append(assistant)
+                # Validate the entire batch before dispatching any tool.
+                parsed = []
+                seen_ids = set()
                 for call in requested:
                     try:
                         name, args = parse_call(call)
                         call_id = call.get("id") if provider == "groq" else None
-                        if provider == "groq" and (not isinstance(call_id, str) or not call_id):
+                        if provider == "groq" and (not isinstance(call_id, str) or not call_id or call_id in seen_ids):
                             raise ValueError
+                        if call_id is not None:
+                            seen_ids.add(call_id)
+                        parsed.append((name, args, call_id))
                     except (KeyError, TypeError, ValueError, AttributeError):
-                        return finish("rejected", error="Malformed model tool call; no dispatch.")
+                        return finish("rejected", error="Malformed model tool-call batch; no dispatch from this batch.")
+                messages.append(assistant)
+                for name, args, call_id in parsed:
                     record = {"name": name, "arguments": args, "status": "rejected"}
                     calls.append(record)
                     events.append("Model requested: " + name)
