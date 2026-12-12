@@ -1,4 +1,4 @@
-name: S1 to S5 verification
+name: Technical foundation verification
 on:
   push:
   pull_request:
@@ -57,8 +57,19 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
           "$PY" -m scripts.diagnose
           "$PY" -m scripts.http_smoke
+      - name: Capture actual direct demonstration evidence
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
+          "$PY" -m scripts.capture_demo
       - name: JavaScript syntax check
-        run: node --check app/static/app.js
+        run: |
+          node --check app/static/app.js
+          node --check app/static/demo.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: direct-demo-${{ matrix.os }}
+          path: evidence.local/s8-direct.json
       - uses: actions/upload-artifact@v4
         with:
           name: resolved-${{ matrix.os }}

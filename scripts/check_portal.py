@@ -62,7 +62,16 @@ def main():
                 target = Portal()
                 target.feed((WEB / file).read_text(encoding="utf-8"))
                 assert fragment in target.ids, ref
-    print("PASS: six missions, four playground activities, local resources and fragment links.")
+    guide = Portal()
+    guide.feed((WEB / "demo-guide.html").read_text(encoding="utf-8"))
+    for ref in guide.refs:
+        file, _, fragment = ref.partition("#")
+        assert (WEB / file).is_file(), ref
+        if fragment:
+            target = Portal()
+            target.feed((WEB / file).read_text(encoding="utf-8"))
+            assert fragment in target.ids, ref
+    print("PASS: six missions, four playground activities, demonstration guide and local links.")
 
 
 if __name__ == "__main__":
