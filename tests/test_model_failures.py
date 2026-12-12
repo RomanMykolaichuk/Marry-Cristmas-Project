@@ -14,7 +14,7 @@ def call(name="get_group_data", args=None, identifier="one"):
 
 
 @pytest.mark.parametrize("reply", [
-    {"tool_calls": [call(), {"function": {"name": "x", "arguments": "{broken"}}}]},
+    {"tool_calls": [call(), {"function": {"name": "x", "arguments": "{broken"}}]},
     {"tool_calls": [call(), call(identifier="one")]},
     {"tool_calls": [call(args=[])]},
     {"tool_calls": {}},
