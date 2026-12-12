@@ -1,6 +1,6 @@
 {
   "revision": 2,
-  "status": "S3 automated and physical functional checks passed; S4 implementation pending live provider checks",
+  "status": "S5 diagnostics and regression coverage; physical setup and live model checks remain open",
   "python": "3.12",
   "sdk": {
     "package": "mcp",

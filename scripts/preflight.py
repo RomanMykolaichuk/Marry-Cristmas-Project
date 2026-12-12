@@ -1,7 +1,6 @@
 """Verify the complete platform lock without model access or credentials."""
 import importlib
 import importlib.metadata
-import json
 import platform
 import subprocess
 import sys
@@ -10,7 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> int:
-    manifest = json.loads((ROOT / "runtime-manifest.json").read_text(encoding="utf-8"))
     failures = []
     print(f"Python: {platform.python_version()} | OS: {platform.system()}")
     if sys.version_info[:2] != (3, 12):

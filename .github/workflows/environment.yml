@@ -1,4 +1,4 @@
-name: S1 to S4 verification
+name: S1 to S5 verification
 on:
   push:
   pull_request:
@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,6 +51,12 @@ jobs:
           "$PY" -m scripts.smoke_mcp
       - name: Setup-and-start check-only route
         run: python scripts/setup_and_start.py --check-only
+      - name: Shareable diagnostic and actual HTTP smoke
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
+          "$PY" -m scripts.diagnose
+          "$PY" -m scripts.http_smoke
       - name: JavaScript syntax check
         run: node --check app/static/app.js
       - uses: actions/upload-artifact@v4

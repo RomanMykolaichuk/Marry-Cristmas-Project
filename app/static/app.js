@@ -194,3 +194,24 @@ $("chat-copy").addEventListener("click", async () => {
   catch { $("chat-status").textContent = "Select and copy the evidence manually."; }
 });
 checkProviders();
+
+let diagnosticReport = null;
+$("run-diagnostics").addEventListener("click", async () => {
+  $("run-diagnostics").disabled = true; $("copy-diagnostics").disabled = true;
+  diagnosticReport = null; $("diagnostics-report").textContent = "No report yet.";
+  $("diagnostics-status").textContent = "Checking local reference…";
+  try {
+    const data = await request("/api/diagnostics");
+    diagnosticReport = JSON.stringify(data, null, 2);
+    $("diagnostics-report").textContent = diagnosticReport;
+    $("diagnostics-status").textContent = "Core diagnostics: " + data.core_status + ". Optional providers not live-tested.";
+    $("copy-diagnostics").disabled = false;
+  } catch {
+    $("diagnostics-status").textContent = "Cannot run diagnostics. Check the local web host.";
+  } finally { $("run-diagnostics").disabled = false; }
+});
+$("copy-diagnostics").addEventListener("click", async () => {
+  if (!diagnosticReport) return;
+  try { await navigator.clipboard.writeText(diagnosticReport); $("diagnostics-status").textContent = "Diagnostic report copied."; }
+  catch { $("diagnostics-status").textContent = "Select and copy the report manually."; }
+});

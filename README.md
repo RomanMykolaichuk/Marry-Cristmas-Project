@@ -20,7 +20,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S4
+## Current implementation: S5
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -29,3 +29,8 @@ From the repository root, install the updated locks using `bash scripts/run.sh -
 ### Simplified local setup
 
 Windows: double-click `start_windows.cmd` or run `py -3.12 scripts/setup_and_start.py` from the project directory. Ubuntu: `bash start_ubuntu.sh`. The launcher installs the locked libraries, checks the environment and performs a real MCP smoke test before opening the local host. Use `--check-only` with the Python script or Ubuntu wrapper to verify without starting the host. Local clean-install acceptance remains open (S3-DEP-01).
+
+
+### Diagnostics and regression checks
+
+Use **Run checks** in the Local diagnostics panel for a real reference verification with no provider requests. For a shareable environment report, run `.venv\Scripts\python.exe -m scripts.diagnose` (Windows) or `.venv/bin/python -m scripts.diagnose` (Ubuntu). See [S5 instructor guide](docs/instructor/s5.md). Hosted tests are distinct from clean physical installation and live model checks.
