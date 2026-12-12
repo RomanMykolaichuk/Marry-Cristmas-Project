@@ -2,12 +2,8 @@
 
 **Merry Christmas Project: Model Context Protocol (MCP) for Science & Education**
 
-We invite doctoral students, researchers, university teachers and instructors to a small international hands-on online bootcamp. Participants will create and test their own academic tools for artificial intelligence (AI), using guided Python examples, synthetic or public data and the Model Context Protocol.
+Doctoral students, researchers, university teachers and instructors are invited to a small English-language online bootcamp (6–8 participants), 18–23 December 2026. Live sessions: 18, 21 and 23 December, 90 minutes each. Two independent missions require 35–45 minutes each; optional technical work extends the total learning opportunity to 10.5 hours. Day 0 browser readiness takes about five minutes.
 
-The programme consists of three 90-minute instructor-led sessions and two independent three-hour practical days (10.5 hours of core learning). Technical preparation precedes Day 1. No specific weekdays or dates have been announced. English is the working language. The pilot is designed for 6–8 participants and one instructor.
+Explore how artificial intelligence (AI) can use academic tools and data, verify results, and design a tool for your own work. Essential participants need a computer, modern browser, internet and working English. Advanced participants may use Python 3.12, Visual Studio Code, GitHub and optional AI services to build real servers. No paid subscription is required. Remote MCP and model demonstrations depend on verified availability.
 
-The main outcome is an independently reviewable MCP server containing three read-only tools, tests and documentation. Connecting a language model is optional; paid software is not required. Final projects are submitted within seven calendar days after Day 5. No compulsory final presentation is required.
-
-If interested, please indicate your academic field, computer operating system, installation permissions and availability via the private channel to be agreed with the instructor. Do not send passwords or confidential research data.
-
-Dates, access links and participation arrangements will be confirmed separately.
+Individual submissions are due 30 December; no compulsory presentation. Meeting times, access links and private submission arrangements will be confirmed separately.
