@@ -16,7 +16,7 @@ def test_groq_denial_redacted(monkeypatch, code, text):
     def handler(request):
         return httpx.Response(403, json={"error":{"code": code, "message":"private-secret"}})
     monkeypatch.setattr(providers, "groq_client", lambda key: groq.Groq(
-        api_key="dummy", max_retries=0, base_url="https://api.groq.com/openai/v1",
+        api_key="dummy", max_retries=0, base_url="https://api.groq.com",
         http_client=httpx.Client(transport=httpx.MockTransport(handler), trust_env=False)))
     with pytest.raises(providers.ProviderError) as exc:
         providers.groq_request({"Authorization":"Bearer dummy"}, {"model":"test","messages":[{"role":"user","content":"test"}]})
