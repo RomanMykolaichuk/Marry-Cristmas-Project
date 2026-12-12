@@ -12,3 +12,6 @@ Open missions.html for the full programme, cases.html for the three prepared dat
 
 ## S10 recovery
 Open help.html for the five-minute recovery rule and fallback.html for manual/printable exercises. The online-only ZIP and checksum links are created by the Pages build. To generate them locally run `python -m scripts.package_portal --output _site` from the repository root (use a new or empty directory). Distribute only the generated archive, not a copy of the whole repository. `python -m scripts.check_offline` verifies archive content, checksum and internal links. Real MCP and model evidence are not included in the offline learning pack.
+
+## S11B optional VS Code lab
+vscode-lab.html and config/ contain public, credential-free examples for the current Copilot and deprecated Local formats. Included in the offline pack for reference only. Actual HTTP access and host tool calls need a verified server and appropriate account. No configuration is activated by opening the portal.
