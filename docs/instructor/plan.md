@@ -31,3 +31,5 @@ Essential: completed experiments, evidence interpretation, individual tool desig
 
 ## Release gates
 Follow the [roadmap](roadmap.md). Essential portal access and offline recovery must work without credentials. Real MCP and live model evidence are distinct. Remote access and VS Code compatibility must be physically tested; no claim of availability before acceptance. S3-DEP-01 remains open. 
+
+For pre-release acceptance use the [S12 participant journey guide](s12.md), followed by the timed S13 instructor rehearsal. Do not mark unobserved participant timings or external access as PASS.

@@ -22,7 +22,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S11C participant starters
+## Current implementation: S12 participant journey verification
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -54,4 +54,7 @@ Separate temporary authenticated service on loopback port 8765; see [S11A instru
 [Participant lab](web/vscode-lab.html) · [Instructor S11B guide](docs/instructor/s11b.md). Generate a machine-specific Copilot Global stdio entry with `python -m scripts.vscode_config stdio` in the virtual environment. Remote and loopback HTTP examples contain environment references only. No active configuration or credentials are installed. Actual VS Code host and tunnel acceptance remain pending.
 
 ### Participant Python Starter Lab
-[Starter lab](web/starter-lab.html) · [S11C instructor guide](docs/instructor/s11c.md). Three standalone case projects, each with five deterministic CP0–CP4 recovery archives and SHA-256 checksums. Build with `python -m scripts.package_portal --output _site`. Python 3.12 and initial dependency access required; no model service. Essential remains browser-first.
+[Starter lab](web/starter-lab.html) · [S11C instructor guide](docs/instructor/s11c.md). Three standalone case projects, each with five deterministic CP0–CP4 recovery archives and SHA-256 checksums. Build with `python -m scripts.package_portal --output _site`. Python 3.12 required; CP0 has no package dependency, CP1–CP4 need initial dependency access; no model service. Essential remains browser-first.
+
+### Participant journey verification
+See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real browser interaction, downloaded offline files, no-JavaScript fallback, and fresh standalone starter setup. Automated results are not a substitute for human novice timing, real VS Code access, or meeting readiness.
