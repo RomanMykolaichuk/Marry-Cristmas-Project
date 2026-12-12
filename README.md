@@ -22,7 +22,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S10 recovery and learning support
+## Current implementation: S11A instructor MCP hub
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -46,3 +46,6 @@ Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instruct
 
 ### Offline learning and support
 [Help centre](web/help.html) · [Printable activities](web/fallback.html). Generate a public-only portal and offline ZIP with `python -m scripts.package_portal --output _site` in a new or empty directory. Pages publishes the resulting archive and SHA-256 checksum. The offline package does not contain any server, credentials or actual model evidence.
+
+### Instructor Academic MCP Hub — Streamable HTTP
+Separate temporary authenticated service on loopback port 8765; see [S11A instructor guide](docs/instructor/s11a.md). Start with `.\scripts\start_hub.ps1` or `bash scripts/start_hub.sh` after setup. Test with `python -m scripts.probe_hub --clients 8` inside the virtual environment. VS Code port forwarding must be configured and physically verified by the instructor; never forward the toolbox port. No model credentials needed. Remote acceptance remains pending.

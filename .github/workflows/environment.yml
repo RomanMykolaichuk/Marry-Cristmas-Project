@@ -49,6 +49,11 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
           "$PY" -m scripts.smoke_mcp
+      - name: Instructor hub real HTTP acceptance
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
+          "$PY" -m pytest tests/test_hub.py -q
       - name: Setup-and-start check-only route
         run: python scripts/setup_and_start.py --check-only
       - name: Shareable diagnostic and actual HTTP smoke

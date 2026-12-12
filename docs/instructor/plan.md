@@ -24,7 +24,7 @@ Essential workload 340–360 minutes, excluding Day 0. Optional extensions bring
 Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4: select an academic question and specify data, tool behaviour, known answer, invalid input and limitation. Use browser-only materials. No required coding or AI account.
 
 ## Advanced route
-Optional technical work uses the existing local toolbox, guided Python changes and S11C starter. S11A/B provide instructor Streamable HTTP service and local/remote VS Code connections. Only demonstrate a remote service after an independent external-account test. Never forward the local web host. Participants do not need to publish a server to pass.
+Optional technical work uses the existing local toolbox, guided Python changes and S11C starter. The [S11A instructor hub guide](s11a.md) covers local and remote Streamable HTTP verification. S11B covers VS Code client configuration. Only demonstrate a remote service after an independent external-account test. Never forward the local web host. Participants do not need to publish a server to pass.
 
 ## Assessment and support
 Essential: completed experiments, evidence interpretation, individual tool design with verification and limitation. Advanced: Essential criteria plus three real read-only tools, tests, source and reproducible documentation. Record evidence type (simulation, instructor demonstration, own real call) separately. Submit privately by 30 December 2026; exact cutoff time pending. Use public or synthetic data only. Five-minute technical troubleshooting cap during live instruction; switch to Essential fallback. Optional independent-day support windows up to 30 minutes, to be confirmed.
