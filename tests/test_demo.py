@@ -8,6 +8,9 @@ def test_demo_page():
     with TestClient(main.app, base_url="http://127.0.0.1:8000") as client:
         page = client.get("/demo")
         assert page.status_code == 200
+        assert 'id="question"' in page.text
+        assert "Academic question — sent to both modes" in page.text
+        assert "Check Groq access" in page.text
         assert "Ask without tools" in page.text
         assert "Ask with tools" in page.text
         assert "Request group C" in page.text
