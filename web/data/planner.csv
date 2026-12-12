@@ -1,0 +1,7 @@
+id,task,phase,hours,status
+P1,Define research question,Design,4,done
+P2,Prepare data,Design,6,done
+P3,Run pilot,Experiment,8,pending
+P4,Analyse pilot,Experiment,5,pending
+P5,Draft findings,Reporting,7,pending
+P6,Review manuscript,Reporting,3,done

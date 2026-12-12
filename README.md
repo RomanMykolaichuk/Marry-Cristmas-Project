@@ -22,7 +22,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S8 instructor demonstration
+## Current implementation: S9 learning missions
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -40,3 +40,6 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 ### Instructor demonstration
 
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.
+
+### Participant learning materials
+[Full daily missions](web/missions.html) · [Three academic cases](web/cases.html) · [Individual worksheet](web/worksheet.txt). S9 retains browser-first Essential and optional Advanced requirements; literature and planning are design examples, not deployed servers.
