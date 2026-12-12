@@ -1,0 +1,166 @@
+"""Exercise the published layout and offline archive with real Chromium.
+
+Requires the test-only Playwright package and Chromium, not participant software.
+"""
+import hashlib
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+from zipfile import ZipFile
+from playwright.sync_api import sync_playwright, expect
+from scripts.package_portal import build, FILES
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def challenge(page):
+    expect(page.locator("#reveal")).to_be_hidden()
+    page.locator('input[name="vote"][value="unknown"]').check()
+    page.get_by_role("button", name="Reveal evidence").click()
+    expect(page.locator("#vote-feedback")).to_contain_text("Correct")
+    expect(page.locator("#reveal")).to_be_visible()
+
+
+def experiments(page):
+    page.locator("#pre-a").fill("55")
+    page.locator("#prediction").select_option("A")
+    page.get_by_role("button", name="Calculate and verify").click()
+    expect(page.locator("#experiment-result")).to_contain_text("A: 30 points; B: 20 points; A − B: 10 points")
+    page.locator("#pre-a").fill("65")
+    page.locator("#prediction").select_option("tie")
+    page.get_by_role("button", name="Calculate and verify").click()
+    expect(page.locator("#experiment-result")).to_contain_text("Equal observed gains")
+    page.locator("#missing").click()
+    page.locator("#prediction").select_option("unknown")
+    page.get_by_role("button", name="Calculate and verify").click()
+    expect(page.locator("#experiment-result")).to_contain_text("missing scores are not zero")
+    page.locator("#reset-experiment").click()
+    expect(page.locator("#pre-b")).to_have_value("50")
+
+
+def tool_and_evidence(page):
+    page.locator("#tool").select_option("compare_groups")
+    page.get_by_role("button", name="Simulate tool call").click()
+    expect(page.locator("#tool-feedback")).to_contain_text("Correct tool")
+    expect(page.locator("#tool-output")).to_contain_text('"difference": 14.2')
+    page.locator("#bad-group").click()
+    expect(page.locator("#tool-feedback")).to_contain_text("Rejected")
+    page.locator("#group-a").fill("A")
+    page.get_by_role("button", name="Simulate tool call").click()
+    expect(page.locator("#tool-feedback")).to_contain_text("Correct tool")
+    page.locator("#tool").select_option("get_group_data")
+    page.get_by_role("button", name="Simulate tool call").click()
+    expect(page.locator("#tool-feedback")).to_contain_text("does not directly answer")
+    for value, feedback in [("causal","does not establish causality"), ("real","not a real MCP call"), ("observed","Correct")]:
+        page.locator(f'input[name="claim"][value="{value}"]').check()
+        page.get_by_role("button", name="Check my conclusion").click()
+        expect(page.locator("#verify-feedback")).to_contain_text(feedback)
+
+
+def main():
+    evidence = Path("journey-evidence")
+    evidence.mkdir(exist_ok=True)
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        site = root / "Marry-Cristmas-Project"
+        archive = build(site)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(root)))
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{server.server_port}/Marry-Cristmas-Project/"
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch()
+                context = browser.new_context(viewport={"width":1280,"height":900}, accept_downloads=True)
+                errors, external = [], []
+                def route(request_route):
+                    if request_route.request.url.startswith(url):
+                        request_route.continue_()
+                    else:
+                        external.append(request_route.request.url)
+                        request_route.abort()
+                context.route("**/*", route)
+                page = context.new_page()
+                page.on("pageerror", lambda exc: errors.append(str(exc)))
+                page.goto(url)
+                expect(page.locator("input[data-day]")).to_have_count(6)
+                page.locator('input[data-day="0"]').check()
+                page.reload()
+                expect(page.locator("#progress-label")).to_have_text("1 of 6 missions marked complete")
+                page.locator("#reset-progress").click()
+                expect(page.locator("#progress-label")).to_have_text("0 of 6 missions marked complete")
+                page.get_by_role("link", name="Start the first challenge").click()
+                challenge(page)
+                experiments(page)
+                tool_and_evidence(page)
+                page.screenshot(path=str(evidence / "playground.png"), full_page=True)
+                page.goto(url+"missions.html#mission4")
+                expect(page.locator("#mission4")).to_contain_text("40 min independent")
+                page.goto(url+"cases.html#literature")
+                expect(page.locator("#literature")).to_contain_text("Academic writing support")
+                with page.expect_download() as dl:
+                    page.locator('#literature a[href="data/literature.csv"]').click()
+                assert dl.value.path().read_bytes() == (site/"data/literature.csv").read_bytes()
+                page.goto(url+"help.html#offline")
+                with page.expect_download() as dl:
+                    page.get_by_role("link", name="Download offline learning pack (ZIP)").click()
+                downloaded = root/"download.zip"
+                dl.value.save_as(downloaded)
+                assert downloaded.read_bytes() == archive.read_bytes()
+                with page.expect_download() as dl:
+                    page.get_by_role("link", name="SHA-256 checksum").click()
+                assert dl.value.path().read_text().split()[0] == hashlib.sha256(downloaded.read_bytes()).hexdigest()
+                page.goto(url+"starter-lab.html#research")
+                with page.expect_download() as dl:
+                    page.locator('a[href="downloads/starters/research-cp0-ready.zip"]').click()
+                assert dl.value.path().read_bytes() == (site/"downloads/starters/research-cp0-ready.zip").read_bytes()
+                page.set_viewport_size({"width":390,"height":844})
+                for name in FILES:
+                    if name.endswith(".html"):
+                        response = page.goto(url+name)
+                        assert response.status == 200, name
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), name
+                page.goto(url)
+                page.screenshot(path=str(evidence/"portal-mobile.png"), full_page=True)
+                assert not errors, errors
+                assert not external, external
+                context.close()
+                print("PASS: hosted-style subpath, real browser interactions, progress, downloads, all mobile pages; no external requests.")
+                offline = root/"offline"
+                with ZipFile(downloaded) as z:
+                    z.extractall(offline)
+                context = browser.new_context(offline=True)
+                page = context.new_page()
+                page.on("pageerror", lambda exc: errors.append(str(exc)))
+                page.goto((offline/"index.html").as_uri())
+                page.get_by_role("link", name="Start the first challenge").click()
+                challenge(page)
+                experiments(page)
+                tool_and_evidence(page)
+                page.goto((offline/"missions.html").as_uri()+"#assessment")
+                expect(page.locator("#assessment")).to_contain_text("Essential")
+                assert not errors, errors
+                context.close()
+                context = browser.new_context(java_script_enabled=False, offline=True)
+                page = context.new_page()
+                page.goto((offline/"index.html").as_uri())
+                page.get_by_role("link", name="manual and printable activities").click()
+                expect(page.locator("#day2")).to_contain_text("Missing")
+                expect(page.locator("#answers")).to_contain_text("14.2")
+                page.screenshot(path=str(evidence/"manual-fallback.png"), full_page=True)
+                context.close()
+                browser.close()
+                print("PASS: extracted file:// archive, network offline, manual fallback with JavaScript disabled.")
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
+
+if __name__ == "__main__":
+    main()

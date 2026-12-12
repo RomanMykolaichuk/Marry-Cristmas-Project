@@ -3,7 +3,6 @@ import asyncio
 import json
 from pathlib import Path
 import sys
-from mcp import Client, StdioServerParameters
 import functions
 
 ROOT = Path(__file__).resolve().parent
@@ -30,6 +29,7 @@ def plain():
 
 
 async def real():
+    from mcp import Client, StdioServerParameters
     async with asyncio.timeout(45):
         async with Client(StdioServerParameters(command=sys.executable, args=["server.py"], cwd=str(ROOT))) as client:
             catalogue = await client.list_tools()

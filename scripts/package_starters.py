@@ -29,7 +29,7 @@ def content(case, stage):
         "functions.py": (SOURCE / case / "functions.py").read_bytes(),
         "schemas.py": (SOURCE / case / "schemas.py").read_bytes(),
         "data/" + spec["data"]: (ROOT / "web/data" / (spec["csv"] + ".csv")).read_bytes(),
-        "requirements.txt": b"mcp==2.3.0\n",
+        "requirements.txt": b"mcp==2.3.0\n" if stage else b"# CP0: Python standard library only\n",
         "expected.json": (json.dumps({"case":case,"checkpoint":stage,"checks":checks}, indent=2)+"\n").encode(),
     }
     for name in ("probe.py", "prepare.py", ".gitignore"):
@@ -58,6 +58,10 @@ def content(case, stage):
         "Personalise this project for your own academic question. Change permitted data or logic, independently predict results, add or update positive and negative tests, and document your own changes."
     ][stage]
     active_text = ", ".join(t["name"] for t in active) or "None (ordinary Python only)"
+    setup_text = ("CP0 runs the standard-library probe directly, without creating a virtual environment or installing anything. "
+                  "Repeat with py -3.12 probe.py (Windows) or python3.12 probe.py (Ubuntu)." if stage == 0 else
+                  "The script creates .venv, installs the pinned MCP package with the verified constraints, checks dependencies and runs the probe. "
+                  "Repeat with .venv/Scripts/python.exe probe.py (Windows) or .venv/bin/python probe.py (Ubuntu).")
     readme = f"""# {spec['title']} — CP{stage} {STAGES[stage]}
 
 ## Why
@@ -65,14 +69,12 @@ Turn an academic question into a small read-only, verifiable tool.
 {spec['limit']}
 
 ## Start here
-Extract this ZIP into a new folder (never overwrite your own work). Open that folder in VS Code if desired. Python 3.12 and internet for the first dependency installation are required. No AI account, API key, GitHub login or port forwarding is needed to run the probe.
+Extract this ZIP into a new folder (never overwrite your own work). Open that folder in VS Code if desired. Python 3.12 is required. CP0 needs no packages or network after extraction; CP1–CP4 require initial dependency access. No AI account, API key, GitHub login or port forwarding is needed to run the probe.
 
 Windows PowerShell: `py -3.12 prepare.py`
 Ubuntu: `python3.12 prepare.py`
 
-The script creates .venv, installs the pinned MCP package with the verified project constraints, checks dependencies and runs the checkpoint probe. Thereafter use:
-- Windows: `.venv\\Scripts\\python.exe probe.py`
-- Ubuntu: `.venv/bin/python probe.py`
+{setup_text}
 
 ## What to do
 {mission}

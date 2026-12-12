@@ -18,3 +18,6 @@ vscode-lab.html and config/ contain public, credential-free examples for the cur
 
 ## S11C starter lab
 The staged site includes fifteen standalone CP0–CP4 archives and individual SHA-256 checksums under downloads/starters/. The Essential offline archive contains the guide only. Each ZIP contains its own data, setup, probe and constraints. CP0 is plain Python; CP1–CP4 are actual MCP stdio. The model demo is optional and unverified until observed. Never overwrite personal work with a recovery archive.
+
+## S12 journey checks
+CP0 runs ordinary Python without installing MCP. The portal provides direct no-JavaScript recovery links. Automated browser and fresh-starter checks run in the Participant journey workflow; novice timings and actual meeting/VS Code access remain physical acceptance items.
