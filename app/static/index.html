@@ -14,8 +14,23 @@
   <main class="shell">
     <section class="intro"><div><h2>Discover. Execute. Verify.</h2>
     <p>Explore real academic tools over standard input/output (stdio). No language model or application programming interface (API) key is needed.</p></div>
-    <button id="discover" type="button">Discover tools</button></section>
+    <div class="intro-actions"><button id="discover" type="button">Discover tools</button>
+    <button id="view-dataset" type="button" class="secondary" aria-controls="dataset-panel" aria-expanded="false">View synthetic dataset</button></div></section>
     <p id="status" role="status" aria-live="polite">Ready to discover tools.</p>
+    <section id="dataset-panel" class="panel dataset-panel" aria-labelledby="dataset-heading" hidden>
+      <div class="panel-title"><h2 id="dataset-heading">Synthetic research dataset</h2>
+        <button id="refresh-dataset" type="button" class="secondary">Refresh data</button></div>
+      <p>Inspect the same source records used by the academic tools. All records are synthetic.</p>
+      <p class="muted">Source: <code>reference/data/research_data.csv</code>. This is a read-only data preview, not an MCP tool call.</p>
+      <p id="dataset-status" role="status" aria-live="polite"></p>
+      <div class="dataset-scroll" tabindex="0" role="region" aria-label="Synthetic dataset table">
+        <table class="dataset-table">
+          <caption>Pre-test and post-test scores; gain = post-test minus pre-test (points).</caption>
+          <thead><tr><th scope="col">Record ID</th><th scope="col">Group</th><th scope="col">Pre-test</th><th scope="col">Post-test</th><th scope="col">Gain (points)</th></tr></thead>
+          <tbody id="dataset-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <div class="workspace">
       <section class="panel" aria-labelledby="tools-heading"><h2 id="tools-heading">1. Available tools</h2>
         <div id="tools"><p>Discover the tools published by your local server.</p></div>

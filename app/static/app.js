@@ -114,3 +114,39 @@ $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(lastResult); status("Result copied."); }
   catch { status("Select and copy the result manually.", true); }
 });
+
+let datasetLoading = false;
+async function loadDataset() {
+  if (datasetLoading) return;
+  datasetLoading = true;
+  $("refresh-dataset").disabled = true;
+  $("dataset-rows").replaceChildren();
+  $("dataset-status").textContent = "Loading the source dataset…";
+  $("dataset-status").classList.remove("dataset-error");
+  try {
+    const data = await request("/api/dataset");
+    for (const row of data.records) {
+      const tr = document.createElement("tr");
+      for (const value of [row.id, row.group, row.pre_test, row.post_test, row.post_test - row.pre_test]) {
+        const td = document.createElement("td"); td.textContent = value; tr.append(td);
+      }
+      $("dataset-rows").append(tr);
+    }
+    const groups = [...new Set(data.records.map(row => row.group))].sort();
+    $("dataset-status").textContent = data.count + " records · " + groups.length + " groups (" + groups.join(", ") + ")";
+  } catch (error) {
+    $("dataset-status").textContent = "Dataset unavailable: " + error.message;
+    $("dataset-status").classList.add("dataset-error");
+  } finally {
+    datasetLoading = false;
+    $("refresh-dataset").disabled = false;
+  }
+}
+$("view-dataset").addEventListener("click", () => {
+  const show = $("dataset-panel").hidden;
+  $("dataset-panel").hidden = !show;
+  $("view-dataset").setAttribute("aria-expanded", String(show));
+  $("view-dataset").textContent = show ? "Hide synthetic dataset" : "View synthetic dataset";
+  if (show) loadDataset();
+});
+$("refresh-dataset").addEventListener("click", loadDataset);

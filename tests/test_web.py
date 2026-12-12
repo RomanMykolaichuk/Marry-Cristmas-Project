@@ -13,6 +13,8 @@ def test_page_and_assets():
         page = client.get("/")
         assert page.status_code == 200
         assert "Academic Research Toolbox" in page.text
+        assert "View synthetic dataset" in page.text
+        assert 'id="dataset-panel"' in page.text
         assert "script-src 'self'" in page.headers["content-security-policy"]
         assert client.get("/static/app.js").status_code == 200
         assert client.get("/static/style.css").status_code == 200
@@ -72,3 +74,34 @@ def test_connection_error(monkeypatch):
         assert response.status_code == 503
         assert response.json()["trace"]["status"] == "connection_error"
         assert "private diagnostic" not in response.text
+
+
+def test_dataset_preview_matches_real_mcp_records():
+    with browser() as client:
+        preview = client.get("/api/dataset")
+        assert preview.status_code == 200, preview.text
+        payload = preview.json()
+        assert payload["mode"] == "direct_dataset_preview"
+        assert payload["source"] == "reference/data/research_data.csv"
+        assert payload["count"] == 10
+        assert len(payload["records"]) == 10
+        assert "trace" not in payload
+        for group, expected in [("A", 22.0), ("B", 7.8)]:
+            rows = [row for row in payload["records"] if row["group"] == group]
+            result = client.post("/api/tools/call", json={"name": "get_group_data", "arguments": {"group": group}})
+            assert result.status_code == 200, result.text
+            assert rows == result.json()["result"]["records"]
+            assert len(rows) == 5
+            assert sum(row["post_test"] - row["pre_test"] for row in rows) / len(rows) == expected
+
+
+def test_dataset_preview_error_is_safe(monkeypatch):
+    def unavailable():
+        raise main.research.ResearchError("private file path")
+    monkeypatch.setattr(main.research, "load_records", unavailable)
+    with browser() as client:
+        response = client.get("/api/dataset")
+        assert response.status_code == 503
+        assert response.json()["ok"] is False
+        assert "private file path" not in response.text
+        assert "records" not in response.json()

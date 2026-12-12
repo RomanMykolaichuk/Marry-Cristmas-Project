@@ -35,3 +35,7 @@ Health reports web-host readiness only. Successful discovery verifies the MCP co
 GET /api/health, GET /api/tools, POST /api/tools/call (JSON object with name and arguments). Validation, timeout, unknown tool and connection errors are surfaced. Host and origin restrictions, bounded JSON bodies, no cross-origin permission and local-only binding reduce exposure. This is not a production authentication system.
 
 See [manual acceptance](../docs/instructor/s3.md).
+
+## Inspect the source data
+
+Select **View synthetic dataset** beside Discover tools. The table loads all validated records from the same local CSV used by the reference server. Gain is calculated in the browser as post-test minus pre-test. Use Refresh data to reload the source; Hide synthetic dataset collapses the table. The read-only GET /api/dataset route is deliberately separate from MCP execution and does not add a protocol trace or a fourth tool. No new dependencies are needed.

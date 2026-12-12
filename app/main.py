@@ -1,4 +1,4 @@
-"""Local web host. All successful tool results originate from real MCP calls."""
+"""Local web host. Tool results originate from MCP; dataset preview reads the source CSV."""
 import asyncio
 import logging
 from pathlib import Path
@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from reference.client import create_client
+from reference import research
 
 STATIC = Path(__file__).resolve().parent / "static"
 TIMEOUT = 20
@@ -119,6 +120,17 @@ async def index():
 async def health():
     return {"status": "web_host_ready", "mode": "direct", "model_required": False,
             "note": "Use Discover tools to verify the real MCP connection."}
+
+
+@app.get("/api/dataset")
+def dataset():
+    """Read the fixed, validated synthetic dataset; no arbitrary file access."""
+    try:
+        records = research.load_records()
+    except research.ResearchError:
+        return JSONResponse({"ok": False, "error": "The synthetic dataset is unavailable or invalid."}, 503)
+    return {"ok": True, "source": "reference/data/research_data.csv",
+            "mode": "direct_dataset_preview", "count": len(records), "records": records}
 
 
 @app.get("/api/tools")
