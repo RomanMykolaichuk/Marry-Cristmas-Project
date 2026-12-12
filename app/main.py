@@ -212,6 +212,11 @@ async def provider_status():
             "note": "Configured does not mean a live connection has been verified."}
 
 
+@app.post("/api/providers/groq/check")
+async def check_groq():
+    return await providers.check_groq()
+
+
 @app.post("/api/chat")
 async def chat(body: ChatRequest):
     result = await model_chat.run_chat(body.provider, body.prompt, body.with_tools)

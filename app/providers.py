@@ -87,9 +87,45 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def groq_http_error(exc):
+    """Only expose known provider codes, never raw remote messages or headers."""
+    code = None
+    try:
+        raw = exc.read(16385)
+        if len(raw) <= 16384:
+            data = json.loads(raw)
+            error = data.get("error", {}) if isinstance(data, dict) else {}
+            if isinstance(error, dict):
+                code = error.get("code")
+    except (OSError, ValueError, TypeError):
+        pass
+    known = {
+        "model_permission_blocked_org": "The organisation blocks this model. Ask its administrator to enable it.",
+        "model_permission_blocked_project": "The project blocks this model. Check the project model permissions.",
+        "model_terms_required": "Review and accept the required model terms in Groq Console if authorised.",
+        "permissions_error": "Check the organisation and project model permissions.",
+        "model_not_found": "Check the configured model ID.",
+        "model_decommissioned": "Choose a currently supported model.",
+    }
+    if isinstance(code, str) and code in known:
+        return f"Groq HTTP {exc.code} ({code}): {known[code]}"
+    if exc.code == 403:
+        return "Groq HTTP 403 Forbidden: check organisation/project model permissions, service access and model terms. The exact cause is not verified."
+    if exc.code == 401:
+        return "Groq HTTP 401: check the API key for the selected project."
+    if exc.code == 404:
+        return "Groq HTTP 404: check the model ID or endpoint."
+    if exc.code == 429:
+        return "Groq HTTP 429: rate limit or quota reached."
+    return f"Groq request failed (HTTP {exc.code})."
+
+
 def post_json(url, headers, payload):
-    request = Request(url, data=json.dumps(payload).encode("utf-8"),
-                      headers={"Content-Type": "application/json", **headers}, method="POST")
+    # None represents a read-only GET (model catalogue).
+    request = Request(url, data=None if payload is None else json.dumps(payload).encode("utf-8"),
+                      headers={"Content-Type": "application/json", "Accept": "application/json",
+                               "User-Agent": "MCP-Academic-Toolbox/1.0", **headers},
+                      method="GET" if payload is None else "POST")
     # No redirects, no implicit proxy, and never expose remote error bodies.
     opener = build_opener(ProxyHandler({}), NoRedirect())
     local = url.startswith(("http://127.0.0.1:11434/", "http://localhost:11434/"))
@@ -104,6 +140,8 @@ def post_json(url, headers, payload):
             raise ProviderError("Provider returned an invalid response.")
         return data
     except HTTPError as exc:
+        if url.startswith("https://api.groq.com/"):
+            raise ProviderError(groq_http_error(exc)) from None
         messages = {401: "Provider authentication failed.", 403: "Provider access denied.",
                     404: "Model or provider endpoint not found.", 429: "Provider rate limit or quota reached."}
         raise ProviderError(messages.get(exc.code, f"Provider request failed (HTTP {exc.code}).")) from None
@@ -141,3 +179,19 @@ async def complete(provider, messages, tools):
         return model, message
     except (KeyError, IndexError, TypeError):
         raise ProviderError("Provider returned no valid assistant message.") from None
+
+
+async def check_groq():
+    """Explicit, read-only catalogue request; does not prove chat permission."""
+    try:
+        model, _, headers = configuration("groq")
+        data = await asyncio.to_thread(post_json, "https://api.groq.com/openai/v1/models", headers, None)
+        entries = data.get("data")
+        if not isinstance(entries, list):
+            raise ProviderError("Groq returned an invalid model catalogue.")
+        listed = any(isinstance(item, dict) and item.get("id") == model for item in entries)
+        return {"ok": True, "model": model, "listed": listed,
+                "note": "Catalogue reachable. Model listing does not prove completion or tool-call permission." if listed else
+                        "Catalogue reachable, but the configured model is not listed. Check the model ID and project permissions."}
+    except ProviderError as exc:
+        return {"ok": False, "note": str(exc)}

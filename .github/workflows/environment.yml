@@ -66,6 +66,7 @@ jobs:
         run: |
           node --check app/static/app.js
           node --check app/static/demo.js
+          node --test tests/test_demo_ui.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: direct-demo-${{ matrix.os }}
