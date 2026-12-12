@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "academicHTTP": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_HUB_TOKEN}"
+      },
+      "tools": [
+        "get_group_data",
+        "calculate_learning_gain",
+        "compare_groups"
+      ]
+    }
+  }
+}

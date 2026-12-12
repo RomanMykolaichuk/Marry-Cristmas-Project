@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "academicRemote": {
+      "type": "http",
+      "url": "https://YOUR-TUNNEL.devtunnels.ms/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_HUB_TOKEN}"
+      },
+      "tools": [
+        "get_group_data",
+        "calculate_learning_gain",
+        "compare_groups"
+      ]
+    }
+  }
+}

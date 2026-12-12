@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "academic-hub-token",
+      "description": "Temporary instructor workshop token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "academicRemote": {
+      "type": "http",
+      "url": "https://YOUR-TUNNEL.devtunnels.ms/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:academic-hub-token}"
+      }
+    }
+  }
+}
