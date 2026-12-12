@@ -17,3 +17,5 @@ jobs:
           python-version: '3.12'
       - run: python scripts/check_portal.py
       - run: node --check web/app.js
+      - run: node --check web/playground.js
+      - run: node --test web/test-playground.cjs

@@ -36,11 +36,33 @@ def main():
             assert ref[1:] in parser.ids, ref
         else:
             assert not re.match(r"^(https?:|/)", ref), ref
-            assert (WEB / ref).is_file(), ref
+            file, _, fragment = ref.partition("#")
+            assert (WEB / file).is_file(), ref
+            if fragment:
+                target = Portal()
+                target.feed((WEB / file).read_text(encoding="utf-8"))
+                assert fragment in target.ids, ref
     for label in ("WHY", "WHAT", "HOW", "EXPECTED RESULT", "VERIFY", "APPLY", "RECOVERY"):
         assert html.count(f"<dt>{label}</dt>") == 6
     assert "S11A" in html and "not yet available" in html
-    print("PASS: six missions, seven task-card fields, local resources and fragment links.")
+    lab = (WEB / "playground.html").read_text(encoding="utf-8")
+    page = Portal()
+    page.feed(lab)
+    assert len(set(page.ids)) == len(page.ids)
+    assert all(x in page.ids for x in ("challenge", "experiment", "tool-lab", "verify"))
+    assert "Offline learning simulation" in lab
+    for ref in page.refs:
+        if ref.startswith("#"):
+            assert ref[1:] in page.ids, ref
+        else:
+            file, _, fragment = ref.partition("#")
+            assert not re.match(r"^(https?:|/)", file), ref
+            assert (WEB / file).is_file(), ref
+            if fragment:
+                target = Portal()
+                target.feed((WEB / file).read_text(encoding="utf-8"))
+                assert fragment in target.ids, ref
+    print("PASS: six missions, four playground activities, local resources and fragment links.")
 
 
 if __name__ == "__main__":

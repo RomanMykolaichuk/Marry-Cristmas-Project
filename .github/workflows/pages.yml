@@ -24,6 +24,8 @@ jobs:
           python-version: '3.12'
       - run: python scripts/check_portal.py
       - run: node --check web/app.js
+      - run: node --check web/playground.js
+      - run: node --test web/test-playground.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
