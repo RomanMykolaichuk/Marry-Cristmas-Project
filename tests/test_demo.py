@@ -15,6 +15,8 @@ def test_demo_page():
         assert "Ask with tools" in page.text
         assert "Request group C" in page.text
         assert "No evidence." in page.text
+        assert 'id="evidence-rows"' in page.text
+        assert "Download observed evidence (JSON)" in page.text
         assert client.get("/static/demo.js").status_code == 200
         assert client.get("/static/demo.css").status_code == 200
 
