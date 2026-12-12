@@ -9,3 +9,6 @@ Run `node --test web/test-playground.cjs`. The opening challenge uses group aver
 
 ## S9 learning materials
 Open missions.html for the full programme, cases.html for the three prepared datasets and tool designs, and worksheet.txt for individual evidence. The literature and planner cases are design examples only. The research CSV is a copy of the reference fixture at S9; keep it synchronized with the local server. All compulsory tasks are browser-first. No submission is collected by the portal.
+
+## S10 recovery
+Open help.html for the five-minute recovery rule and fallback.html for manual/printable exercises. The online-only ZIP and checksum links are created by the Pages build. To generate them locally run `python -m scripts.package_portal --output _site` from the repository root (use a new or empty directory). Distribute only the generated archive, not a copy of the whole repository. `python -m scripts.check_offline` verifies archive content, checksum and internal links. Real MCP and model evidence are not included in the offline learning pack.
