@@ -1,10 +1,10 @@
-# Decision log — Revision MCP 2
+# Decision log — Revision MCP 3
 
 ## Confirmed design constraints
 - D01: English throughout; expand abbreviations on first use in participant-facing documents.
 - D02: Use Day 0–Day 5, never fixed weekdays. Three live sessions and two independent practical days.
 - D03: One instructor and 6–8 participants; no mandatory final presentations.
-- D04: Three real read-only Model Context Protocol (MCP) tools, allowed data, tests and reproducible documentation are required. A simulated call or another person's demonstration does not count.
+- D04 (superseded by D12): The original three-tool requirement now applies to Advanced completion only.
 - D05: Optional large language model (LLM) integration via Ollama or Groq. No paid service or coding assistant is required.
 - D06: Separate static GitHub Pages learning product from the local FastAPI host and MCP client/server. Use standard input/output (stdio) for the local MCP transport.
 - D07: Use only public or synthetic data; no personal data, credentials, unrestricted file paths, command execution or write tools.
@@ -13,6 +13,12 @@
 - D10: Retain repository identifier Marry-Cristmas-Project; use corrected public-facing name Merry Christmas Project.
 - D11: Allow one asynchronous support window of up to 30 minutes on each independent day. This is a planning assumption to confirm before delivery.
 
+- D12: Essential completion requires browser exercises, evidence interpretation and an individual academic tool design. Advanced also requires three real read-only MCP tools, tests and reproducible documentation. Simulation is never evidence of a real call.
+- D13: Browser-first; 35–45 compulsory minutes on each independent day, up to 180 minutes with optional work. Day 0 Essential check takes five minutes. First meaningful learning result targeted within eight minutes.
+- D14: Instructor explicitly approved developing a separate Streamable HTTP MCP hub and Visual Studio Code (VS Code) port-forwarding and connection kit (S11A–B). Do not expose the local toolbox, terminal, file system or other services. Require authentication, request bounds and external-account tests before sharing. The Essential path never depends on a tunnel or model account.
+- D15: Live dates 18, 21 and 23 December 2026; final submission 30 December (seven calendar days after Day 5). Meeting times and deadline time zone remain unconfirmed.
+- D16: Use temporary sprint branches, pull requests and successful hosted checks before merging; delete merged branches where tooling permits.
+ 
 ## Open decisions (owner: instructor)
 | ID | Decision | Gate |
 |---|---|---|

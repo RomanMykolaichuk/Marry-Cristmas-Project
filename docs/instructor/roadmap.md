@@ -1,28 +1,24 @@
-# Instructor roadmap — MCP 2
+# Instructor roadmap — MCP 3
 
-The 9 December 2026 instructor plan is the baseline. The latest stakeholder brief supersedes weekday labels: all stages use Day 0–Day 5. Do not advance dependent implementation until the preceding technical gate passes. Organisational tasks may proceed in parallel on a conditional basis; the pilot cannot launch without them.
+The browser-first revision supersedes MCP 2 after red-team review and instructor approval on 12 December 2026. Preserve existing technical evidence; change participant requirements, not protocol semantics. Dates: 18, 21 and 23 December 2026 (live), with independent work between sessions.
 
-| Sprint | Deliverable | Acceptance gate |
-|---|---|---|
-| S0 | Scope, organisation, invitation, readiness template | Programme consistent; slots, cohort, rights and support confirmed before launch |
-| S1 | Repository, reproducible Python environment | Clean installation, exact lock, dependency/import checks on supported systems |
-| S2 | Reference server, synthetic dataset, smoke test | Real stdio discovery and calls; A=22.0, B=7.8, difference=14.2; invalid group rejected |
-| S3 | Local web host and direct client | Browser lists and invokes real tools, errors and logs; no model required |
-| S4 | Ollama and Groq adapters | Verified real tool-call trace; provider failure does not break direct mode |
-| S5 | Automated tests and diagnostics | Unit, protocol, web and provider tests; secret-free continuous integration |
-| S6 | Standalone starter and checkpoints | Clean extract/run; recovery without overwriting work |
-| S7 | Static learning site | English lessons and downloads; no backend or secrets |
-| S8 | Browser playground | Explicit simulation label; deterministic exercises and feedback |
-| S9 | Day 1 and Day 2 materials | 90-minute live lesson and self-contained 180-minute practice |
-| S10 | Day 3 and Day 4 materials | 90-minute live lesson and self-contained 180-minute practice |
-| S11 | Day 5 materials | 90-minute clinic, voluntary demos, submission guidance |
-| S12 | End-to-end acceptance | Clean participant journey and negative/recovery tests |
-| S13 | Rehearsal | Timed novice rehearsal and failure recovery |
-| S14 | Participant readiness | Individual status and supported route, no unresolved blockers |
-| S15 | Delivery readiness | Versioned release, backups, meeting access and go/no-go record |
+| Sprint | Priority | Deliverable | Acceptance gate |
+|---|---|---|---|
+| S0–S5 | Foundation | Existing local MCP toolbox, models and diagnostics | Hosted CI passed; physical installation and live model gates remain open |
+| S6 | P0 | Browser-first static learning portal, daily mission cards | One link, no accounts or installation, accessible navigation and local progress |
+| S7 | P0 | Interactive challenges and labelled simulator | First meaningful learning result within eight minutes; deterministic feedback |
+| S8 | P0 | Instructor real MCP demonstration | Rehearsed 10–15 minute real call, rejection, recovery; recorded fallback labelled |
+| S9 | P0 | Complete learning missions; three prepared academic cases | Each compulsory independent mission fits 35–45 minutes |
+| S10 | P0 | Offline recovery and support | Essential route continues after a five-minute troubleshooting limit |
+| S11A | P1, explicitly approved | Separate instructor Streamable HTTP MCP hub and VS Code port forwarding | Authenticated read-only service; two independent clients, then 6–8 concurrent clients; safe shutdown; external account test |
+| S11B | P1, explicitly approved | VS Code local and remote MCP integration kit | Tested configuration, actual discovery and calls, no published credentials |
+| S11C | P1 | Python participant starter and checkpoints | Clean setup, guided modification, reproducible tests and recovery |
+| S12 | P0 | Participant journey testing | Essential works without Python, accounts, models or tunnel |
+| S13 | P0 | Instructor rehearsal | Three 90-minute sessions and five-minute fallback |
+| S14 | P0 | Readiness | Every participant has a working Essential route; Advanced separately |
+| S15 | P0 | Versioned release | Verified materials, backup, freeze and go/no-go |
 
-## Sprint protocol
-Each sprint records scope, dependencies, changed files, verification commands, actual results (PASS / FAIL / NOT VERIFIED), open risks and next gate. A commit is not proof of runtime correctness. Use short commits on main in this initial empty repository; never force-push. A future contributor should use a branch and pull request for substantial changes.
+## Execution policy
+Prioritise P0 before P1; if time is short, defer advanced delivery rather than reduce rehearsal. S11A/B remain committed development objectives, not launch blockers. Reserve port 8765 for a dedicated read-only service bound to loopback behind an approved HTTPS tunnel; never forward the existing port 8000. No remote IDE access is required. Use VS Code's Ports panel, not full machine remote access. Validate application-level authentication independently of tunnel visibility and stop forwarding after the session. Official references: https://code.visualstudio.com/docs/debugtest/port-forwarding and https://code.visualstudio.com/docs/agent-customization/mcp-servers.
 
-## Delivery checkpoints
-CP0 mcp2-ready; CP1 mcp2-one-tool; CP2 mcp2-two-tools; CP3 mcp2-ai-demo; CP4 mcp2-final-template. These are planned checkpoint names, not existing tags. Publish archives with Secure Hash Algorithm 256-bit (SHA-256) checksums and commit references in S6.
+Each sprint records exact version and observed evidence. Use temporary sprint branches and passing Windows/Ubuntu checks before merge. Remove merged branches manually if the connector cannot delete them. Never force-push. S11C publishes CP0–CP4 recovery archives with SHA-256 checksums, separately from personal work.

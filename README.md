@@ -4,23 +4,25 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** planned pilot; implementation in progress. Revision MCP 2. All repository content and instruction are in English.
+**Status:** planned pilot; implementation in progress. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
-- Two independent 180-minute practical days (Day 2, Day 4), with no compulsory live meetings.
-- 630 minutes (10.5 hours) of core learning; Day 0 readiness and finalisation are additional.
+- Two independent days (Day 2, Day 4): 35–45 compulsory minutes each, optional extensions up to 180 minutes.
+- Essential: 340–360 minutes; extended opportunity: 630 minutes (10.5 hours). Day 0 browser check: five additional minutes.
 - Final submission within seven calendar days after Day 5.
-- Core outcome: a real MCP server with three read-only tools, approved demonstration data, reproducible tests and documentation.
+- Essential outcome: evidence-based academic tool design and browser experiments. Advanced outcome: a real MCP server with three read-only tools, approved data, tests and documentation.
 - Language-model integration is optional for completion. No paid service is required.
 
-The sequence is independent of weekdays. Dates, time zone, meeting links and participant readiness are pending confirmation.
+The sequence is independent of weekdays. Live dates: 18, 21 and 23 December 2026. Time zone, meeting times, links and participant readiness remain pending.
 
-The instructor plan uses two independent products: a static GitHub Pages learning site with a clearly labelled simulator, and a local Python application with a real MCP client and server. The simulator is not evidence of real protocol execution.
+The instructor plan uses two independent products: a static GitHub Pages learning site with a clearly labelled simulator, and a local Python application with a real MCP client and server. The simulator is not evidence of real protocol execution. S11A–B explicitly retain a separate instructor Streamable HTTP server, VS Code port forwarding and participant connections, subject to secure external verification.
+
+[Learning portal source](web/index.html) · [Portal guide](web/README.md). GitHub Pages deployment must be verified before distribution.
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S5
+## Current implementation: S6 learning portal
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
