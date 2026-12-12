@@ -1,0 +1,50 @@
+MERRY CHRISTMAS PROJECT | MCP FOR SCIENCE & EDUCATION
+Individual evidence and design worksheet — keep your own copy
+No personal or confidential data, passwords or API keys.
+
+DAY 1 — What evidence was missing?
+Explanation:
+An academic question of my own:
+
+DAY 2 — Make the Answer Change
+For each observation, record input, prediction, expected result, observed result and evidence type.
+1. Changed scores:
+2. Equal gain:
+3. Missing score:
+One limitation:
+One variable from my work:
+Evidence type: simulation / manual calculation / actual real MCP call (choose accurately).
+
+DAY 3 — Select, fail, recover
+Selected question and tool:
+Valid arguments and observed result:
+Invalid input and observed error:
+Valid retry and result:
+Evidence type: simulation / instructor live or recorded demonstration / own real call.
+What the evidence does NOT prove:
+
+DAY 4–5 — Individual academic tool design
+Case or academic field:
+Professional problem and intended user:
+Public/synthetic data source and fields:
+Tool name and purpose:
+Required input arguments and allowed values:
+Expected output fields and units:
+Valid test — input, independent calculation and expected output:
+Invalid test — input and expected rejection:
+Limitation and safe use:
+Personal adaptation and next step:
+Mark expected results as expected, not observed execution.
+
+ADVANCED ONLY
+Three real tool names and their purpose:
+Source repository/archive and exact version/commit:
+Setup and test commands:
+Actual discovery and valid/invalid/recovery evidence:
+Known limitations:
+Optional model or remote connection evidence (if actually verified):
+
+SUBMISSION
+Submit privately by 30 December 2026; channel and cutoff time to be confirmed.
+Essential: this worksheet or equivalent text. Advanced: worksheet plus implementation.
+Do not include secrets or confidential records. No compulsory presentation.

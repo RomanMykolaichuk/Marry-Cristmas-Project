@@ -2,7 +2,7 @@
 
 **Merry Christmas Project · From Curiosity to Creation · 12 December 2026**
 
-This is the operative browser-first plan. The [MCP 2 plan](plan-mcp2.md) is archived for Advanced technical reference only. Detailed mission materials are expanded in S9.
+This is the operative browser-first plan. The [MCP 2 plan](plan-mcp2.md) is archived for Advanced technical reference only. Detailed participant materials are available in [daily missions](../../web/missions.html), [academic cases](../../web/cases.html) and the [worksheet](../../web/worksheet.txt). Use [S9 delivery and assessment guide](s9.md).
 
 | Day | Mission | Compulsory time |
 |---|---|---|

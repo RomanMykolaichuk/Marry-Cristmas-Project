@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import csv
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 
@@ -71,7 +72,41 @@ def main():
             target = Portal()
             target.feed((WEB / file).read_text(encoding="utf-8"))
             assert fragment in target.ids, ref
-    print("PASS: six missions, four playground activities, demonstration guide and local links.")
+    for name, required in [
+        ("missions.html", [*(f"mission{i}" for i in range(6)), "concepts", "assessment", "advanced"]),
+        ("cases.html", ["research", "literature", "planner"]),
+    ]:
+        material = Portal()
+        material.feed((WEB / name).read_text(encoding="utf-8"))
+        assert len(set(material.ids)) == len(material.ids)
+        assert all(x in material.ids for x in required), name
+        for ref in material.refs:
+            file, _, fragment = ref.partition("#")
+            if not file:
+                assert fragment in material.ids, ref
+            else:
+                assert not re.match(r"^(https?:|/)", file), ref
+                assert (WEB / file).is_file(), ref
+                if fragment:
+                    target = Portal()
+                    target.feed((WEB / file).read_text(encoding="utf-8"))
+                    assert fragment in target.ids, ref
+    assert (WEB / "data/research.csv").read_text(encoding="utf-8") == (WEB.parent / "reference/data/research_data.csv").read_text(encoding="utf-8")
+    def read_case(name):
+        with (WEB / "data" / name).open(encoding="utf-8", newline="") as file:
+            return list(csv.DictReader(file))
+    lit = read_case("literature.csv")
+    assert len(lit) == 6
+    assert [r["id"] for r in lit if r["topic"] == "education" and int(r["year"]) >= 2025] == ["L2", "L5"]
+    assert sorted(r["method"] for r in lit if r["topic"] == "research") == ["case study", "review", "survey"]
+    tasks = read_case("planner.csv")
+    assert len(tasks) == 6
+    total = sum(int(r["hours"]) for r in tasks)
+    done = sum(int(r["hours"]) for r in tasks if r["status"] == "done")
+    assert (total, done, total - done, round(100 * done / total, 1)) == (33, 13, 20, 39.4)
+    assert "DAY 4–5" in (WEB / "worksheet.txt").read_text(encoding="utf-8")
+    assert "40 min independent" in (WEB / "missions.html").read_text(encoding="utf-8")
+    print("PASS: six missions, playground, demo guide, three academic cases, worksheet and local links.")
 
 
 if __name__ == "__main__":
