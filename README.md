@@ -18,11 +18,11 @@ The sequence is independent of weekdays. Live dates: 18, 21 and 23 December 2026
 
 The instructor plan uses two independent products: a static GitHub Pages learning site with a clearly labelled simulator, and a local Python application with a real MCP client and server. The simulator is not evidence of real protocol execution. S11A–B explicitly retain a separate instructor Streamable HTTP server, VS Code port forwarding and participant connections, subject to secure external verification.
 
-[Learning portal source](web/index.html) · [Portal guide](web/README.md) · [Interactive Playground](web/playground.html). GitHub Pages deployment must be verified before distribution.
+[Learning portal source](web/index.html) · [Portal guide](web/README.md) · [Interactive Playground](web/playground.html). [Live learning portal](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/): instructor reported general site operation on 12 December; exact version and detailed physical checks remain unverified.
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S7 learning playground
+## Current implementation: S8 instructor demonstration
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -36,3 +36,7 @@ Windows: double-click `start_windows.cmd` or run `py -3.12 scripts/setup_and_sta
 ### Diagnostics and regression checks
 
 Use **Run checks** in the Local diagnostics panel for a real reference verification with no provider requests. For a shareable environment report, run `.venv\Scripts\python.exe -m scripts.diagnose` (Windows) or `.venv/bin/python -m scripts.diagnose` (Ubuntu). See [S5 instructor guide](docs/instructor/s5.md). Hosted tests are distinct from clean physical installation and live model checks.
+
+### Instructor demonstration
+
+Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.

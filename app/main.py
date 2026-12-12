@@ -118,6 +118,11 @@ async def index():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/demo")
+async def demo():
+    return FileResponse(STATIC / "demo.html")
+
+
 @app.get("/api/health")
 async def health():
     return {"status": "web_host_ready", "mode": "direct", "model_required": False,

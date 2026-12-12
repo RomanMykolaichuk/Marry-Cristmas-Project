@@ -13,3 +13,5 @@
 @media(max-width:720px){.hero-layout{grid-template-columns:1fr}.hero-visual{max-width:700px}}
 
 .diagnostics-panel{margin-top:1rem}
+
+.demo-link{display:inline-block;padding:.6rem .95rem;border-radius:7px;border:1px solid #086e65;color:#086e65;font-weight:650;text-decoration:none;background:white}.demo-link:focus-visible,a:focus-visible{outline:3px solid #338dba;outline-offset:3px}

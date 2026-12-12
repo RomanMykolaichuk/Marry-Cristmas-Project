@@ -55,3 +55,7 @@ The Merry Christmas Project artwork is bundled locally as `app/static/merry-chri
 ## Local diagnostics — S5
 
 Run checks in the web panel to inspect actual reference data, discovery, comparison and rejection/recovery. Copy the report for support after reviewing it. For environment problems, run the diagnostic CLI from the project root with the virtual environment interpreter; if it cannot start, run the setup launcher first. The report intentionally excludes paths, credentials and raw logs. It does not contact model providers or prove browser usability.
+
+## Instructor demonstration — S8
+
+Open http://127.0.0.1:8000/demo after starting the local host. Show source records, compare the same question with/without tools, run a real direct comparison, reject C and recover with A. Export observed evidence; no model account is needed for direct calls. See [S8 guide](../docs/instructor/s8.md). Do not forward the toolbox port.
