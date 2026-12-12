@@ -97,12 +97,16 @@ def test_provider_status_excludes_key(monkeypatch):
 def test_native_http_payload(monkeypatch, provider):
     monkeypatch.setattr(providers, "configuration", lambda name: (
         "test-model", "https://example.invalid", {"Authorization": "Bearer dummy"} if name == "groq" else {}))
+    monkeypatch.setattr(providers, "settings", lambda: {})
     def fake_post(url, headers, payload):
         assert payload["model"] == "test-model"
         assert payload["stream"] is False
         assert payload["tools"][0]["type"] == "function"
         if provider == "ollama":
             assert "Authorization" not in headers
+            assert payload["think"] is False
+            assert payload["keep_alive"] == "30m"
+            assert payload["options"]["num_predict"] == 512
             return {"message": {"content": "test"}}
         assert headers["Authorization"] == "Bearer dummy"
         assert payload["tool_choice"] == "auto"

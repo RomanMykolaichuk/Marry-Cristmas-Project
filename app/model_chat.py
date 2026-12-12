@@ -53,7 +53,9 @@ async def run_chat(provider, prompt, with_tools):
                           "events": events}}
 
     try:
-        async with asyncio.timeout(150):
+        # Bound the whole conversation separately from each HTTP request.
+        budget = min(420, max(150, 2 * providers.ollama_timeout() + 40)) if provider == "ollama" else 150
+        async with asyncio.timeout(budget):
             model, _, _ = providers.configuration(provider)
             allowed = {}
             if with_tools:
