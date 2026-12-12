@@ -13,6 +13,11 @@ def test_page_and_assets():
         page = client.get("/")
         assert page.status_code == 200
         assert "Academic Research Toolbox" in page.text
+        assert 'rel="icon" type="image/svg+xml" href="/static/favicon.svg"' in page.text
+        icon = client.get("/static/favicon.svg")
+        assert icon.status_code == 200
+        assert icon.headers["content-type"].startswith("image/svg+xml")
+        assert client.get("/favicon.ico").content == icon.content
         assert "View synthetic dataset" in page.text
         assert 'src="/static/merry-christmas-project.avif"' in page.text
         logo = client.get("/static/merry-christmas-project.avif")
