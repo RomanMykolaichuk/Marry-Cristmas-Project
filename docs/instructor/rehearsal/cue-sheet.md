@@ -1,0 +1,32 @@
+# Instructor cue sheet — three live sessions
+
+Keep this beside BBB. Timings are planned, not measured. Use a timer; do not spend more than five minutes troubleshooting live. The Essential path works even if every model and remote server is unavailable.
+
+| Day 1 (18 Dec) | Day 3 (21 Dec) | Day 5 (23 Dec) |
+|---|---|---|
+| 00–08 Predict | 00–15 Debrief | 00–20 Quiet design review |
+| 08–25 Reveal evidence | 15–35 Select/fail/retry | 20–45 Verify conclusion |
+| 25–45 Real demo or recording | 35–55 Modify synthetic data | 45–65 Optional real example |
+| 45–65 Inspect records | 55–70 Local/remote contrast | 65–90 Reflect and submit |
+| 65–80 Personal question | 70–90 Personal design | |
+| 80–90 Day 2 instructions | | |
+
+## Numbers to remember (expected checks)
+- Opening example: A 75→85 = 10; B 50→70 = 20.
+- Day 2: A before 55 → gain 30 vs 20; A before 65 → 20/20; missing B baseline → reject.
+- Separate ten-record reference: A 22.0, B 7.8, difference 14.2; C invalid, A retry five records.
+- Modified disposable research CP4: first A post_test 68→73, A 23.0, B 7.8, difference 15.2. Original reference must stay unchanged.
+- Fictional literature filter: education, year >=2025 → L2/L5.
+- Planner: total 33, done 13, remaining 20, 39.4% (planned hours).
+
+## Core questions
+Day 1: “What evidence is missing?” Day 3: “Which input should the tool reject?” Day 5: “What would you verify before using this tool?”
+
+## Demo actions
+Show source data → Discover real tools → optional Ask without tools / Ask with tools → Compare A and B → Request group C → Retry group A → review Observed results → Download observed evidence (JSON).
+
+## Switch order
+Optional model → actual direct MCP → reviewed recorded direct evidence → offline simulation → manual activity. Never call a simulation a real execution. No unverified tunnel. No screen sharing of secrets.
+
+## Send next
+Day 2 and Day 4: 40 minutes each; worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
