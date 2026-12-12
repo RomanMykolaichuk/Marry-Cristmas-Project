@@ -24,3 +24,6 @@ evidence.local/
 
 .verification-venv/
 resolved.txt
+
+journey-evidence/
+_site/

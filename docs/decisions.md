@@ -19,6 +19,8 @@
 - D15: Live dates 18, 21 and 23 December 2026; final submission 30 December (seven calendar days after Day 5). Meeting times and deadline time zone remain unconfirmed.
 - D16: Use temporary sprint branches, pull requests and successful hosted checks before merging; delete merged branches where tooling permits.
  
+- D17: On 12 December 2026, the instructor requested deferring physical tests for now and continuing development. Preserve NOT CHECKED status, do not waive acceptance gates or claim a live rehearsal took place. Prepare S13–S15 materials with conditional pilot readiness.
+
 ## Open decisions (owner: instructor)
 | ID | Decision | Gate |
 |---|---|---|

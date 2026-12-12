@@ -33,3 +33,6 @@ Essential: completed experiments, evidence interpretation, individual tool desig
 Follow the [roadmap](roadmap.md). Essential portal access and offline recovery must work without credentials. Real MCP and live model evidence are distinct. Remote access and VS Code compatibility must be physically tested; no claim of availability before acceptance. S3-DEP-01 remains open. 
 
 For pre-release acceptance use the [S12 participant journey guide](s12.md), followed by the timed S13 instructor rehearsal. Do not mark unobserved participant timings or external access as PASS.
+
+## Detailed instructor delivery kit (S13)
+Use the [S13 dashboard](s13.md), [Day 1](rehearsal/day1.md), [Day 3](rehearsal/day3.md), [Day 5](rehearsal/day5.md), [independent work](rehearsal/independent.md) and [cue sheet](rehearsal/cue-sheet.md). Physical rehearsal and human tests are deferred, not passed. Essential is the default; keep remote/AI demonstrations optional and disabled unless verified.

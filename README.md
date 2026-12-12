@@ -22,7 +22,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S12 participant journey verification
+## Current implementation: S13 instructor rehearsal materials
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -58,3 +58,6 @@ Separate temporary authenticated service on loopback port 8765; see [S11A instru
 
 ### Participant journey verification
 See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real browser interaction, downloaded offline files, no-JavaScript fallback, and fresh standalone starter setup. Automated results are not a substitute for human novice timing, real VS Code access, or meeting readiness.
+
+### Instructor delivery kit
+[Instructor rehearsal dashboard](docs/instructor/s13.md) · [Quick cue sheet](docs/instructor/rehearsal/cue-sheet.md). Detailed English 90-minute live runbooks for Days 1, 3 and 5, independent missions, demonstration prompts, recovery choices and a rehearsal record template. Physical rehearsals are deferred at the instructor's request; no unperformed test is marked PASS.
