@@ -18,11 +18,11 @@ The sequence is independent of weekdays. Live dates: 18, 21 and 23 December 2026
 
 The instructor plan uses two independent products: a static GitHub Pages learning site with a clearly labelled simulator, and a local Python application with a real MCP client and server. The simulator is not evidence of real protocol execution. S11A–B explicitly retain a separate instructor Streamable HTTP server, VS Code port forwarding and participant connections, subject to secure external verification.
 
-[Learning portal source](web/index.html) · [Portal guide](web/README.md). GitHub Pages deployment must be verified before distribution.
+[Learning portal source](web/index.html) · [Portal guide](web/README.md) · [Interactive Playground](web/playground.html). GitHub Pages deployment must be verified before distribution.
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S6 learning portal
+## Current implementation: S7 learning playground
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
