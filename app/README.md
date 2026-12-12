@@ -47,3 +47,7 @@ Follow [model setup and acceptance](../docs/instructor/s4.md). Use the same ques
 ## Simplified installation and launch
 
 Windows: double-click `start_windows.cmd` in the project root, or run `py -3.12 scripts/setup_and_start.py`. Ubuntu: `bash start_ubuntu.sh` (Python 3.12 and venv are required). These launchers use the same platform locks, create `.venv` if absent, install libraries, run preflight and a real smoke test, then start the host. An existing incomplete virtual environment is not deleted. Rename it if instructed and retry. The launchers do not install Python itself or bypass institutional restrictions. For diagnosis, add `--check-only` to the Python or Ubuntu command. S3-DEP-01 remains open pending a clean physical installation.
+
+## Project artwork
+
+The Merry Christmas Project artwork is bundled locally as `app/static/merry-christmas-project.avif` and shown in the home page header. It is a web-optimised version of the instructor-provided visual (780 × 439 pixels). No external image host or client-side script is required.

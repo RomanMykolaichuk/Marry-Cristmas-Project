@@ -14,6 +14,11 @@ def test_page_and_assets():
         assert page.status_code == 200
         assert "Academic Research Toolbox" in page.text
         assert "View synthetic dataset" in page.text
+        assert 'src="/static/merry-christmas-project.avif"' in page.text
+        logo = client.get("/static/merry-christmas-project.avif")
+        assert logo.status_code == 200
+        assert logo.headers["content-type"].startswith("image/avif")
+        assert logo.content[4:12] == b"ftypavif"
         assert 'id="dataset-panel"' in page.text
         assert "script-src 'self'" in page.headers["content-security-policy"]
         assert client.get("/static/app.js").status_code == 200

@@ -3,3 +3,11 @@
 .intro-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:flex-end}.dataset-panel{margin-bottom:1rem}.dataset-scroll{overflow-x:auto}.dataset-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.dataset-table caption{text-align:left;color:#52686e;font-size:.85rem;padding:.4rem 0 .65rem}.dataset-table th,.dataset-table td{padding:.6rem .8rem;border-bottom:1px solid #d6e0e1;text-align:right;white-space:nowrap}.dataset-table th{background:#e5f0ed;color:#173b3d}.dataset-table th:nth-child(2),.dataset-table td:nth-child(2){text-align:left}.dataset-table tbody tr:nth-child(even){background:#f7faf9}.dataset-error{color:#942f1f}#dataset-status{font-weight:600}.dataset-panel[hidden]{display:none}@media(max-width:720px){.intro-actions{justify-content:flex-start}.dataset-table th,.dataset-table td{padding:.5rem .6rem}}
 
 .chat-panel{margin-top:1rem}.chat-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.chat-panel select,.chat-panel textarea{font:inherit;width:100%;padding:.65rem;border:1px solid #a9babb;border-radius:6px;background:white;color:#172c34}.chat-panel textarea{resize:vertical;margin-bottom:.7rem}.chat-panel h3{font-size:1rem;margin:1rem 0 .4rem}.chat-panel form{margin-bottom:.9rem}@media(max-width:720px){.chat-options{grid-template-columns:1fr}}
+
+/* Workshop project identity: preserve the supplied artwork and its proportions. */
+.site-header{background:#03172f;padding:1.35rem 0}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:clamp(1.1rem,3vw,2.5rem)}
+.hero-text p:last-child{color:#dce9f7;max-width:29rem}
+.hero-visual{margin:0;min-width:0}
+.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:780/439;object-fit:contain;border-radius:10px}
+@media(max-width:720px){.hero-layout{grid-template-columns:1fr}.hero-visual{max-width:700px}}
