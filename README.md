@@ -22,7 +22,7 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S9 learning missions
+## Current implementation: S10 recovery and learning support
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -43,3 +43,6 @@ Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instruct
 
 ### Participant learning materials
 [Full daily missions](web/missions.html) · [Three academic cases](web/cases.html) · [Individual worksheet](web/worksheet.txt). S9 retains browser-first Essential and optional Advanced requirements; literature and planning are design examples, not deployed servers.
+
+### Offline learning and support
+[Help centre](web/help.html) · [Printable activities](web/fallback.html). Generate a public-only portal and offline ZIP with `python -m scripts.package_portal --output _site` in a new or empty directory. Pages publishes the resulting archive and SHA-256 checksum. The offline package does not contain any server, credentials or actual model evidence.

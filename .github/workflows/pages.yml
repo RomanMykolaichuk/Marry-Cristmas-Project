@@ -2,7 +2,7 @@ name: Deploy learning portal
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/check_portal.py', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/check_portal.py', 'scripts/package_portal.py', 'scripts/check_offline.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,9 +26,11 @@ jobs:
       - run: node --check web/app.js
       - run: node --check web/playground.js
       - run: node --test web/test-playground.cjs
+      - run: python -m scripts.check_offline
+      - run: python -m scripts.package_portal --output _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - uses: actions/deploy-pages@v4
         id: deployment

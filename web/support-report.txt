@@ -1,0 +1,11 @@
+MERRY CHRISTMAS PROJECT | Private technical support
+Day / activity:
+Essential or Advanced:
+Operating system and browser:
+Project commit (if available):
+What I tried:
+Expected result:
+Observed result / redacted error:
+Which recovery route I used:
+
+Do not include .env, API keys, access tokens, confidential records or unreviewed logs.

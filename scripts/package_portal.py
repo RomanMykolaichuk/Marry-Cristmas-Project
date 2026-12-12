@@ -1,0 +1,65 @@
+"""Build a public-only portal and a deterministic offline learning archive."""
+import argparse
+import hashlib
+import shutil
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+FILES = (
+    "index.html", "missions.html", "cases.html", "playground.html", "demo-guide.html",
+    "help.html", "fallback.html", "style.css", "missions.css", "playground.css",
+    "app.js", "playground-core.js", "playground.js", "favicon.svg", "project.avif",
+    "worksheet.txt", "support-report.txt", "data/research.csv", "data/literature.csv",
+    "data/planner.csv",
+)
+OFFLINE_README = """MCP for Science & Education — offline learning pack
+Extract the entire archive. Open index.html in a modern browser.
+Use help.html for support and fallback.html for printable activities.
+This pack does not contain a real MCP server, model, keys or private records.
+Online-only archive links and live meeting services need internet access.
+Keep your own worksheet and notes outside this folder.
+"""
+
+
+def build(output):
+    output = Path(output).resolve()
+    # Never overwrite a source directory or arbitrary existing files.
+    if output.exists() and any(output.iterdir()):
+        raise ValueError("Choose a new or empty output directory.")
+    if output == ROOT or output == WEB or WEB in output.parents:
+        raise ValueError("Choose an output directory outside the source web folder.")
+    output.mkdir(parents=True, exist_ok=True)
+    for name in FILES:
+        source = WEB / name
+        if not source.is_file() or source.is_symlink():
+            raise ValueError(f"Missing or unsafe public asset: {name}")
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    downloads = output / "downloads"
+    downloads.mkdir()
+    archive = downloads / "mcp-learning-offline.zip"
+    with ZipFile(archive, "w") as z:
+        for name, data in sorted([(n, (output / n).read_bytes()) for n in FILES] +
+                                 [("START-HERE.txt", OFFLINE_README.encode("utf-8"))]):
+            info = ZipInfo(name, date_time=(2026, 12, 12, 0, 0, 0))
+            info.compress_type = ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, data)
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    archive.with_suffix(".zip.sha256").write_text(digest + "  " + archive.name + "\n", encoding="ascii")
+    return archive
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    archive = build(args.output)
+    print(f"PASS: public-only portal and offline archive ({archive.stat().st_size} bytes)")
+
+
+if __name__ == "__main__":
+    main()
