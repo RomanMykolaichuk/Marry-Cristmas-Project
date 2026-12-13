@@ -8,7 +8,7 @@ GitHub Pages workflow deploys only web/ from main, after portal checks. Select G
 Run `node --test web/test-playground.cjs`. The opening challenge uses group averages 75→85 and 50→70. The ten-record tool simulation is a distinct fixed fixture matching the reference server data at S7. No simulation constitutes real protocol evidence. Open playground.html directly for offline use, keeping the web folder intact. Browser visual and usability acceptance remains separate.
 
 ## S9 learning materials
-Open missions.html for the full programme, cases.html for the three prepared datasets and tool designs, and worksheet.txt for individual evidence. The literature and planner cases are design examples only. The research CSV is a copy of the reference fixture at S9; keep it synchronized with the local server. All compulsory tasks are browser-first. No submission is collected by the portal.
+Open missions.html for the full programme, cases.html for the three prepared datasets and tool designs, and worksheet.txt for individual evidence. The literature and planner cases also have standalone implemented S11C servers, not deployed in the central research toolbox. The research CSV is a copy of the reference fixture at S9; keep it synchronized with the local server. All compulsory tasks are browser-first. No submission is collected by the portal.
 
 ## S10 recovery
 Open help.html for the five-minute recovery rule and fallback.html for manual/printable exercises. The online-only ZIP and checksum links are created by the Pages build. To generate them locally run `python -m scripts.package_portal --output _site` from the repository root (use a new or empty directory). Distribute only the generated archive, not a copy of the whole repository. `python -m scripts.check_offline` verifies archive content, checksum and internal links. Real MCP and model evidence are not included in the offline learning pack.
@@ -25,7 +25,7 @@ CP0 runs ordinary Python without installing MCP. The portal provides direct no-J
 ## S14 readiness
 get-ready.html and readiness-reply.txt are included in the public and offline portal. They do not collect or send data; participants reply privately. No actual readiness records are published. The meeting access check remains independent of offline learning access.
 
-## Release candidate v1.0.0-rc.3
+## Release candidate v1.0.0-rc.5
 See ../docs/instructor/s15.md for versioned backups and deferred acceptance gates. The public site contains participant learning materials only; the instructor kit and actual recorded evidence are separate artifacts. No live access is promised by the release version.
 
 ## Day 1 presentation
@@ -35,4 +35,4 @@ Open day1-presentation.html for ten English slides (30 min), keyboard/buttons, f
 All five dayN-presentation.html pages reuse day1-presentation.css and day1-presentation.js, with local assets only. 33 slides / 75 planned minutes; Days 2 and 4 are self-guided five-minute introductions included in the independent missions. Speaker notes live in docs/instructor/rehearsal/dayN-speaker-notes.md. No separate installation.
 
 ## S16
-Advanced.html provides the full parallel technical path (180 min total on each independent day); vibe-coding.html provides case-specific prompts, also bundled in every technical archive. The public/offline pages have no external dependency; downloads require the hosted site. Essential progress stays unchanged.
+advanced.html provides the full parallel technical path (180 minutes total on each independent day including Essential 40 minutes; 35–45 acceptable). Day 2 personal CP2: two tools and private checkpoint. Day 4: continue the same Day 2 folder, add third tool and save private checkpoint; CP3/CP4 separate recovery references. vibe-coding.html provides case-specific prompts, also bundled in every technical archive. The public/offline pages have no external dependency; downloads require the hosted site. Essential progress stays unchanged.

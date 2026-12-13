@@ -28,6 +28,6 @@ Status note: S12 automated checks passed and were merged. Physical acceptance is
 
 S14 provides readiness materials, not verified attendance. The blank roster and communication drafts are public templates only; actual records remain private. No launch decision is made by the local summary.
 
-S15: candidate v1.0.0-rc.1, [release gates](s15.md) and [instructor entry point](START-HERE.md). Feature freeze; release-candidate archive checks are distinct from human go/no-go. Do not interpret the development sprint count as delivery readiness.
+S15: original candidate v1.0.0-rc.1 (historical), [release gates](s15.md) and [instructor entry point](START-HERE.md). Feature freeze; release-candidate archive checks are distinct from human go/no-go. Do not interpret the development sprint count as delivery readiness.
 
-S16 is instructor-approved teaching refinement rc.4. No change to physical or organisational gates.
+S16 is instructor-approved teaching refinement introduced in rc.4; rc.5 corrects document consistency only. Use the [S16 delivery guide](s16.md) and [current runbooks](s13.md). MCP 2 is archived. No change to physical or organisational gates.

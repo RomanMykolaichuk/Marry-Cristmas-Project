@@ -4,11 +4,11 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** v1.0.0-rc.4 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
+**Status:** v1.0.0-rc.5 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
-- Two independent days (Day 2, Day 4): 35–45 compulsory minutes each, optional extensions up to 180 minutes.
+- Two independent days (Day 2, Day 4): Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each including Essential. Day 2: two personal tools from CP2 and a private checkpoint. Day 4: continue the same Day 2 folder, add the third tool and save a private checkpoint; CP3/CP4 are separate recovery references.
 - Essential: 340–360 minutes; extended opportunity: 630 minutes (10.5 hours). Day 0 browser check: five additional minutes.
 - Final submission within seven calendar days after Day 5.
 - Essential outcome: evidence-based academic tool design and browser experiments. Advanced outcome: a real MCP server with three read-only tools, approved data, tests and documentation.
@@ -20,9 +20,9 @@ The instructor plan uses two independent products: a static GitHub Pages learnin
 
 [Learning portal source](web/index.html) · [Portal guide](web/README.md) · [Interactive Playground](web/playground.html). [Live learning portal](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/): instructor reported general site operation on 12 December; exact version and detailed physical checks remain unverified.
 
-Start with the [instructor dashboard](docs/instructor/START-HERE.md) and [release gates](docs/instructor/s15.md). See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
+For current teaching use [S16](docs/instructor/s16.md) and the [current runbooks](docs/instructor/s13.md); MCP 2 is archived. Start with the [instructor dashboard](docs/instructor/START-HERE.md) and [release gates](docs/instructor/s15.md). See the [day-by-day instructor plan](docs/instructor/plan.md), [the roadmap](docs/instructor/roadmap.md), [decision log](docs/decisions.md), [programme configuration](docs/workshop.json) and [invitation](invitation-en.md). Do not publish credentials, participant records or confidential material.
 
-## Current implementation: S15 release candidate
+## Current implementation: S16, documentation correction rc.5
 
 The S1 environment and [S2 real MCP server](docs/instructor/evidence/s2.md) passed automated verification on Windows and Ubuntu. Sprint S3 adds the [local web client](app/README.md) with real tool discovery, structured results and execution traces.
 
@@ -42,7 +42,7 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.
 
 ### Participant learning materials
-[Full daily missions](web/missions.html) · [Three academic cases](web/cases.html) · [Individual worksheet](web/worksheet.txt). S9 retains browser-first Essential and optional Advanced requirements; literature and planning are design examples, not deployed servers.
+[Full daily missions](web/missions.html) · [Three academic cases](web/cases.html) · [Individual worksheet](web/worksheet.txt). S9 retains browser-first Essential and optional Advanced requirements; literature and planning have standalone implemented S11C servers; they are not part of the central research toolbox.
 
 ### Offline learning and support
 [Help centre](web/help.html) · [Printable activities](web/fallback.html). Generate a public-only portal and offline ZIP with `python -m scripts.package_portal --output _site` in a new or empty directory. Pages publishes the resulting archive and SHA-256 checksum. The offline package does not contain any server, credentials or actual model evidence.

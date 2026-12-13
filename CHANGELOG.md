@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.5 — Documentation consistency correction
+- Align invitations, Day 0/2/4 and final-submission drafts, instructor entry points, runbooks, speaker notes, readiness, assessment and starter guidance with the existing S16 sequence: Essential 40 minutes (35–45 acceptable), Advanced 180 minutes total including Essential, Day 2 two personal CP2 tools, Day 4 third tool in the same folder, private checkpoints on both days.
+- Clearly mark MCP 2 as archived and retain historical evidence without treating it as a current delivery schedule. Current S16 runbooks take priority. Correct older S10/S11 descriptions and add document consistency checks.
+- Documentation-only correction plus tests and release metadata. No change to workload, assessment criteria, runtime, dependencies, physical acceptance or pilot authorization.
+
 ## v1.0.0-rc.4 — S16 guided Advanced path
 - Parallel Essential / Advanced navigation; 180-minute independent days with two-to-three-tool personal progression, private versioned checkpoints and optional AI-assisted coding.
 - 24 case prompts, AGENTS.md and real tool-description discovery in starters; Day 1 registration demo, Day 3 same-question comparison, Day 5 repair clinic. Presentations, notes, missions and runbooks synchronized; offline package updated.
