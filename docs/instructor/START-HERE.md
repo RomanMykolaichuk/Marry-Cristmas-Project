@@ -1,4 +1,4 @@
-# Instructor start here — v1.0.0-rc.4
+# Instructor start here — v1.0.0-rc.5
 
 Merry Christmas Project | Model Context Protocol (MCP) for Science & Education
 
