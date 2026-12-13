@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.0-rc.2 — Day 1 teaching refinement
+- Ten-slide, 30-minute English conceptual deck with offline navigation, print support and detailed speaker notes. Revised Day 1 timetable retains the 90-minute session; no technical acceptance gate changed.
+
 ## v1.0.0-rc.1 — December 2026 pilot candidate
 - S0–S5: pinned Python 3.12 foundation, three real read-only research tools, local browser toolbox, official Groq and Ollama adapters, diagnostics.
 - S6–S10: browser-first portal, offline simulations, actual instructor demonstration and recorded direct evidence, three academic cases, daily missions, offline and printable recovery.

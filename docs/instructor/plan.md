@@ -16,7 +16,7 @@ This is the operative browser-first plan. The [MCP 2 plan](plan-mcp2.md) is arch
 Essential workload 340–360 minutes, excluding Day 0. Optional extensions bring the total to 630 minutes. Three live sessions use BigBlueButton. Times and time zone are pending.
 
 ## Live session outline
-- Day 1: 0–8 opening challenge; 8–25 reveal data and discuss evidence; 25–45 real instructor MCP demonstration; 45–65 inspect data and results; 65–80 connect usefulness to participants' research; 80–90 explain Day 2.
+- Day 1: 0–8 opening challenge; 8–38 conceptual presentation (10 slides); 38–58 real instructor MCP demonstration; 58–75 guided practical exploration; 75–90 discussion, personal question and Day 2 instructions.
 - Day 3: 0–15 review independent experiment; 15–35 diagnose bad input and missing evidence; 35–55 guided modification demonstration; 55–70 VS Code connection to instructor server if verified, otherwise local real demonstration or explicitly labelled recorded evidence; 70–90 individual design preparation.
 - Day 5: 0–20 review designs; 20–45 evaluate expected answers and failure tests; 45–65 optional verified server sharing or instructor example; 65–90 feedback, submission and next steps. No compulsory presentation.
 
@@ -42,3 +42,5 @@ Use the [S14 guide](s14.md) and [Get Ready page](../../web/get-ready.html). Coll
 
 ## Release candidate
 Start with [START-HERE](START-HERE.md) and [S15 release instructions](s15.md). Version v1.0.0-rc.1 is a technical candidate; physical tests remain deferred and authorization NOT MADE.
+
+Day 1 presentation: [web deck](../../web/day1-presentation.html) and [English speaker notes](rehearsal/day1-speaker-notes.md). 30 minutes within the existing 90-minute session, not additional workload.

@@ -5,11 +5,11 @@ Keep this beside BBB. Timings are planned, not measured. Use a timer; do not spe
 | Day 1 (18 Dec) | Day 3 (21 Dec) | Day 5 (23 Dec) |
 |---|---|---|
 | 00–08 Predict | 00–15 Debrief | 00–20 Quiet design review |
-| 08–25 Reveal evidence | 15–35 Select/fail/retry | 20–45 Verify conclusion |
-| 25–45 Real demo or recording | 35–55 Modify synthetic data | 45–65 Optional real example |
-| 45–65 Inspect records | 55–70 Local/remote contrast | 65–90 Reflect and submit |
-| 65–80 Personal question | 70–90 Personal design | |
-| 80–90 Day 2 instructions | | |
+| 08–38 Conceptual presentation | 15–35 Select/fail/retry | 20–45 Verify conclusion |
+| 38–58 Real demo or recording | 35–55 Modify synthetic data | 45–65 Optional real example |
+| 58–75 Guided exploration | 55–70 Local/remote contrast | 65–90 Reflect and submit |
+| 75–90 Discuss + Day 2 instructions | 70–90 Personal design | |
+
 
 ## Numbers to remember (expected checks)
 - Opening example: A 75→85 = 10; B 50→70 = 20.
@@ -30,3 +30,5 @@ Optional model → actual direct MCP → reviewed recorded direct evidence → o
 
 ## Send next
 Day 2 and Day 4: 40 minutes each; worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
+
+Day 1: [10-slide presentation](../../../web/day1-presentation.html) · [30-minute speaking notes](day1-speaker-notes.md).

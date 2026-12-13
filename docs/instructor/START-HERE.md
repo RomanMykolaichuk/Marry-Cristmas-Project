@@ -1,4 +1,4 @@
-# Instructor start here — v1.0.0-rc.1
+# Instructor start here — v1.0.0-rc.2
 
 Merry Christmas Project | Model Context Protocol (MCP) for Science & Education
 
@@ -14,7 +14,7 @@ Merry Christmas Project | Model Context Protocol (MCP) for Science & Education
 | Activity | Instructor file | Participant material |
 |---|---|---|
 | Day 0 | [Readiness](s14.md) | [Get Ready](../../web/get-ready.html) |
-| Day 1 | [Runbook](rehearsal/day1.md) | [Opening challenge](../../web/playground.html#challenge) |
+| Day 1 | [Runbook](rehearsal/day1.md) · [Speaker notes](rehearsal/day1-speaker-notes.md) | [Opening challenge](../../web/playground.html#challenge) · [Presentation](../../web/day1-presentation.html) |
 | Day 2 | [Independent guide](rehearsal/independent.md) | [Mission 2](../../web/missions.html#mission2) |
 | Day 3 | [Runbook](rehearsal/day3.md) | [Tool lab](../../web/playground.html#tool-lab) |
 | Day 4 | [Independent guide](rehearsal/independent.md) | [Mission 4](../../web/missions.html#mission4) |

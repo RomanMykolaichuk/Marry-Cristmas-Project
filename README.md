@@ -4,7 +4,7 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** v1.0.0-rc.1 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
+**Status:** v1.0.0-rc.2 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
@@ -67,3 +67,6 @@ See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real brow
 
 ### Release candidate
 [Version manifest](release.json) · [Changelog](CHANGELOG.md) · [S15 release instructions](docs/instructor/s15.md). The Release candidate verification workflow produces four versioned ZIP archives, exact commit provenance and SHA-256 checksums. It does not publish a GitHub Release, approve delivery or substitute for the deferred physical gates. Freeze features; use reviewed fixes and a new candidate version for changes after freeze.
+
+### Day 1 conceptual presentation
+[Web presentation](web/day1-presentation.html) · [English speaker notes](docs/instructor/rehearsal/day1-speaker-notes.md). Ten slides, 30 minutes after the opening challenge, within the 90-minute Day 1 session. Offline and print support. Physical rehearsal remains deferred.

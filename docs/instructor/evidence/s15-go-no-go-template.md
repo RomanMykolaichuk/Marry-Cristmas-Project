@@ -1,6 +1,6 @@
 # S15 go/no-go — blank record, not an authorization
 
-Version: v1.0.0-rc.1
+Version: v1.0.0-rc.2
 Exact verified main commit:
 CI run links and observed results:
 Archive checksum check:

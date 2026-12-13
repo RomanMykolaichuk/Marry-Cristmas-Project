@@ -1,6 +1,6 @@
 {
   "revision": 2,
-  "status": "v1.0.0-rc.1 technical candidate; physical acceptance deferred; actual source SHA in BUILD-INFO.json",
+  "status": "v1.0.0-rc.2 technical candidate; physical acceptance deferred; actual source SHA in BUILD-INFO.json",
   "python": "3.12",
   "sdk": {
     "package": "mcp",
@@ -37,5 +37,5 @@
     "instructor_hub": "streamable-http",
     "hub_port": 8765
   },
-  "release_version": "v1.0.0-rc.1"
+  "release_version": "v1.0.0-rc.2"
 }

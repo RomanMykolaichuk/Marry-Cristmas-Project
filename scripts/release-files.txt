@@ -42,6 +42,7 @@ docs/instructor/readiness/launch-checklist.md
 docs/instructor/readiness/messages.md
 docs/instructor/readiness/roster.template.csv
 docs/instructor/rehearsal/cue-sheet.md
+docs/instructor/rehearsal/day1-speaker-notes.md
 docs/instructor/rehearsal/day1.md
 docs/instructor/rehearsal/day3.md
 docs/instructor/rehearsal/day5.md
@@ -122,6 +123,7 @@ starters/planner/functions.py
 starters/planner/schemas.py
 starters/research/functions.py
 starters/research/schemas.py
+tests/test_day1_presentation.py
 tests/test_demo.py
 tests/test_demo_ui.cjs
 tests/test_diagnostics.py
@@ -150,6 +152,9 @@ web/config/local-legacy-stdio.example.json
 web/data/literature.csv
 web/data/planner.csv
 web/data/research.csv
+web/day1-presentation.css
+web/day1-presentation.html
+web/day1-presentation.js
 web/demo-guide.html
 web/fallback.html
 web/favicon.svg
