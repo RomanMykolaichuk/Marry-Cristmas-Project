@@ -56,7 +56,7 @@ The tie should produce A=20, B=20. Remove B's starting score and predict the res
 **Core message:** Your evidence belongs in your worksheet, not in the public repository.
 
 ### Speaking notes
-Use the next 35 minutes following the mission: changed scores, tie and missing data; then explain the result and choose a variable from your work. The deck is included in the 40-minute target, not extra work. Optional CP0 is for prepared Advanced learners only. If JavaScript fails, calculate on paper and label manual evidence. No AI account is required.
+Use the next 35 minutes following the mission: changed scores, tie and missing data; then explain the result and choose a variable from your work. The deck is included in the 40-minute target, not extra work. Advanced learners start CP2 after Essential; CP0 is only an optional preparatory reference. If JavaScript fails, calculate on paper and label manual evidence. No AI account is required.
 
 **Ask:** Can you distinguish expected from observed?
 
@@ -65,4 +65,8 @@ Use the next 35 minutes following the mission: changed scores, tie and missing d
 **Transition:** Continue to Day 2 mission.
 
 ## S16 Advanced continuation
-After the 40-minute Essential mission, use [Day 2 Advanced](../../../web/advanced.html#day2) to extend total time to 180 minutes. Choose CP2, adapt two tools using manual editing or optional AI prompts, run real tests and retain the same personal folder for Day 4. CP0 remains an optional learning reference. Record actual results privately.
+After the 40-minute Essential mission, use [Day 2 Advanced](../../../web/advanced.html#day2) to extend total time to 180 minutes. Choose CP2, adapt two tools using manual editing or optional AI prompts, run real tests and retain the same personal folder for Day 4. CP0 remains an optional learning reference. Save a private checkpoint with actual two-tool evidence and a version or reviewed ZIP.
+
+### Current S16 route reminder
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+Use the [current independent instructions](independent.md) and [private checkpoint](../../../web/advanced-checkpoint.txt). This is a facilitation reminder, not an additional slide or extra time.

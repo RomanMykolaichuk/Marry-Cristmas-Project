@@ -3,6 +3,8 @@
 
 **Outcome:** Participants define MCP, distinguish host/client/server/tool and observed evidence, and identify one academic question of their own.
 
+**S16 route briefing:** Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+
 **Before sharing:** open the [presentation](../../../web/day1-presentation.html), [speaker notes](day1-speaker-notes.md) and relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
 
 ## 00–08 — Opening challenge
@@ -41,8 +43,8 @@
 - Fallback: Show the edited text and expected behavior, without claiming rediscovery. Recover in a separate folder.
 
 ## 75–90 — Discussion and Day 2 instructions
-- Screen/action: Show cases.html, worksheet.txt, missions.html#mission2 and advanced.html#day2. Explain the 40-minute Essential mission and optional 180-minute total Advanced CP2 assignment.
-- Say: “Choose one question and dataset. Essential: change inputs and verify. Advanced: adapt two tools and save a private checkpoint.”
+- Screen/action: Show cases.html, worksheet.txt, missions.html#mission2, advanced.html#day2 and advanced-checkpoint.txt. Use the current [Day 2 message](../readiness/messages.md#day-2-mission). Explain the 40-minute Essential mission and optional 180-minute total Advanced CP2 assignment.
+- Say: “Choose one question and dataset. Essential: change inputs and verify. Advanced: adapt two CP2 tools and save a private checkpoint; keep the same Day 2 folder for Day 4.”
 - Participant action: Write personal question, data and output; select route; find worksheet and starter if needed.
 - Expected: Everyone knows the Essential task; prepared Advanced understands two-tool milestone. No compulsory coding or account.
 - Fallback: Use paper and the manual examples; do not extend class to install software.

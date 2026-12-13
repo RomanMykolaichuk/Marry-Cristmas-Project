@@ -1,5 +1,8 @@
 # Day 0 and independent work — instructor guide
 
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. Keep the same Day 2 folder for Day 4. CP3/CP4 are separate recovery references; never overwrite the personal project.
+Use the [current messages](../readiness/messages.md), [Day 2 Advanced](../../../web/advanced.html#day2), [Day 4 Advanced](../../../web/advanced.html#day4) and [private checkpoint](../../../web/advanced-checkpoint.txt).
+
 ## Day 0 — Get Ready
 Send the public portal link and offline pack instructions once the private meeting details are confirmed. The five-minute Essential readiness task is: open the portal, identify the Essential route, locate the worksheet, check the provided BBB link, and know the recovery route. No software installation or model account. Advanced preparation is separate; do not make it a prerequisite for attendance. Record actual readiness privately.
 
@@ -19,7 +22,7 @@ Instructor support: use the agreed private channel during the proposed up-to-30-
 Optional Advanced: after Essential, follow the [180-minute Day 2 plan](../../../web/advanced.html#day2). Use one CP2 folder to personalise two tools, verify actual calls and save a private checkpoint.
 
 ## Day 4 — Design Your Academic Tool
-Target 40 minutes, acceptable 35–45 minutes; optional extension up to 180 minutes total.
+Target 40 minutes, acceptable 35–45 minutes; Advanced 180 minutes total including Essential.
 
 | Minutes | Participant action | Expected check |
 |---|---|---|
@@ -29,7 +32,7 @@ Target 40 minutes, acceptable 35–45 minutes; optional extension up to 180 minu
 | 25–35 | Predict valid result and invalid case independently | Expected, not falsely observed |
 | 35–40 | Review limitation and personal adaptation | One-page design ready for review |
 
-Optional Advanced: continue the same Day 2 project via the [180-minute Day 4 plan](../../../web/advanced.html#day4). Register a third tool, preserve both personal tools, independently predict and test, document and repeat in a clean copy. CP3/CP4 are separate recovery snapshots. Use optional [guided vibe coding](../../../web/vibe-coding.html) or manual editing. No AI account or model/remote connection is required. Stop live troubleshooting after five minutes.
+Optional Advanced: continue the same Day 2 folder (personal CP2 project) via the [180-minute Day 4 plan](../../../web/advanced.html#day4). Register a third tool, preserve both personal tools, independently predict and test, document and repeat in a clean copy, and save a private checkpoint. CP3/CP4 are separate recovery snapshots. Use optional [guided vibe coding](../../../web/vibe-coding.html) or manual editing. No AI account or model/remote connection is required. Stop live troubleshooting after five minutes.
 
 ## Suggested feedback phrases
 - “Your question is clear. What data would make the answer verifiable?”

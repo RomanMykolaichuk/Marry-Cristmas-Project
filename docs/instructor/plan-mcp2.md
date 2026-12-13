@@ -1,4 +1,10 @@
-# MCP for Science & Education | Instructor plan
+# ARCHIVED — MCP 2 instructor plan (historical reference only)
+
+**Do not use these historical timings, readiness requirements or participant instructions for the current bootcamp.** The operative MCP 3 / S16 programme is [START-HERE](START-HERE.md), [plan.md](plan.md), [S16](s16.md) and [current runbooks](s13.md). Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+
+---
+
+## Original MCP 2 instructor plan (preserved below)
 
 **Merry Christmas Project · MCP 2 · Revised 12 December 2026 · Planned pilot**
 

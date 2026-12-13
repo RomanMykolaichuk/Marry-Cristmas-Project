@@ -159,3 +159,7 @@ Opening averages (10 and 20) differ from the ten-record reference (22.0 and 7.8)
 
 ## S16 delivery cue
 After the 30-minute deck, demonstrate direct Toolbox calls first, then prepared CP0 and CP1. Change the tool docstring in a disposable CP1, rediscover using describe_tools.py and rerun the probe. Day 2 Advanced uses CP2 to adapt two tools; Day 4 continues that project to three. Essential observes; no required coding. See the current Day 1 runbook.
+
+### Current S16 route reminder
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+Use the [current independent instructions](independent.md) and [private checkpoint](../../../web/advanced-checkpoint.txt). This is a facilitation reminder, not an additional slide or extra time.

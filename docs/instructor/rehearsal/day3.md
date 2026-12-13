@@ -3,6 +3,8 @@
 
 **Outcome:** Participants choose the right tool, distinguish invalid from irrelevant calls, verify a recovery, and outline their own tool.
 
+**S16 route briefing:** Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+
 **Before sharing:** open the [technical presentation](../../../web/day3-presentation.html), [speaker notes](day3-speaker-notes.md) and relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
 
 ## 00–10 — Debrief the experiment
@@ -41,7 +43,7 @@
 - Fallback: Keep unverified tunnel closed; use local real call, reviewed recording or simulation; no token shown.
 
 ## 75–90 — Prepare the third personal tool
-- Screen/action: Show cases.html, missions.html#mission4 and advanced.html#day4. Essential specifies one design; Advanced continues the Day 2 CP2 folder and registers a third operation, preserving the two personal tools. CP3/CP4 are separate references.
+- Screen/action: Show cases.html, missions.html#mission4, advanced.html#day4 and advanced-checkpoint.txt. Use the current [Day 4 message](../readiness/messages.md#day-4-mission). Explain 40 minutes Essential or 180 minutes total Advanced including Essential. Essential specifies one design; Advanced continues the Day 2 CP2 folder and registers a third operation, preserving the two personal tools. CP3/CP4 are separate recovery references. Save a private checkpoint with actual three-tool checks.
 - Say: “Who needs the tool? What inputs should it reject? How can a colleague verify it?”
 - Participant action: Sketch one contract, expected valid result, invalid input and limitation; Advanced proposes the third tool.
 - Expected: Clear Day 4 deliverable for either track; no compulsory remote connection or paid account.

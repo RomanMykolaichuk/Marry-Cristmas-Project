@@ -10,8 +10,10 @@ Initial route preference: Essential / Advanced / undecided
 
 Optional Advanced checks only:
 Python 3.12 / CP0:
-CP1–CP4 real MCP probe:
+CP1 real MCP probe (or another verified local checkpoint):
 VS Code / remote access (only if verified):
+
+Plan if choosing Advanced: Day 2 CP2 two personal tools and private checkpoint; Day 4 continue the same Day 2 folder, add third and save a private checkpoint. Essential 40 minutes each; Advanced 180 minutes total each including Essential. CP3/CP4 are separate recovery references.
 
 One academic question (public/synthetic context only):
 Any support or accessibility barrier (optional, share privately):

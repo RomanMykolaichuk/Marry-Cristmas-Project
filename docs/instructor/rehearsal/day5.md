@@ -3,6 +3,8 @@
 
 **Outcome:** Participants review their individual designs, distinguish expected from observed evidence, and leave with a clear private submission plan.
 
+**S16 route briefing:** Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+
 **Before sharing:** open the [consolidation presentation](../../../web/day5-presentation.html), [speaker notes](day5-speaker-notes.md) and relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
 
 ## 00–10 — Review without compulsory presentations
@@ -48,7 +50,7 @@
 - Fallback: Use reviewed actual recording or manual design review.
 
 ## 75–90 — Assessment and private submission
-- Screen/action: Show assessment and advanced checkpoint. Explain Pass / Revision required, final date 30 December 2026, exact cutoff and channel pending.
+- Screen/action: Show assessment, Day 2 and Day 4 private checkpoints and the current [final submission message](../readiness/messages.md#final-submission). Explain Pass / Revision required, final date 30 December 2026, exact cutoff and channel pending.
 - Say: “What would you verify next? Submit privately without credentials or confidential data.”
 - Participant action: Complete benefit, limitation, next step; self-check deliverables; Advanced includes source, version, actual three-tool evidence.
 - Expected: Every participant knows track and submission; no grading by attendance.

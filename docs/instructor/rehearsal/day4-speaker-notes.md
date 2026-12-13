@@ -41,7 +41,7 @@ Write the tool name, input fields, allowed values, output fields and units. Incl
 **Core message:** No one needs all 15 starter archives.
 
 ### Speaking notes
-Prepared Advanced learners continue the personal Day 2 CP2 folder; back it up and add the third tool. Extract CP3/CP4 only as separate references. Use the provided prepare.py and probe.py. Keep the original ZIP. CP0–CP3 are alternatives for learning or recovery. Python 3.12 is required only for technical work. If setup is blocked, complete Essential first. No paid account or remote service is necessary.
+Prepared Advanced learners continue the personal Day 2 CP2 folder; back it up and add the third tool. Extract CP3/CP4 only as separate references. Use the provided prepare.py and probe.py. Keep the original ZIP. CP0/CP1 are preparatory references; CP3/CP4 are separate recovery references. Python 3.12 is required only for technical work. If setup is blocked, complete Essential first. No paid account or remote service is necessary.
 
 **Ask:** Do you need a model to run the starter probe?
 
@@ -71,7 +71,7 @@ For Advanced, use optional free coding assistance if available or edit manually.
 **Core message:** Finish the 40-minute mission with a personal design.
 
 ### Speaking notes
-The five-slide guide occupies the first five minutes of Day 4. Use the next 35 for the required design tasks. Optional Advanced work may extend the total to 180 minutes. Submit privately by 30 December; exact cutoff and channel pending. Essential does not require code or observed real calls. Advanced must supply three real read-only tools, adaptation, reproducible setup, positive/negative tests and actual evidence. No compulsory presentation.
+The five-slide guide occupies the first five minutes of Day 4. Use the next 35 for the required design tasks. Advanced work extends the total to 180 minutes including Essential. Submit privately by 30 December; exact cutoff and channel pending. Essential does not require code or observed real calls. Advanced must supply three real read-only tools, adaptation, reproducible setup, positive/negative tests and actual evidence. No compulsory presentation.
 
 **Ask:** What is one limitation your design must state?
 
@@ -80,4 +80,8 @@ The five-slide guide occupies the first five minutes of Day 4. Use the next 35 f
 **Transition:** Continue to Day 4 mission.
 
 ## S16 Advanced continuation
-Use [Day 4 Advanced](../../../web/advanced.html#day4) after Essential. Register the third tool in the existing project, update its schema and check, retain the two personal tools, run actual tests and clean-copy check. Review AI-assisted changes; no paid account required. Total independent time 180 minutes, not 180 extra.
+Use [Day 4 Advanced](../../../web/advanced.html#day4) after Essential. Register the third tool in the existing project, update its schema and check, retain the two personal tools, run actual tests and clean-copy check, then save a private checkpoint. Review AI-assisted changes; no paid account required. Total independent time 180 minutes, not 180 extra.
+
+### Current S16 route reminder
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+Use the [current independent instructions](independent.md) and [private checkpoint](../../../web/advanced-checkpoint.txt). This is a facilitation reminder, not an additional slide or extra time.

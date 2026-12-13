@@ -96,3 +96,7 @@ Recap what each track must submit. No public repo, paid service, model connectio
 
 ## S16 project clinic cue
 After the deck, review errors and evidence (25–40), demonstrate the reversed comparison in a disposable CP4 and restore the code without weakening tests (40–55), check a clean prepared copy (55–65), optional examples (65–75), private assessment (75–90). Expected 14.2 versus reversed −14.2; label observed PASS/FAIL only after actual execution. Keep Essential learners engaged with prediction and explanation.
+
+### Current S16 route reminder
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+Use the [current independent instructions](independent.md) and [private checkpoint](../../../web/advanced-checkpoint.txt). This is a facilitation reminder, not an additional slide or extra time.

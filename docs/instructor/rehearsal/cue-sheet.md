@@ -25,13 +25,13 @@ Keep this beside BBB. Timings are planned, not measured. Use a timer; do not spe
 Day 1: “What evidence is missing?” Day 3: “Which input should the tool reject?” Day 5: “What would you verify before using this tool?”
 
 ## Demo actions
-Show source data → Discover real tools → optional Ask without tools / Ask with tools → Compare A and B → Request group C → Retry group A → review Observed results → Download observed evidence (JSON).
+Day 1: Show source data → Discover real tools → Compare A and B → Request group C → Retry group A → review Observed results → Download observed evidence (JSON). Day 3: optional Ask without tools / Ask with tools (same question and verified provider), then compare actual evidence with direct MCP. Day 5: disposable CP4 failure → repair → clean copy.
 
 ## Switch order
 Optional model → reviewed actual recorded model evidence if available → actual direct MCP → reviewed recorded direct evidence → offline simulation → manual activity. Never call a simulation a real execution. No unverified tunnel. No screen sharing of secrets.
 
 ## Send next
-Day 2 and Day 4: 40 minutes Essential each; Advanced 180 minutes total each, two tools then three in the same project; worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project. Use [current message drafts](../readiness/messages.md) and [private checkpoint](../../../web/advanced-checkpoint.txt); worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
 
 Day 1: [10-slide presentation](../../../web/day1-presentation.html) · [30-minute speaking notes](day1-speaker-notes.md).
 

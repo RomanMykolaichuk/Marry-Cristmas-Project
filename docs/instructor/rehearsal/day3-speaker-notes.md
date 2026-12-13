@@ -126,3 +126,7 @@ Choose just one of the research, literature or planner starter families. CP0–C
 
 ## S16 model comparison cue
 At minute 30, use the identical question and verified provider in independent no-tools and with-tools requests. Inspect the actual tool name, arguments, result and status. If provider unavailable, use actual recorded model evidence only if reviewed; otherwise direct MCP, then reviewed direct recording, then labelled simulation. Do not invent model evidence. At 75–90 plan the third tool in the existing Day 2 project.
+
+### Current S16 route reminder
+Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
+Use the [current independent instructions](independent.md) and [private checkpoint](../../../web/advanced-checkpoint.txt). This is a facilitation reminder, not an additional slide or extra time.
