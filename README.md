@@ -4,7 +4,7 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** v1.0.0-rc.3 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
+**Status:** v1.0.0-rc.4 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
@@ -78,3 +78,6 @@ Five English browser decks with separate instructor notes, 33 slides and 75 plan
 - Day 3: [deck](web/day3-presentation.html) · [speaker notes](docs/instructor/rehearsal/day3-speaker-notes.md)
 - Day 4: [deck](web/day4-presentation.html) · [speaker notes](docs/instructor/rehearsal/day4-speaker-notes.md)
 - Day 5: [deck](web/day5-presentation.html) · [speaker notes](docs/instructor/rehearsal/day5-speaker-notes.md)
+
+### S16 — Parallel Advanced path (rc.4)
+[Advanced learning path](web/advanced.html) · [Guided Vibe Coding](web/vibe-coding.html) · [Instructor guide](docs/instructor/s16.md). Essential is unchanged. Day 2: two personal tools from CP2; Day 4: continue same folder and add third. All 15 starters contain AGENTS.md and case PROMPTS.md; CP1–CP4 also include real description discovery. Day 3 model comparison and Day 5 repair clinic use verified routes only. 630 minutes includes Essential; no paid AI or remote endpoint required.

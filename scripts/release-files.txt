@@ -61,6 +61,7 @@ docs/instructor/s12.md
 docs/instructor/s13.md
 docs/instructor/s14.md
 docs/instructor/s15.md
+docs/instructor/s16.md
 docs/instructor/s2.md
 docs/instructor/s3.md
 docs/instructor/s4.md
@@ -119,12 +120,17 @@ start_windows.cmd
 starter/README.md
 starters/cases.json
 starters/common/.gitignore
+starters/common/AGENTS.md
+starters/common/describe_tools.py
 starters/common/prepare.py
 starters/common/probe.py
+starters/literature/PROMPTS.md
 starters/literature/functions.py
 starters/literature/schemas.py
+starters/planner/PROMPTS.md
 starters/planner/functions.py
 starters/planner/schemas.py
+starters/research/PROMPTS.md
 starters/research/functions.py
 starters/research/schemas.py
 tests/test_day1_presentation.py
@@ -143,10 +149,13 @@ tests/test_ollama_sdk.py
 tests/test_ollama_timeout.py
 tests/test_readiness.py
 tests/test_research.py
+tests/test_s16_progression.py
 tests/test_starter_archives.py
 tests/test_vscode_config.py
 tests/test_web.py
 web/README.md
+web/advanced-checkpoint.txt
+web/advanced.html
 web/app.js
 web/cases.html
 web/config/copilot-loopback.example.json
@@ -181,5 +190,6 @@ web/starter-lab.html
 web/style.css
 web/support-report.txt
 web/test-playground.cjs
+web/vibe-coding.html
 web/vscode-lab.html
 web/worksheet.txt

@@ -38,6 +38,7 @@ def content(case, stage):
     for name in ("windows-py312.txt", "ubuntu-py312.txt"):
         result["locks/" + name] = (ROOT / "locks" / name).read_bytes()
     if stage:
+        result["describe_tools.py"] = (SOURCE / "common" / "describe_tools.py").read_bytes()
         lines = ['"""Register only the tools for this checkpoint."""',
                  "from mcp.server import MCPServer",
                  "from mcp.server.mcpserver.exceptions import ToolError",
@@ -89,6 +90,7 @@ Inspect expected.json only after predicting the valid and invalid results. CP0 v
 - schemas.py: output contracts.
 - server.py (CP1+): MCP registration.
 - expected.json and probe.py: repeatable checks, invalid input and recovery.
+- describe_tools.py (CP1+): actual discovered tool names and descriptions.
 
 ## Guided development
 Read AGENTS.md and PROMPTS.md for optional AI assistance. Day 2: adapt two tools in a personal CP2 copy. Day 4: continue that copy and register the third using CP3/CP4 as separate recovery references. No AI account required. Review each change and predict tests independently.

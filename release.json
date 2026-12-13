@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.0-rc.3",
+  "version": "v1.0.0-rc.4",
   "status": "release-candidate",
   "programme_revision": 3,
   "freeze": "feature freeze; fixes only after review",
@@ -9,6 +9,6 @@
   "external_mcp": "NOT CHECKED",
   "vscode_live_host": "NOT CHECKED",
   "license_approval": "PENDING",
-  "base_commit": "15edcc0d2d3bf18e1820c05832c45278705877b5",
+  "base_commit": "d85dced9e80c5daa16d2f445a75582cf61444560",
   "build_identity": "Exact source commit recorded by release packaging; not a mutable branch identifier."
 }

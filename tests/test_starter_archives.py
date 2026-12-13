@@ -29,6 +29,7 @@ def test_checkpoint_executes(built, tmp_path, name):
     spec = json.loads((tmp_path / "expected.json").read_text(encoding="utf-8"))
     stage = spec["checkpoint"]
     assert (tmp_path / "server.py").is_file() == (stage > 0)
+    assert (tmp_path / "describe_tools.py").is_file() == (stage > 0)
     if stage:
         assert len(spec["checks"]) == min(stage, 3)
     assert (tmp_path / "PROJECT-NOTES.md").is_file() == (stage == 4)

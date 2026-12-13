@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.4 — S16 guided Advanced path
+- Parallel Essential / Advanced navigation; 180-minute independent days with two-to-three-tool personal progression, private versioned checkpoints and optional AI-assisted coding.
+- 24 case prompts, AGENTS.md and real tool-description discovery in starters; Day 1 registration demo, Day 3 same-question comparison, Day 5 repair clinic. Presentations, notes, missions and runbooks synchronized; offline package updated.
+- Regression tests cover personal continuation and deliberate failure/repair. Physical and organisational gates remain open.
+
 ## v1.0.0-rc.3 — Complete presentation sequence
 - Add Day 2 and Day 4 self-guided visual instructions (4 and 5 slides, 5 minutes each), Day 3 technical presentation (8 slides, 20 minutes) and Day 5 consolidation presentation (6 slides, 15 minutes), all with English speaker/facilitation notes.
 - All 33 slides share the existing offline browser presentation system. Update the runbooks, participant missions, cue sheet and release archives; retain 90-minute live sessions and 40-minute independent missions.
