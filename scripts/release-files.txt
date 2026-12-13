@@ -44,7 +44,11 @@ docs/instructor/readiness/roster.template.csv
 docs/instructor/rehearsal/cue-sheet.md
 docs/instructor/rehearsal/day1-speaker-notes.md
 docs/instructor/rehearsal/day1.md
+docs/instructor/rehearsal/day2-speaker-notes.md
+docs/instructor/rehearsal/day3-speaker-notes.md
 docs/instructor/rehearsal/day3.md
+docs/instructor/rehearsal/day4-speaker-notes.md
+docs/instructor/rehearsal/day5-speaker-notes.md
 docs/instructor/rehearsal/day5.md
 docs/instructor/rehearsal/independent.md
 docs/instructor/roadmap.md
@@ -155,6 +159,10 @@ web/data/research.csv
 web/day1-presentation.css
 web/day1-presentation.html
 web/day1-presentation.js
+web/day2-presentation.html
+web/day3-presentation.html
+web/day4-presentation.html
+web/day5-presentation.html
 web/demo-guide.html
 web/fallback.html
 web/favicon.svg

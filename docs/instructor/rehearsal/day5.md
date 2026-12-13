@@ -3,16 +3,23 @@
 
 **Outcome:** Participants review their individual designs, distinguish expected from observed evidence, and leave with a clear private submission plan.
 
-**Before sharing:** open the relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
+**Before sharing:** open the [consolidation presentation](../../../web/day5-presentation.html), [speaker notes](day5-speaker-notes.md) and relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
 
-## 00–20 — Review without compulsory presentations
+## 00–10 — Review without compulsory presentations
 - Screen/action: display completion criteria and worksheet. Give five minutes of quiet self-review. Ask volunteers to share one design decision, not a full project presentation.
 - Say: “Today we will review usefulness, correctness and safety. A small tool with a clear purpose and verifiable result is more valuable than a complicated system that nobody can check.”
 - Participant action: identify one missing field in their design and revise it; offer a short example if comfortable.
 - Expected: individual question, intended user, permitted data, input/output contract, valid expected result, invalid case and limitation.
 - Fallback: use the printed criteria. Accept written reflection; do not require cameras or a presentation.
 
-## 20–45 — Verify a fluent answer and a design
+## 10–25 — Consolidation presentation (6 slides)
+- Screen/action: open [From Working Code to Trusted Academic Tools](../../../web/day5-presentation.html) and follow the [15-minute speaking notes](day5-speaker-notes.md). Consolidate protocol, evidence, reproducibility, safety, professional relevance and submission.
+- Say: “MCP standardises interaction, not truth. Let us evaluate what our tool actually does and what it does not prove.”
+- Participant action: classify evidence, state a professional benefit and limitation, distinguish the two assessment tracks.
+- Expected: participants can explain MCP and assess a small tool without introducing new technical complexity.
+- Fallback: use offline slides or the notes; no compulsory presentation or model use.
+
+## 25–45 — Verify a fluent answer and a design
 - Screen/action: Playground #verify. Contrast causal claim, descriptive claim and false claim of real protocol execution. Then show a sample literature or planner design and ask for independent calculation. Planner total 33 planned hours, completed 13, remaining 20, percentage 39.4%.
 - Say: “Which statement is supported? Which evidence would be necessary to justify a stronger statement? Can a colleague reproduce your expected answer from your stated data?”
 - Participant action: select the supported claim, label evidence, calculate a check for their design and review an invalid input.

@@ -1,4 +1,4 @@
-# Instructor start here — v1.0.0-rc.2
+# Instructor start here — v1.0.0-rc.3
 
 Merry Christmas Project | Model Context Protocol (MCP) for Science & Education
 
@@ -15,10 +15,10 @@ Merry Christmas Project | Model Context Protocol (MCP) for Science & Education
 |---|---|---|
 | Day 0 | [Readiness](s14.md) | [Get Ready](../../web/get-ready.html) |
 | Day 1 | [Runbook](rehearsal/day1.md) · [Speaker notes](rehearsal/day1-speaker-notes.md) | [Opening challenge](../../web/playground.html#challenge) · [Presentation](../../web/day1-presentation.html) |
-| Day 2 | [Independent guide](rehearsal/independent.md) | [Mission 2](../../web/missions.html#mission2) |
-| Day 3 | [Runbook](rehearsal/day3.md) | [Tool lab](../../web/playground.html#tool-lab) |
-| Day 4 | [Independent guide](rehearsal/independent.md) | [Mission 4](../../web/missions.html#mission4) |
-| Day 5 | [Runbook](rehearsal/day5.md) | [Mission 5](../../web/missions.html#mission5) |
+| Day 2 | [Independent guide](rehearsal/independent.md) · [Speaker notes](rehearsal/day2-speaker-notes.md) | [Mission 2](../../web/missions.html#mission2) · [Presentation](../../web/day2-presentation.html) |
+| Day 3 | [Runbook](rehearsal/day3.md) · [Speaker notes](rehearsal/day3-speaker-notes.md) | [Tool lab](../../web/playground.html#tool-lab) · [Presentation](../../web/day3-presentation.html) |
+| Day 4 | [Independent guide](rehearsal/independent.md) · [Speaker notes](rehearsal/day4-speaker-notes.md) | [Mission 4](../../web/missions.html#mission4) · [Presentation](../../web/day4-presentation.html) |
+| Day 5 | [Runbook](rehearsal/day5.md) · [Speaker notes](rehearsal/day5-speaker-notes.md) | [Mission 5](../../web/missions.html#mission5) · [Presentation](../../web/day5-presentation.html) |
 
 [Quick cue sheet](rehearsal/cue-sheet.md) · [Worksheet](../../web/worksheet.txt) · [Assessment](s9.md) · [Recovery](s10.md)
 

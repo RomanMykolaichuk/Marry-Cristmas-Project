@@ -17,8 +17,8 @@ Essential workload 340–360 minutes, excluding Day 0. Optional extensions bring
 
 ## Live session outline
 - Day 1: 0–8 opening challenge; 8–38 conceptual presentation (10 slides); 38–58 real instructor MCP demonstration; 58–75 guided practical exploration; 75–90 discussion, personal question and Day 2 instructions.
-- Day 3: 0–15 review independent experiment; 15–35 diagnose bad input and missing evidence; 35–55 guided modification demonstration; 55–70 VS Code connection to instructor server if verified, otherwise local real demonstration or explicitly labelled recorded evidence; 70–90 individual design preparation.
-- Day 5: 0–20 review designs; 20–45 evaluate expected answers and failure tests; 45–65 optional verified server sharing or instructor example; 65–90 feedback, submission and next steps. No compulsory presentation.
+- Day 3: 0–10 review independent experiment; 10–30 technical presentation (8 slides); 30–45 diagnose input and evidence; 45–65 guided modification; 65–75 local/remote contrast with verified routes only; 75–90 personal design preparation.
+- Day 5: 0–10 review designs; 10–25 consolidation presentation (6 slides); 25–45 evaluate evidence and tests; 45–65 optional verified technical example; 65–90 feedback and submission. No compulsory presentation.
 
 ## Essential independent missions
 Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4: select an academic question and specify data, tool behaviour, known answer, invalid input and limitation. Use browser-only materials. No required coding or AI account.
@@ -41,6 +41,14 @@ Use the [S13 dashboard](s13.md), [Day 1](rehearsal/day1.md), [Day 3](rehearsal/d
 Use the [S14 guide](s14.md) and [Get Ready page](../../web/get-ready.html). Collect only short private replies, record actual checks and confirm 6–8 participants. No invitations or meeting bookings are implied. Keep optional technical readiness independent of Essential and retain the deferred human gates for the S15 go/no-go.
 
 ## Release candidate
-Start with [START-HERE](START-HERE.md) and [S15 release instructions](s15.md). Version v1.0.0-rc.1 is a technical candidate; physical tests remain deferred and authorization NOT MADE.
+Start with [START-HERE](START-HERE.md) and [S15 release instructions](s15.md). Version v1.0.0-rc.3 is a technical candidate; physical tests remain deferred and authorization NOT MADE.
 
-Day 1 presentation: [web deck](../../web/day1-presentation.html) and [English speaker notes](rehearsal/day1-speaker-notes.md). 30 minutes within the existing 90-minute session, not additional workload.
+## Presentation sequence (rc.3)
+| Day | Slides | Planned minutes | Materials |
+|---|---:|---:|---|
+| 1 | 10 | 30 | [Deck](../../web/day1-presentation.html) · [Notes](rehearsal/day1-speaker-notes.md) |
+| 2 | 4 | 5 | [Deck](../../web/day2-presentation.html) · [Notes](rehearsal/day2-speaker-notes.md) |
+| 3 | 8 | 20 | [Deck](../../web/day3-presentation.html) · [Notes](rehearsal/day3-speaker-notes.md) |
+| 4 | 5 | 5 | [Deck](../../web/day4-presentation.html) · [Notes](rehearsal/day4-speaker-notes.md) |
+| 5 | 6 | 15 | [Deck](../../web/day5-presentation.html) · [Notes](rehearsal/day5-speaker-notes.md) |
+Total: 33 slides, 75 minutes, included in existing sessions and independent missions. Days 2 and 4 use self-guided introductions in minutes 0–5. No new Essential requirements.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.3 — Complete presentation sequence
+- Add Day 2 and Day 4 self-guided visual instructions (4 and 5 slides, 5 minutes each), Day 3 technical presentation (8 slides, 20 minutes) and Day 5 consolidation presentation (6 slides, 15 minutes), all with English speaker/facilitation notes.
+- All 33 slides share the existing offline browser presentation system. Update the runbooks, participant missions, cue sheet and release archives; retain 90-minute live sessions and 40-minute independent missions.
+- Optional AI-assisted coding remains optional, with human review and independently predicted tests. Physical and organisational acceptance gates remain open.
+
 ## v1.0.0-rc.2 — Day 1 teaching refinement
 - Ten-slide, 30-minute English conceptual deck with offline navigation, print support and detailed speaker notes. Revised Day 1 timetable retains the 90-minute session; no technical acceptance gate changed.
 

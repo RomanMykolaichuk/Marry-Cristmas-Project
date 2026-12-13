@@ -4,7 +4,7 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** v1.0.0-rc.2 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
+**Status:** v1.0.0-rc.3 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).
@@ -70,3 +70,11 @@ See [S12 guide](docs/instructor/s12.md). The dedicated workflow checks real brow
 
 ### Day 1 conceptual presentation
 [Web presentation](web/day1-presentation.html) · [English speaker notes](docs/instructor/rehearsal/day1-speaker-notes.md). Ten slides, 30 minutes after the opening challenge, within the 90-minute Day 1 session. Offline and print support. Physical rehearsal remains deferred.
+
+### Complete course presentation sequence (rc.3)
+Five English browser decks with separate instructor notes, 33 slides and 75 planned minutes total. Days 2 and 4 are self-guided five-minute introductions within the existing independent missions. Use the [instructor dashboard](docs/instructor/START-HERE.md) or the Day 1–5 cards in the learning portal. All slides work offline; print to PDF from the browser.
+- Day 1: [deck](web/day1-presentation.html) · [speaker notes](docs/instructor/rehearsal/day1-speaker-notes.md)
+- Day 2: [deck](web/day2-presentation.html) · [speaker notes](docs/instructor/rehearsal/day2-speaker-notes.md)
+- Day 3: [deck](web/day3-presentation.html) · [speaker notes](docs/instructor/rehearsal/day3-speaker-notes.md)
+- Day 4: [deck](web/day4-presentation.html) · [speaker notes](docs/instructor/rehearsal/day4-speaker-notes.md)
+- Day 5: [deck](web/day5-presentation.html) · [speaker notes](docs/instructor/rehearsal/day5-speaker-notes.md)

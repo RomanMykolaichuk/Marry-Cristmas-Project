@@ -4,11 +4,12 @@ Keep this beside BBB. Timings are planned, not measured. Use a timer; do not spe
 
 | Day 1 (18 Dec) | Day 3 (21 Dec) | Day 5 (23 Dec) |
 |---|---|---|
-| 00–08 Predict | 00–15 Debrief | 00–20 Quiet design review |
-| 08–38 Conceptual presentation | 15–35 Select/fail/retry | 20–45 Verify conclusion |
-| 38–58 Real demo or recording | 35–55 Modify synthetic data | 45–65 Optional real example |
-| 58–75 Guided exploration | 55–70 Local/remote contrast | 65–90 Reflect and submit |
-| 75–90 Discuss + Day 2 instructions | 70–90 Personal design | |
+| 00–08 Predict | 00–10 Debrief | 00–10 Quiet design review |
+| 08–38 Conceptual presentation | 10–30 Technical presentation | 10–25 Consolidation presentation |
+| 38–58 Real demo or recording | 30–45 Select/fail/retry | 25–45 Verify conclusion |
+| 58–75 Guided exploration | 45–65 Modify synthetic data | 45–65 Optional real example |
+| 75–90 Discuss + Day 2 instructions | 65–75 Local/remote contrast | 65–90 Reflect and submit |
+| | 75–90 Personal design | |
 
 
 ## Numbers to remember (expected checks)
@@ -32,3 +33,8 @@ Optional model → actual direct MCP → reviewed recorded direct evidence → o
 Day 2 and Day 4: 40 minutes each; worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
 
 Day 1: [10-slide presentation](../../../web/day1-presentation.html) · [30-minute speaking notes](day1-speaker-notes.md).
+
+Day 2: [presentation](../../../web/day2-presentation.html) · [notes](day2-speaker-notes.md).
+Day 3: [presentation](../../../web/day3-presentation.html) · [notes](day3-speaker-notes.md).
+Day 4: [presentation](../../../web/day4-presentation.html) · [notes](day4-speaker-notes.md).
+Day 5: [presentation](../../../web/day5-presentation.html) · [notes](day5-speaker-notes.md).
