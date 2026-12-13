@@ -63,3 +63,6 @@ Use the next 35 minutes following the mission: changed scores, tie and missing d
 **Listen for:** Record both, plus the evidence type.
 
 **Transition:** Continue to Day 2 mission.
+
+## S16 Advanced continuation
+After the 40-minute Essential mission, use [Day 2 Advanced](../../../web/advanced.html#day2) to extend total time to 180 minutes. Choose CP2, adapt two tools using manual editing or optional AI prompts, run real tests and retain the same personal folder for Day 4. CP0 remains an optional learning reference. Record actual results privately.

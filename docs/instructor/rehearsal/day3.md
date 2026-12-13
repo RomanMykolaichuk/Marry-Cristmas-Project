@@ -8,7 +8,7 @@
 ## 00–10 — Debrief the experiment
 - Screen/action: show Day 2 changed, tie and missing cases. Ask for predictions before displaying the checks. Original opening gains 10 and 20; changed A=30 and B=20; tie 20/20; missing B baseline cannot be calculated.
 - Say: “What changed in your answer? Did the calculation fail, or was the input incomplete? Tell us one result you expected and one you actually observed.”
-- Participant action: compare their worksheet with the checks; share one surprise and one limitation.
+- Participant action: compare their worksheet with the checks; share one surprise and one limitation. Advanced reports two-tool checkpoint or exact blocker; no compulsory demo.
 - Expected: missing is not zero, correct evidence label, no causal claim.
 - Fallback: discuss the manual examples without requiring screenshots or accounts.
 
@@ -19,33 +19,33 @@
 - Expected: a coherent discovery/call/result explanation; understand that direct calls do not require a model.
 - Fallback: open the offline deck or draw the flow using the notes. Essential requires no programming.
 
-## 30–45 — Tool selection, failure and recovery
-- Screen/action: Playground #tool-lab. Select the comparison question, compare_groups, A and B; simulate. Try invalid C; retry A. Select get_group_data for the comparison question to demonstrate a valid but irrelevant result.
-- Say: “A correct calculation may still answer the wrong question. What should the tool accept? What should it reject? If we ask for group C, should the AI invent a record, correct the input silently, or report the error?”
-- Participant action: run the valid, invalid and retry cases; identify the irrelevant tool; record evidence as simulation. Invite two explanations.
-- Expected: comparison 14.2 points; C rejected; valid retry; a retrieval is not a comparison.
-- Fallback: use fallback.html#day3 and the CSV, explicitly label expected or manual results.
+## 30–50 — Same question: AI with and without MCP
+- Screen/action: Open /demo. Use identical question: Which group had the larger mean paired learning gain? Give both gains, the difference in points, and evidence. Select the same prechecked provider; Ask without tools then Ask with tools, each an independent request. Inspect model text and actual name, arguments, result/status; compare directly using Compare A and B; download observed evidence JSON. Limit optional model waiting to about 60 seconds before switching.
+- Say: “Does the model have the data? Did it actually request a tool? What evidence supports its answer?”
+- Participant action: Predict the tool and arguments, distinguish baseline from actual tool-backed response, verify the expected reference values.
+- Expected: A 22.0, B 7.8, difference 14.2 points. No model call claimed if no trace. An honest missing-data answer is valid.
+- Fallback: Use only reviewed actual recorded model evidence if available; otherwise actual direct MCP, then reviewed direct recording, then labelled simulation. Mark model NOT CHECKED if not observed. No invented traces.
 
-## 45–65 — Change a tool's data, not its answer
-- Screen/action: use the already prepared disposable research CP4 folder. Show a prepared CP0 and CP1 briefly; compare ordinary functions with registered tools. In the disposable CP4 show data/research_data.csv, functions.py, schemas.py, server.py and expected.json. Explain the ordinary function and decorator in plain language. Run probe.py using the folder's virtual-environment interpreter. Change the first A record post_test from 68 to 73 only. Ask for a prediction before running. Update independently calculated expected mean_gain_a from 22.0 to 23.0 and difference from 14.2 to 15.2 in the compare_groups check. Rerun probe.py; inspect observed result or failure. Keep the backup ZIP untouched.
-- Say: “Five points added to one of five A records increase its group mean by one point. Why? We predict before execution. A tool result changes because the data changed, not because we asked the model to agree with us.”
-- Participant action: Essential predicts and verifies on paper; prepared Advanced follows along in their own copy. Show how a test detects a stale expectation. No participant coding or installation required.
-- Expected: changed A mean gain 23.0, B remains 7.8, difference 15.2. A successful probe is real MCP, not model evidence. If running the changed project fails, label the new values expected only.
-- Fallback: show the two CSV rows and calculation manually. If the original actual recording is available, keep it labelled as the original unmodified dataset; never substitute it for the modified result.
+## 50–65 — Tool selection, failure and recovery
+- Screen/action: Open Playground #tool-lab: choose comparison A/B, try C then A, show valid but irrelevant retrieval. Contrast with actual direct Request group C and Retry group A if available. Optional quick recap: first A post-test 68→73 in disposable copy predicts A=23 and difference=15.2; not a live result unless tested.
+- Say: “A tool can run correctly and answer the wrong question. What should it reject?”
+- Participant action: Essential runs simulated cases; prepared Advanced inspects its own invalid/retry evidence.
+- Expected: Correct selection, error and recovery, clearly labelled evidence; a retrieval is not a comparison.
+- Fallback: Use fallback.html#day3 and paper; no setup detour.
 
 ## 65–75 — Same tools, different transport
-- Screen/action: compare local standard input/output (stdio) and Streamable HTTP. Only if all external-account and actual VS Code gates are verified, show the S11B connection in the approved client using the temporary token privately, actual discovery and compare_groups. Otherwise show local toolbox direct comparison and the architecture; use recorded direct evidence if necessary.
-- Say: “A server can run on the same computer or on another approved computer. The client discovers the same tool contract. What changes is the transport, not the meaning of the calculation. We never need to open the local web application to the Internet.”
-- Participant action: identify model, host, client, server and tool; inspect arguments and result. Essential observes; Advanced may connect only if prepared.
-- Expected: distinguish architecture from observed execution; no claim of verified remote service without actual external evidence.
-- Fallback: keep all unverified tunnels closed. Use local real MCP, then reviewed recorded evidence or simulation. No token shown or shared in chat.
+- Screen/action: Compare stdio and Streamable HTTP. Only if external-account and VS Code gates passed, show approved S11B connection and actual tool discovery/call; otherwise local direct toolbox. Keep port 8000 private.
+- Say: “The transport changes, not the calculation. A model or a remote endpoint is optional.”
+- Participant action: Identify host, client, server and tool; inspect the actual result where available.
+- Expected: Distinguish direct vs model-backed and local vs remote evidence.
+- Fallback: Keep unverified tunnel closed; use local real call, reviewed recording or simulation; no token shown.
 
-## 75–90 — Prepare the personal design
-- Screen/action: cases.html and Day 4 mission. Show example filter_references(topic=education, min_year=2025) → L2/L5 (fictional); demonstrate the design fields in worksheet.txt. Explain that planner uses planned, not actual hours.
-- Say: “Choose one academic question. Who needs it? What data may it read? What arguments must it accept? What should it return when the input is wrong? How can a colleague check its answer without trusting the model?”
-- Participant action: choose one case or their own related problem, sketch the input/output contract, valid case, invalid case and limitation. Invite short questions. Advanced may use one starter, not all three.
-- Expected: everyone leaves with a feasible personal idea and knows the Day 4 deliverable. No compulsory remote connection or paid account.
-- Fallback: write the design on paper using the provided template. Keep the task narrow enough for 40 minutes.
+## 75–90 — Prepare the third personal tool
+- Screen/action: Show cases.html, missions.html#mission4 and advanced.html#day4. Essential specifies one design; Advanced continues the Day 2 CP2 folder and registers a third operation, preserving the two personal tools. CP3/CP4 are separate references.
+- Say: “Who needs the tool? What inputs should it reject? How can a colleague verify it?”
+- Participant action: Sketch one contract, expected valid result, invalid input and limitation; Advanced proposes the third tool.
+- Expected: Clear Day 4 deliverable for either track; no compulsory remote connection or paid account.
+- Fallback: Use paper design and the case examples; keep the task narrow enough for Essential 40 minutes.
 
 ## Exit question
 “What is one input your own tool should reject, and why?”

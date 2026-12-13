@@ -4,12 +4,13 @@ Keep this beside BBB. Timings are planned, not measured. Use a timer; do not spe
 
 | Day 1 (18 Dec) | Day 3 (21 Dec) | Day 5 (23 Dec) |
 |---|---|---|
-| 00–08 Predict | 00–10 Debrief | 00–10 Quiet design review |
+| 00–08 Predict | 00–10 Debrief | 00–10 Status |
 | 08–38 Conceptual presentation | 10–30 Technical presentation | 10–25 Consolidation presentation |
-| 38–58 Real demo or recording | 30–45 Select/fail/retry | 25–45 Verify conclusion |
-| 58–75 Guided exploration | 45–65 Modify synthetic data | 45–65 Optional real example |
-| 75–90 Discuss + Day 2 instructions | 65–75 Local/remote contrast | 65–90 Reflect and submit |
-| | 75–90 Personal design | |
+| 38–53 Real direct demo | 30–50 Model comparison if verified | 25–40 Common errors |
+| 53–65 CP0 / CP1 | 50–65 Select/fail/retry | 40–55 Repair |
+| 65–75 Description / discovery | 65–75 Local/remote contrast | 55–65 Clean copy |
+| 75–90 Day 2 routes | 75–90 Third-tool design | 65–75 Voluntary examples |
+| | | 75–90 Submission |
 
 
 ## Numbers to remember (expected checks)
@@ -27,10 +28,10 @@ Day 1: “What evidence is missing?” Day 3: “Which input should the tool rej
 Show source data → Discover real tools → optional Ask without tools / Ask with tools → Compare A and B → Request group C → Retry group A → review Observed results → Download observed evidence (JSON).
 
 ## Switch order
-Optional model → actual direct MCP → reviewed recorded direct evidence → offline simulation → manual activity. Never call a simulation a real execution. No unverified tunnel. No screen sharing of secrets.
+Optional model → reviewed actual recorded model evidence if available → actual direct MCP → reviewed recorded direct evidence → offline simulation → manual activity. Never call a simulation a real execution. No unverified tunnel. No screen sharing of secrets.
 
 ## Send next
-Day 2 and Day 4: 40 minutes each; worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
+Day 2 and Day 4: 40 minutes Essential each; Advanced 180 minutes total each, two tools then three in the same project; worksheet or equivalent. Private submission by 30 December 2026; channel and cutoff time pending. No compulsory presentation. Essential design; Advanced adds actual three tools, modification, tests and documentation.
 
 Day 1: [10-slide presentation](../../../web/day1-presentation.html) · [30-minute speaking notes](day1-speaker-notes.md).
 

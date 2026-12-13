@@ -1,4 +1,4 @@
-# Instructor start here — v1.0.0-rc.3
+# Instructor start here — v1.0.0-rc.4
 
 Merry Christmas Project | Model Context Protocol (MCP) for Science & Education
 
@@ -27,3 +27,6 @@ Essential works in the browser or on paper. For actual local MCP use the [S8 dem
 
 ## 4. Evaluate and close
 Use Pass / Revision required, not a progress percentage or attendance certificate. Essential: experiments, evidence reasoning and personal design. Advanced: additionally three real tools, a personal adaptation, tests and reproducible source. No compulsory presentation. Stop approved forwarding, revoke tokens and store reviewed evidence privately. See [go/no-go record](evidence/s15-go-no-go-template.md).
+
+## 5. Parallel Advanced path (S16)
+[Advanced daily assignments](../../web/advanced.html) · [Vibe Coding Lab](../../web/vibe-coding.html) · [Private checkpoint](../../web/advanced-checkpoint.txt) · [S16 delivery guide](s16.md). Day 2 CP2: two personal tools; Day 4: add third in same folder. Essential remains unchanged. Model/remote access optional and unverified unless separately observed.

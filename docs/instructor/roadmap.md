@@ -17,6 +17,7 @@ The browser-first revision supersedes MCP 2 after red-team review and instructor
 | S13 | P0 | Instructor rehearsal | Three 90-minute sessions and five-minute fallback |
 | S14 | P0 | Readiness | Every participant has a working Essential route; Advanced separately |
 | S15 | P0 | Versioned release | Verified materials, backup, freeze and go/no-go |
+| S16 | Approved refinement | Parallel Advanced path and guided vibe coding | Two-to-three-tool progression, case prompts, model comparison fallback, clinic and release checks |
 
 ## Execution policy
 Prioritise P0 before P1; if time is short, defer advanced delivery rather than reduce rehearsal. S11A/B remain committed development objectives, not launch blockers. Reserve port 8765 for a dedicated read-only service bound to loopback behind an approved HTTPS tunnel; never forward the existing port 8000. No remote IDE access is required. Use VS Code's Ports panel, not full machine remote access. Validate application-level authentication independently of tunnel visibility and stop forwarding after the session. Official references: https://code.visualstudio.com/docs/debugtest/port-forwarding and https://code.visualstudio.com/docs/agent-customization/mcp-servers.
@@ -28,3 +29,5 @@ Status note: S12 automated checks passed and were merged. Physical acceptance is
 S14 provides readiness materials, not verified attendance. The blank roster and communication drafts are public templates only; actual records remain private. No launch decision is made by the local summary.
 
 S15: candidate v1.0.0-rc.1, [release gates](s15.md) and [instructor entry point](START-HERE.md). Feature freeze; release-candidate archive checks are distinct from human go/no-go. Do not interpret the development sprint count as delivery readiness.
+
+S16 is instructor-approved teaching refinement rc.4. No change to physical or organisational gates.

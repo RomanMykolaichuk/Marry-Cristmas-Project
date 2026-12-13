@@ -16,7 +16,7 @@ Target 40 minutes, acceptable 35–45 minutes. Optional Advanced extension can b
 
 Instructor support: use the agreed private channel during the proposed up-to-30-minute support window (not yet confirmed). Ask what was predicted, what was observed and what changed. Give hints rather than answers. If the browser fails, use manual calculations. Do not collect credentials.
 
-Optional Advanced: inspect CP0 functions with ordinary Python if ready; no SDK installation needed for CP0. Compare a single function result with a manual calculation.
+Optional Advanced: after Essential, follow the [180-minute Day 2 plan](../../../web/advanced.html#day2). Use one CP2 folder to personalise two tools, verify actual calls and save a private checkpoint.
 
 ## Day 4 — Design Your Academic Tool
 Target 40 minutes, acceptable 35–45 minutes; optional extension up to 180 minutes total.
@@ -29,7 +29,7 @@ Target 40 minutes, acceptable 35–45 minutes; optional extension up to 180 minu
 | 25–35 | Predict valid result and invalid case independently | Expected, not falsely observed |
 | 35–40 | Review limitation and personal adaptation | One-page design ready for review |
 
-Optional Advanced: choose one starter case. CP4 is the recommended starting point for prepared learners; CP0–CP3 are learning/recovery snapshots. Use optional AI-assisted coding or manual editing, review all changes, make a personal adaptation, independently predict and test it. No free-service quota or access is guaranteed. Submit three actual read-only tools, versioned source, tests and run instructions. Model/remote access remains optional. Stop live troubleshooting after five minutes, keep personal work intact.
+Optional Advanced: continue the same Day 2 project via the [180-minute Day 4 plan](../../../web/advanced.html#day4). Register a third tool, preserve both personal tools, independently predict and test, document and repeat in a clean copy. CP3/CP4 are separate recovery snapshots. Use optional [guided vibe coding](../../../web/vibe-coding.html) or manual editing. No AI account or model/remote connection is required. Stop live troubleshooting after five minutes.
 
 ## Suggested feedback phrases
 - “Your question is clear. What data would make the answer verifiable?”

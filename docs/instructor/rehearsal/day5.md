@@ -19,26 +19,40 @@
 - Expected: participants can explain MCP and assess a small tool without introducing new technical complexity.
 - Fallback: use offline slides or the notes; no compulsory presentation or model use.
 
-## 25–45 — Verify a fluent answer and a design
-- Screen/action: Playground #verify. Contrast causal claim, descriptive claim and false claim of real protocol execution. Then show a sample literature or planner design and ask for independent calculation. Planner total 33 planned hours, completed 13, remaining 20, percentage 39.4%.
-- Say: “Which statement is supported? Which evidence would be necessary to justify a stronger statement? Can a colleague reproduce your expected answer from your stated data?”
-- Participant action: select the supported claim, label evidence, calculate a check for their design and review an invalid input.
-- Expected: descriptive comparison only; simulation is not real MCP; expected test outputs are not observed execution. Planned-hour percentage is not actual productivity.
-- Fallback: use the manual answer key after participants attempt the question.
+## 25–40 — Review common errors and evidence
+- Screen/action: Playground #verify; contrast causal, descriptive and false real-execution claims. Show anonymised common errors only if observed; otherwise labelled teaching examples: irrelevant tool, missing argument, stale expected value.
+- Say: “Which statement is supported? Which layer failed?”
+- Participant action: Select supported claim; identify one missing test or design field.
+- Expected: Descriptive only; distinguish simulation, expected and actual evidence.
+- Fallback: Manual answer key after prediction.
 
-## 45–65 — Optional technical extension
-- Screen/action: show one complete real MCP example, preferably a local CP4 probe or local toolbox. If external tunnel and host have actually passed their gates, demonstrate the remote example with approved access and synthetic data. An Advanced participant may voluntarily show a verified call; otherwise the instructor uses the reference example. Review actual trace and limitations.
-- Say: “If your project runs locally and produces evidence, it is already a valid Advanced starting point. Sharing a server or connecting a language model is optional. What matters is that your three read-only tools are reproducible.”
-- Participant action: Essential reviews the design; Advanced checks discovery, valid/invalid calls and recovery. Do not ask all participants to configure VS Code during class.
-- Expected: observed tool result or explicitly labelled recording; no compulsory model or remote execution. Personal modification required for Advanced.
-- Fallback: keep remote and model routes disabled if unverified; use reviewed direct recording or manual review. Do not invent an execution record.
+## 40–55 — Project clinic: repair a reference
+- Screen/action: Use prepared disposable research CP4, not shared source. Run its probe once. In functions.py reverse only round(a["mean_gain"] - b["mean_gain"], 2) to round(b["mean_gain"] - a["mean_gain"], 2). Run probe and inspect failed difference assertion. Restore correct subtraction without changing expected.json; rerun. Optional AI asks for diagnosis, review diff before edit.
+- Say: “Predict A minus B. Why does the failing test matter? What changes would be wrong?”
+- Participant action: Essential predicts 14.2 and reversed −14.2; Advanced identifies defect and checks own tests.
+- Expected: Observed baseline PASS, deliberate FAIL, repaired PASS only when actually executed. No altered expectations.
+- Fallback: Explain manually if local run fails; label expected only. Do not change shared reference.
 
-## 65–90 — Reflect, submit, plan next steps
-- Screen/action: show assessment criteria and the submission section. Review evidence labels, permitted data and private submission. Explain Pass / Revision required for each track. Confirm that 30 December 2026 is the submission date; announce exact time, time zone and channel only once agreed.
-- Say: “What could your tool improve in your daily work? What is one limitation? What will you do next? You do not need to present your project publicly. Submit your own work privately, without credentials or confidential data.”
-- Participant action: write one benefit, limitation and next step. Self-check the required evidence; ask a final question. Advanced includes source, version, reproducible setup and actual three-tool evidence with positive/negative tests.
-- Expected: every participant knows their track and submission deliverable. No blanket certification based on attendance or checkboxes; provide revision feedback for missing evidence.
-- Fallback: send or read the agreed private instructions later through the confirmed channel; keep the date and required items visible offline. Do not invent a channel.
+## 55–65 — Reproducibility check
+- Screen/action: Use preprepared clean extracted copy of repaired source without .venv or credentials. Review file list; run prepare.py and probe in approved environment. Do not wait through installation live; show reviewed actual recorded run if available.
+- Say: “Would a colleague reproduce this result from the saved version?”
+- Participant action: Check README, dependencies, data and version; identify missing step.
+- Expected: A clean-copy check is PASS only if actually run, otherwise NOT CHECKED.
+- Fallback: Review the steps on paper; no claim of clean run.
+
+## 65–75 — Optional examples
+- Screen/action: Invite up to two short voluntary examples or show the instructor's actual direct example. Inspect actual trace and one limitation; only verified optional model/remote routes.
+- Say: “One result, one test and one limitation are enough.”
+- Participant action: Essential reviews a design; Advanced may show actual discovery and call.
+- Expected: No compulsory presentation or remote/model evidence.
+- Fallback: Use reviewed actual recording or manual design review.
+
+## 75–90 — Assessment and private submission
+- Screen/action: Show assessment and advanced checkpoint. Explain Pass / Revision required, final date 30 December 2026, exact cutoff and channel pending.
+- Say: “What would you verify next? Submit privately without credentials or confidential data.”
+- Participant action: Complete benefit, limitation, next step; self-check deliverables; Advanced includes source, version, actual three-tool evidence.
+- Expected: Every participant knows track and submission; no grading by attendance.
+- Fallback: Use printed criteria; announce logistics only once agreed.
 
 ## Exit question
 “Would you use this tool in your research or teaching? What would you verify first?”

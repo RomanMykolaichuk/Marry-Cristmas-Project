@@ -21,6 +21,8 @@
  
 - D17: On 12 December 2026, the instructor requested deferring physical tests for now and continuing development. Preserve NOT CHECKED status, do not waive acceptance gates or claim a live rehearsal took place. Prepare S13–S15 materials with conditional pilot readiness.
 
+- D18: Instructor approved S16: preserve Essential and restore structured Advanced 180-minute independent missions, same personal project from Day 2 (two tools) to Day 4 (three). AI-assisted coding and private GitHub are optional; local archive accepted. Restore Day 3 model comparison only with verified access and Day 5 repair clinic. Physical gates unchanged.
+
 ## Open decisions (owner: instructor)
 | ID | Decision | Gate |
 |---|---|---|

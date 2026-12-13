@@ -41,7 +41,7 @@ Write the tool name, input fields, allowed values, output fields and units. Incl
 **Core message:** No one needs all 15 starter archives.
 
 ### Speaking notes
-Prepared Advanced learners can extract a single CP4 in a new folder and use the provided prepare.py and probe.py. Keep the original ZIP. CP0–CP3 are alternatives for learning or recovery. Python 3.12 is required only for technical work. If setup is blocked, complete Essential first. No paid account or remote service is necessary.
+Prepared Advanced learners continue the personal Day 2 CP2 folder; back it up and add the third tool. Extract CP3/CP4 only as separate references. Use the provided prepare.py and probe.py. Keep the original ZIP. CP0–CP3 are alternatives for learning or recovery. Python 3.12 is required only for technical work. If setup is blocked, complete Essential first. No paid account or remote service is necessary.
 
 **Ask:** Do you need a model to run the starter probe?
 
@@ -78,3 +78,6 @@ The five-slide guide occupies the first five minutes of Day 4. Use the next 35 f
 **Listen for:** A specific boundary on data, inference or intended use.
 
 **Transition:** Continue to Day 4 mission.
+
+## S16 Advanced continuation
+Use [Day 4 Advanced](../../../web/advanced.html#day4) after Essential. Register the third tool in the existing project, update its schema and check, retain the two personal tools, run actual tests and clean-copy check. Review AI-assisted changes; no paid account required. Total independent time 180 minutes, not 180 extra.

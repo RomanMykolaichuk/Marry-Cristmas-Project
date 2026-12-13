@@ -26,7 +26,7 @@ Begin after the ten-minute Day 2 debrief. Ask what changed and why missing is no
 **Core message:** Registration exposes a callable contract; it does not replace business logic.
 
 ### Speaking notes
-Open a prepared research CP0 and CP1 when demonstrating later. CP0 checks ordinary Python functions using only the standard library. CP1 registers one tool in server.py using MCPServer, typed arguments and structured output; the real wrapper catches ValueError and raises ToolError. The function remains in functions.py. This is a simplified teaching snippet, not the full server code. Learners need not type code to explain this distinction.
+Recall the prepared research CP0 and CP1 demonstrated on Day 1. CP0 checks ordinary Python functions using only the standard library. CP1 registers one tool in server.py using MCPServer, typed arguments and structured output; the real wrapper catches ValueError and raises ToolError. The function remains in functions.py. This is a simplified teaching snippet, not the full server code. Learners need not type code to explain this distinction.
 
 **Ask:** Which part calculates or reads the data?
 
@@ -116,10 +116,13 @@ Describe the optional VS Code lab; the repo contains inert configuration example
 **Core message:** AI-assisted coding is optional; review every change and test independently.
 
 ### Speaking notes
-Choose just one of the research, literature or planner starter families. CP0–CP4 are standalone recovery snapshots, not five compulsory stages. CP4 is suitable for prepared Advanced learners; its supplied code is not yet their own project. Demonstrate the first A post-test changing 68→73 in a disposable CP4 copy. A mean gain rises by one point, from 22 to 23; B stays 7.8; difference becomes 15.2. Update only independently justified expectations, then rerun the actual probe. Optional AI coding assistant can explain or edit the project, but do not share secrets, approve unsafe commands or weaken tests. Essential designs on paper or browser.
+Choose just one of the research, literature or planner starter families. CP0–CP4 are standalone recovery snapshots, not five compulsory stages. Advanced learners resume their two-tool Day 2 folder on Day 4; CP3/CP4 are separate recovery references, not replacements. Use the first A post-test change 68→73 as an optional prediction recap, not a live result unless observed. A mean gain rises by one point, from 22 to 23; B stays 7.8; difference becomes 15.2. Update only independently justified expectations, then rerun the actual probe. Optional AI coding assistant can explain or edit the project, but do not share secrets, approve unsafe commands or weaken tests. Essential designs on paper or browser.
 
 **Ask:** What must you predict before accepting an AI-generated change?
 
 **Listen for:** An independently calculated result and invalid-input behavior.
 
-**Transition:** Move to the practical simulated lab, then instructor modification.
+**Transition:** Move to the verified same-question model comparison, or labelled direct fallback.
+
+## S16 model comparison cue
+At minute 30, use the identical question and verified provider in independent no-tools and with-tools requests. Inspect the actual tool name, arguments, result and status. If provider unavailable, use actual recorded model evidence only if reviewed; otherwise direct MCP, then reviewed direct recording, then labelled simulation. Do not invent model evidence. At 75–90 plan the third tool in the existing Day 2 project.

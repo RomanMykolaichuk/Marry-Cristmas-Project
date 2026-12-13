@@ -1,0 +1,19 @@
+MERRY CHRISTMAS PROJECT — ADVANCED PRIVATE CHECKPOINT (blank)
+Day 2 / Day 4 / Day 5:
+Personal academic question and intended user:
+Case / version (commit or ZIP SHA-256):
+Personal changes:
+Permitted data and provenance:
+Tool names and input/output contracts:
+Independent predicted valid values:
+Observed valid values and source:
+Invalid input, expected rejection, actual status:
+Valid retry and result:
+Setup and repeatable test commands:
+Actual tool discovery: PASS / FAIL / NOT CHECKED
+Personal adaptation: PASS / FAIL / NOT CHECKED
+Clean copy check: PASS / FAIL / NOT CHECKED
+Optional model/remote evidence (NOT CHECKED unless observed):
+Limitation:
+Remaining blocker and next action:
+No keys, private records or unreviewed logs. Submit privately, not to the shared repository.

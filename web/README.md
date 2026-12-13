@@ -33,3 +33,6 @@ Open day1-presentation.html for ten English slides (30 min), keyboard/buttons, f
 
 ## Course presentation sequence
 All five dayN-presentation.html pages reuse day1-presentation.css and day1-presentation.js, with local assets only. 33 slides / 75 planned minutes; Days 2 and 4 are self-guided five-minute introductions included in the independent missions. Speaker notes live in docs/instructor/rehearsal/dayN-speaker-notes.md. No separate installation.
+
+## S16
+Advanced.html provides the full parallel technical path (180 min total on each independent day); vibe-coding.html provides case-specific prompts, also bundled in every technical archive. The public/offline pages have no external dependency; downloads require the hosted site. Essential progress stays unchanged.

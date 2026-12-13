@@ -93,3 +93,6 @@ Recap what each track must submit. No public repo, paid service, model connectio
 **Listen for:** One feasible action with a test or design criterion.
 
 **Transition:** Continue to the verification activity and final review.
+
+## S16 project clinic cue
+After the deck, review errors and evidence (25–40), demonstrate the reversed comparison in a disposable CP4 and restore the code without weakening tests (40–55), check a clean prepared copy (55–65), optional examples (65–75), private assessment (75–90). Expected 14.2 versus reversed −14.2; label observed PASS/FAIL only after actual execution. Keep Essential learners engaged with prediction and explanation.

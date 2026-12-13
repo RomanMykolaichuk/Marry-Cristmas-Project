@@ -16,15 +16,15 @@ This is the operative browser-first plan. The [MCP 2 plan](plan-mcp2.md) is arch
 Essential workload 340–360 minutes, excluding Day 0. Optional extensions bring the total to 630 minutes. Three live sessions use BigBlueButton. Times and time zone are pending.
 
 ## Live session outline
-- Day 1: 0–8 opening challenge; 8–38 conceptual presentation (10 slides); 38–58 real instructor MCP demonstration; 58–75 guided practical exploration; 75–90 discussion, personal question and Day 2 instructions.
-- Day 3: 0–10 review independent experiment; 10–30 technical presentation (8 slides); 30–45 diagnose input and evidence; 45–65 guided modification; 65–75 local/remote contrast with verified routes only; 75–90 personal design preparation.
-- Day 5: 0–10 review designs; 10–25 consolidation presentation (6 slides); 25–45 evaluate evidence and tests; 45–65 optional verified technical example; 65–90 feedback and submission. No compulsory presentation.
+- Day 1: 0–8 opening; 8–38 conceptual presentation; 38–53 direct demo; 53–65 CP0/CP1; 65–75 description change and discovery; 75–90 Day 2 routes.
+- Day 3: 0–10 review; 10–30 presentation; 30–50 same-question model comparison if verified; 50–65 selection/error/retry; 65–75 local/verified remote; 75–90 third-tool design.
+- Day 5: 0–10 status; 10–25 presentation; 25–40 common errors; 40–55 repair; 55–65 clean copy; 65–75 voluntary examples; 75–90 assessment and submission. No compulsory presentation.
 
 ## Essential independent missions
 Day 2: vary the opening challenge scores, predict and verify changes, explain one limitation. Day 4: select an academic question and specify data, tool behaviour, known answer, invalid input and limitation. Use browser-only materials. No required coding or AI account.
 
 ## Advanced route
-Optional technical work uses the existing local toolbox, guided Python changes and S11C starter. The [S11A instructor hub guide](s11a.md) covers local and remote Streamable HTTP verification. The [S11B guide](s11b.md) covers VS Code client configuration and physical acceptance. Only demonstrate a remote service after an independent external-account test. Never forward the local web host. Participants do not need to publish a server to pass.
+The [full Advanced path](../../web/advanced.html) restores 180-minute independent days including Essential. Day 2: personalise two tools from CP2; Day 4: continue the same personal folder and add a third. Use the optional [Vibe Coding Lab](../../web/vibe-coding.html) or manual editing. Private versioned source or archive accepted. See [S16](s16.md). The [S11A instructor hub guide](s11a.md) covers local and remote Streamable HTTP verification. The [S11B guide](s11b.md) covers VS Code client configuration and physical acceptance. Only demonstrate a remote service after an independent external-account test. Never forward the local web host. Participants do not need to publish a server to pass.
 
 ## Assessment and support
 Essential: completed experiments, evidence interpretation, individual tool design with verification and limitation. Advanced: Essential criteria plus three real read-only tools, tests, source and reproducible documentation. Record evidence type (simulation, instructor demonstration, own real call) separately. Submit privately by 30 December 2026; exact cutoff time pending. Use public or synthetic data only. Five-minute technical troubleshooting cap during live instruction; switch to Essential fallback. Optional independent-day support windows up to 30 minutes, to be confirmed.
@@ -41,9 +41,9 @@ Use the [S13 dashboard](s13.md), [Day 1](rehearsal/day1.md), [Day 3](rehearsal/d
 Use the [S14 guide](s14.md) and [Get Ready page](../../web/get-ready.html). Collect only short private replies, record actual checks and confirm 6–8 participants. No invitations or meeting bookings are implied. Keep optional technical readiness independent of Essential and retain the deferred human gates for the S15 go/no-go.
 
 ## Release candidate
-Start with [START-HERE](START-HERE.md) and [S15 release instructions](s15.md). Version v1.0.0-rc.3 is a technical candidate; physical tests remain deferred and authorization NOT MADE.
+Start with [START-HERE](START-HERE.md) and [S15 release instructions](s15.md). Version v1.0.0-rc.4 is a technical candidate; physical tests remain deferred and authorization NOT MADE.
 
-## Presentation sequence (rc.3)
+## Presentation sequence (rc.4)
 | Day | Slides | Planned minutes | Materials |
 |---|---:|---:|---|
 | 1 | 10 | 30 | [Deck](../../web/day1-presentation.html) · [Notes](rehearsal/day1-speaker-notes.md) |

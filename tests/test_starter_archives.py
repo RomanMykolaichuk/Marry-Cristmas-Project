@@ -22,6 +22,9 @@ def test_checkpoint_executes(built, tmp_path, name):
         entries = zip_file.namelist()
         assert len(entries) == len(set(entries))
         assert all(not Path(entry).is_absolute() and ".." not in Path(entry).parts for entry in entries)
+        assert {"AGENTS.md", "PROMPTS.md"} <= set(entries)
+        assert zip_file.read("AGENTS.md").decode().startswith("# Instructions for AI")
+        assert zip_file.read("PROMPTS.md").decode().count("\n## ") == 8
         zip_file.extractall(tmp_path)
     spec = json.loads((tmp_path / "expected.json").read_text(encoding="utf-8"))
     stage = spec["checkpoint"]

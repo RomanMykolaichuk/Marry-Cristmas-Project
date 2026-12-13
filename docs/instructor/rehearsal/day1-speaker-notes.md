@@ -156,3 +156,6 @@ Today we understand the need for external capabilities and see a real example. D
 
 ## Guardrails
 Opening averages (10 and 20) differ from the ten-record reference (22.0 and 7.8). MCP is not a model, broker or guarantee of correctness. The reference implements tools only. Expected figures are not observed calls. Keep unverified model and remote services disabled. AI-assisted coding is optional; review generated changes and independently predict tests. Physical rehearsal remains deferred.
+
+## S16 delivery cue
+After the 30-minute deck, demonstrate direct Toolbox calls first, then prepared CP0 and CP1. Change the tool docstring in a disposable CP1, rediscover using describe_tools.py and rerun the probe. Day 2 Advanced uses CP2 to adapt two tools; Day 4 continues that project to three. Essential observes; no required coding. See the current Day 1 runbook.

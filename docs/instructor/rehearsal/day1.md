@@ -19,27 +19,33 @@
 - Expected: simple MCP definition and discovery/call/result flow. Essential requires no coding. Resources and prompts are conceptual only.
 - Fallback: open the extracted offline deck or use the notes and draw the host/client/server flow.
 
-## 38–58 — From a question to a real tool
-- Screen/action: open local /demo. Minutes 38–40: Show source data and Discover real tools. Explain that the ten-record reference dataset differs from the opening averages. Minutes 40–43: optional same-question model comparison only if prechecked and responsive. Minutes 43–46: Compare A and B; inspect result and actual protocol trace. Minutes 46–48: Request group C, then Retry group A. Minutes 48–53: distinguish data preview, model text and direct execution; export evidence. Minutes 53–58: participants explain what happened.
-- Say: “Model Context Protocol, or MCP, is a standard way for an AI application to discover and use tools. It is not the language model itself. A tool is a named operation with specified inputs and results. Let us ask the same question with and without access to the tools, if our model is available.”
-- Demo question (use the editable default): “Which group had the larger mean paired learning gain? Give both gains, the difference in points, and evidence.”
-- Participant action: predict what inputs compare_groups needs; inspect the actual arguments and compare the two gains. Identify whether the model actually called a tool.
-- Expected: three tools discovered; A = 22.0, B = 7.8, difference = 14.2 score points; C rejected; A returns five records. A correct-looking model answer is not sufficient evidence of a tool call.
-- Fallback: after optional model delay, use direct MCP. If direct execution fails, show the reviewed, labelled real direct recording. If absent, use the clearly labelled simulation. No invented model response.
+## 38–53 — Real MCP Toolbox
+- Screen/action: Open local /demo; show source data, Discover real tools, Compare A and B, Request group C, Retry group A. Inspect observed results and export JSON. Compute record 1 gain 23; distinguish the opening averages from the ten-record fixture.
+- Say: “Which inputs does the tool need? What does the returned evidence support?”
+- Participant action: Predict comparison, identify the invalid argument and retry; label evidence.
+- Expected: A 22.0, B 7.8, difference 14.2; C rejected; retry A five records. No causation or significance claim.
+- Fallback: Use reviewed actual direct recording or clearly labelled simulation. Model comparison is reserved for Day 3.
 
-## 58–75 — Guided practical exploration
-- Screen/action: open cases.html#research and the ten-record fixture. Compute record 1 gain 68 − 45 = 23; compare with mean A = 22.0. Match a question to a tool and identify permitted inputs.
-- Say: “Why is one person's gain not the group's gain? Which tool would answer this question? What does the result not prove?”
-- Participant action: calculate one gain, select a tool, record evidence type and state a limitation.
-- Expected: distinguish descriptive gain from causal or significance claims; distinguish the two datasets.
-- Fallback: use the offline CSV or manual activity.
+## 53–65 — CP0 → CP1: function becomes a tool
+- Screen/action: Open separately prepared research CP0 and CP1. Show functions.py, schemas.py and CP1 server.py. Run the CP0 standard-library probe (py -3.12 probe.py or python3.12 probe.py); run CP1 probe with its venv interpreter. Explain the decorator and structured result; do not install live.
+- Say: “The same function can be called by Python or exposed through MCP. Which part is the protocol?”
+- Participant action: Essential observes and explains; prepared Advanced may follow in their own copy.
+- Expected: CP0 checks ordinary functions; CP1 discovers one actual tool, validates inputs and recovers. No model required.
+- Fallback: Use source files and independently calculated example; mark execution NOT CHECKED if unavailable.
+
+## 65–75 — Modify description and rediscover
+- Screen/action: In disposable CP1 only, run describe_tools.py with the local venv interpreter, then change the get_group_data wrapper docstring in server.py (not its name or logic) to 'Retrieve synthetic A or B records for an academic review.' Repeat describe_tools.py and probe.py. Compare the discovered description before and after; preserve the untouched ZIP.
+- Say: “The catalogue is a real contract. Changing a description changes what the client sees, not the calculation.”
+- Participant action: Predict what remains unchanged; observe the new description and the probe. Prepared Advanced may repeat.
+- Expected: Updated description visible via tools/list; one real tool still passes valid/invalid/recovery checks. Keep reference untouched.
+- Fallback: Show the edited text and expected behavior, without claiming rediscovery. Recover in a separate folder.
 
 ## 75–90 — Discussion and Day 2 instructions
-- Screen/action: show three academic cases, missions.html#mission2 and worksheet.txt. Invite personal questions, then explain the 40-minute independent mission.
-- Say: “Choose a question you regularly answer using data. Change a score, predict what will happen, test a tie and remove a starting score. Record expected and observed results. No software installation is needed.”
-- Participant action: write one academic question, data source and output; locate Day 2 and worksheet.
-- Expected: each learner has an initial idea and knows the independent task and recovery route.
-- Fallback: use paper and read the three manual cases.
+- Screen/action: Show cases.html, worksheet.txt, missions.html#mission2 and advanced.html#day2. Explain the 40-minute Essential mission and optional 180-minute total Advanced CP2 assignment.
+- Say: “Choose one question and dataset. Essential: change inputs and verify. Advanced: adapt two tools and save a private checkpoint.”
+- Participant action: Write personal question, data and output; select route; find worksheet and starter if needed.
+- Expected: Everyone knows the Essential task; prepared Advanced understands two-tool milestone. No compulsory coding or account.
+- Fallback: Use paper and the manual examples; do not extend class to install software.
 
 ## Exit question
 “What is MCP, which component executes the tool, and what evidence would you verify?”
