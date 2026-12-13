@@ -1,5 +1,7 @@
 """Exercise S16 teaching workflows on disposable generated starter copies."""
 import json
+import os
+import py_compile
 from pathlib import Path
 import subprocess
 import sys
@@ -86,12 +88,24 @@ def test_clinic_failure_and_repair(tmp_path):
     path = tmp_path/"functions.py"
     original = path.read_text(encoding="utf-8")
     expected = (tmp_path/"expected.json").read_bytes()
+    # Force a real timestamp-based bytecode cache, then edit without changing
+    # the recorded modification time or source size. This reproduces the
+    # intermittent CI false PASS deterministically, without sleeps.
+    baseline_stat = path.stat()
+    py_compile.compile(str(path), doraise=True,
+                       invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
     wrong = original.replace('round(a["mean_gain"] - b["mean_gain"], 2)','round(b["mean_gain"] - a["mean_gain"], 2)')
-    assert original != wrong
-    path.write_text(wrong,encoding="utf-8")
+    assert original != wrong and len(original.encode()) == len(wrong.encode())
+    path.write_text(wrong,encoding="utf-8",newline="")
+    os.utime(path, ns=(baseline_stat.st_atime_ns, baseline_stat.st_mtime_ns))
     failure = run(tmp_path)
     assert failure.returncode != 0 and "difference: expected" in failure.stderr
-    path.write_text(original,encoding="utf-8")
+    # Also verify recovery even if the wrong version has been cached.
+    wrong_stat = path.stat()
+    py_compile.compile(str(path), doraise=True,
+                       invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+    path.write_text(original,encoding="utf-8",newline="")
+    os.utime(path, ns=(wrong_stat.st_atime_ns, wrong_stat.st_mtime_ns))
     assert (tmp_path/"expected.json").read_bytes() == expected
     assert "PASS:" in passed(tmp_path)
 

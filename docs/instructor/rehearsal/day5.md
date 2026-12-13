@@ -27,7 +27,7 @@
 - Fallback: Manual answer key after prediction.
 
 ## 40–55 — Project clinic: repair a reference
-- Screen/action: Use prepared disposable research CP4, not shared source. Run its probe once. In functions.py reverse only round(a["mean_gain"] - b["mean_gain"], 2) to round(b["mean_gain"] - a["mean_gain"], 2). Run probe and inspect failed difference assertion. Restore correct subtraction without changing expected.json; rerun. Optional AI asks for diagnosis, review diff before edit.
+- Screen/action: Use prepared disposable research CP4, not shared source. Run its probe once. In functions.py reverse only round(a["mean_gain"] - b["mean_gain"], 2) to round(b["mean_gain"] - a["mean_gain"], 2). Run probe and inspect failed difference assertion. Restore correct subtraction without changing expected.json; rerun. The starter refreshes only generated local module caches before import, so a rapid same-size edit is actually tested. Optional AI asks for diagnosis, review diff before edit.
 - Say: “Predict A minus B. Why does the failing test matter? What changes would be wrong?”
 - Participant action: Essential predicts 14.2 and reversed −14.2; Advanced identifies defect and checks own tests.
 - Expected: Observed baseline PASS, deliberate FAIL, repaired PASS only when actually executed. No altered expectations.

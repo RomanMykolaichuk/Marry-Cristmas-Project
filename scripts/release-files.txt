@@ -122,6 +122,7 @@ starters/cases.json
 starters/common/.gitignore
 starters/common/AGENTS.md
 starters/common/describe_tools.py
+starters/common/fresh_imports.py
 starters/common/prepare.py
 starters/common/probe.py
 starters/literature/PROMPTS.md

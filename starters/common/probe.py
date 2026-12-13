@@ -3,7 +3,7 @@ import asyncio
 import json
 from pathlib import Path
 import sys
-import functions
+from fresh_imports import refresh_project_modules
 
 ROOT = Path(__file__).resolve().parent
 SPEC = json.loads((ROOT / "expected.json").read_text(encoding="utf-8"))
@@ -16,6 +16,8 @@ def matches(result, expected):
 
 
 def plain():
+    refresh_project_modules()
+    import functions
     for check in SPEC["checks"]:
         fn = getattr(functions, check["name"])
         matches(fn(**check["valid"]), check["expected"])
