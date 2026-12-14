@@ -62,6 +62,82 @@ def tool_and_evidence(page):
         expect(page.locator("#verify-feedback")).to_contain_text(feedback)
 
 
+
+def verify_slide_layout(page, slide, label):
+    """Check real rendered boxes and text fragments, not only slide visibility."""
+    failures = slide.evaluate("""el => {
+        const errors = [];
+        const rect = n => n.getBoundingClientRect();
+        const frame = rect(el);
+        const eps = 2;
+        const visible = n => n.getClientRects().length > 0;
+        const inside = (r, box) => r.left >= box.left-eps && r.right <= box.right+eps &&
+            r.top >= box.top-eps && r.bottom <= box.bottom+eps;
+        const name = n => n.tagName + (n.className && typeof n.className === 'string' ? '.'+n.className : '');
+        const children = [...el.children].filter(n=>visible(n));
+        for(let i=0;i<children.length;i++){
+            const r=rect(children[i]);
+            if(!inside(r,frame)) errors.push(name(children[i])+' outside slide');
+            if(i && rect(children[i-1]).bottom > r.top+eps)
+                errors.push(name(children[i-1])+' overlaps '+name(children[i]));
+        }
+        for(const n of el.querySelectorAll('.main > div, .visual > *, article, .boundary, .stack, .takeaway p, h1, .lead, .kicker')){
+            if(visible(n) && !inside(rect(n),frame)) errors.push(name(n)+' outside slide');
+        }
+        // Text ranges catch overflow from a child even if the parent's box fits.
+        const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+        let node;
+        while((node=walker.nextNode())){
+            if(!node.textContent.trim())continue;
+            const parent=node.parentElement;
+            if(!parent || parent.closest('svg') || !visible(parent))continue;
+            const range=document.createRange();range.selectNodeContents(node);
+            const region=parent.closest('article, .boundary, .takeaway, .main, header, footer') || el;
+            for(const r of range.getClientRects()){
+                if(r.width>0 && r.height>0 && (!inside(r,frame)||!inside(r,rect(region))))
+                    errors.push('text overflow: '+node.textContent.trim().slice(0,70));
+            }
+        }
+        return [...new Set(errors)];
+    }""")
+    assert not failures, (label, failures)
+
+
+def verify_all_decks(page, url, evidence):
+    """Exercise each of the 33 slides at desktop, compact and mobile sizes."""
+    counts = [(1,10),(2,4),(3,8),(4,5),(5,6)]
+    for width,height in [(1920,1080),(1366,768),(1280,720),(1024,600),(390,844)]:
+        page.set_viewport_size({"width":width,"height":height})
+        for day,count in counts:
+            page.goto(url+f"day{day}-presentation.html")
+            page.evaluate("document.fonts.ready")
+            for index in range(count):
+                expect(page.locator("#slide-status")).to_have_text(f"{index+1} / {count}")
+                slide=page.locator(".slide:visible")
+                verify_slide_layout(page,slide,f"day{day} slide{index+1} {width}x{height}")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (day,index,width)
+                if (width,height)==(1366,768) or (day==3 and index in (6,7) and width==1024):
+                    slide.screenshot(path=str(evidence/f"layout-d{day}-s{index+1}-{width}.png"))
+                if index+1<count:
+                    page.keyboard.press("ArrowRight")
+    # Verify print layout and actual PDF page count at the chosen 16:9 paper size.
+    import re
+    page.set_viewport_size({"width":1366,"height":768})
+    for day,count in counts:
+        page.goto(url+f"day{day}-presentation.html")
+        page.emulate_media(media="print")
+        expect(page.locator(".slide:visible")).to_have_count(count)
+        # Browser print media has the screen viewport in DOM; the CSS fixes
+        # the page size to 320 x 180 mm, so measure every slide here too.
+        for index in range(count):
+            verify_slide_layout(page,page.locator(".slide").nth(index),f"print day{day} slide{index+1}")
+        pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+        assert len(re.findall(rb"/Type\s*/Page\b",pdf))==count, (day,"PDF page count")
+        (evidence/f"day{day}-print.pdf").write_bytes(pdf)
+        page.emulate_media(media="screen")
+    print("PASS: all 33 slides at five viewport sizes; print layout and PDF page counts.")
+
+
 def main():
     evidence = Path("journey-evidence")
     evidence.mkdir(exist_ok=True)
@@ -148,6 +224,7 @@ def main():
                     page.emulate_media(media="print")
                     expect(page.locator(".slide:visible")).to_have_count(count)
                     page.emulate_media(media="screen")
+                verify_all_decks(page, url, evidence)
                 page.set_viewport_size({"width":390,"height":844})
                 for name in FILES:
                     if name.endswith(".html"):

@@ -4,7 +4,7 @@
 
 An international hands-on bootcamp for doctoral students, researchers, university teachers and instructors. Build your own verified academic tools for artificial intelligence (AI).
 
-**Status:** v1.0.0-rc.5 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
+**Status:** v1.0.0-rc.6 technical release candidate; pilot authorization NOT MADE. Revision MCP 3. All repository content and instruction are in English.
 
 - 6–8 participants; one instructor; individual projects.
 - Three 90-minute live BigBlueButton sessions (Day 1, Day 3, Day 5).

@@ -94,7 +94,7 @@ The reference server supports local stdio. The separate instructor hub exposes t
 
 **Transition:** Relate this to a compatible AI host.
 
-## Slide 07 — Connect MCP to an AI application
+## Slide 07 — Connect MCP to AI
 
 **Timing:** 2 min · minutes 25–27.
 
@@ -109,7 +109,7 @@ Describe the optional VS Code lab; the repo contains inert configuration example
 
 **Transition:** Use a prepared starter to begin personal work.
 
-## Slide 08 — Starter kits and AI-assisted development
+## Slide 08 — Starter kits and AI-assisted coding
 
 **Timing:** 3 min · minutes 27–30.
 

@@ -25,7 +25,7 @@ CP0 runs ordinary Python without installing MCP. The portal provides direct no-J
 ## S14 readiness
 get-ready.html and readiness-reply.txt are included in the public and offline portal. They do not collect or send data; participants reply privately. No actual readiness records are published. The meeting access check remains independent of offline learning access.
 
-## Release candidate v1.0.0-rc.5
+## Release candidate v1.0.0-rc.6
 See ../docs/instructor/s15.md for versioned backups and deferred acceptance gates. The public site contains participant learning materials only; the instructor kit and actual recorded evidence are separate artifacts. No live access is promised by the release version.
 
 ## Day 1 presentation
@@ -36,3 +36,6 @@ All five dayN-presentation.html pages reuse day1-presentation.css and day1-prese
 
 ## S16
 advanced.html provides the full parallel technical path (180 minutes total on each independent day including Essential 40 minutes; 35–45 acceptable). Day 2 personal CP2: two tools and private checkpoint. Day 4: continue the same Day 2 folder, add third tool and save private checkpoint; CP3/CP4 separate recovery references. vibe-coding.html provides case-specific prompts, also bundled in every technical archive. The public/offline pages have no external dependency; downloads require the hosted site. Essential progress stays unchanged.
+
+## rc.6 layout checks
+Typography scales with the actual slide container rather than the viewport; content can expand rather than overlap. The browser journey checks all 33 slides at 1920×1080, 1366×768, 1280×720, 1024×600 and 390×844, captures screenshots and verifies 16:9 PDF page count. Human BBB viewing remains a separate physical check.

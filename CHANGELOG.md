@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-rc.6 — Presentation layout correction
+- Size the shared deck typography from the actual slide width, measure the toolbar, prevent text from shrinking into adjacent content, and retain a readable mobile fallback. Simplify Day 3 slides 7 and 8 while keeping their teaching purpose.
+- Browser regression checks every slide at five viewport sizes, checks text and block containment, captures slide evidence and verifies PDF page counts and print layout. Preserve all 33 slides, 75 planned minutes, offline navigation and existing assessment. No physical acceptance gate changes.
+
 ## v1.0.0-rc.5 — Documentation consistency correction
 - Align invitations, Day 0/2/4 and final-submission drafts, instructor entry points, runbooks, speaker notes, readiness, assessment and starter guidance with the existing S16 sequence: Essential 40 minutes (35–45 acceptable), Advanced 180 minutes total including Essential, Day 2 two personal CP2 tools, Day 4 third tool in the same folder, private checkpoints on both days.
 - Clearly mark MCP 2 as archived and retain historical evidence without treating it as a current delivery schedule. Current S16 runbooks take priority. Correct older S10/S11 descriptions and add document consistency checks.
