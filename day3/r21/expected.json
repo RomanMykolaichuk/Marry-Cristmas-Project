@@ -1,0 +1,87 @@
+{
+  "case": "research",
+  "checkpoint": 2,
+  "checks": [
+    {
+      "name": "get_group_data",
+      "signature": "group: str",
+      "args": "group",
+      "schema": "GroupData",
+      "description": "Retrieve synthetic records with a gain in points for each pair.",
+      "valid": {
+        "group": "A"
+      },
+      "expected": {
+        "group": "A",
+        "count": 5,
+        "records": [
+          {
+            "id": 1,
+            "group": "A",
+            "pre_test": 45,
+            "post_test": 73,
+            "gain": 28
+          },
+          {
+            "id": 2,
+            "group": "A",
+            "pre_test": 52,
+            "post_test": 75,
+            "gain": 23
+          },
+          {
+            "id": 3,
+            "group": "A",
+            "pre_test": 48,
+            "post_test": 70,
+            "gain": 22
+          },
+          {
+            "id": 4,
+            "group": "A",
+            "pre_test": 60,
+            "post_test": 81,
+            "gain": 21
+          },
+          {
+            "id": 5,
+            "group": "A",
+            "pre_test": 55,
+            "post_test": 76,
+            "gain": 21
+          }
+        ]
+      },
+      "invalid": {
+        "group": "C"
+      }
+    },
+    {
+      "name": "calculate_learning_gain",
+      "signature": "group: str",
+      "args": "group",
+      "schema": "LearningGain",
+      "description": "Return the sum and mean of paired score gains in points.",
+      "valid": {
+        "group": "B"
+      },
+      "expected": {
+        "group": "B",
+        "mean_gain": 7.8,
+        "total_gain": 39
+      },
+      "invalid": {
+        "group": "C"
+      },
+      "additional_valid": {
+        "group": "A"
+      },
+      "additional_expected": {
+        "group": "A",
+        "count": 5,
+        "total_gain": 115,
+        "mean_gain": 23.0
+      }
+    }
+  ]
+}

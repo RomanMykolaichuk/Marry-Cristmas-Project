@@ -1,0 +1,13 @@
+{
+  "files.exclude": {
+    ".env": true,
+    "private": true,
+    ".venv": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "explorer.excludeGitIgnore": false,
+  "remote.portsAttributes": {
+    "8766": { "onAutoForward": "ignore" }
+  }
+}

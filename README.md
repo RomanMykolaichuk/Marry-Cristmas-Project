@@ -39,7 +39,7 @@ Use **Run checks** in the Local diagnostics panel for a real reference verificat
 
 ### Instructor demonstration
 
-**[Day 3 in two VS Code terminals](day3/README.md)**. Start the generated Research CP4 server with `python -m day3.server` and an independent agent with `python -m day3.agent ollama` from the activated project environment. The guide covers Groq, a direct check without a model, and the return to CP0 after showing the finished system.
+**[Day 3 · VS Code task menu](day3/README.md)**. Open the repository root in VS Code. Under **Terminal → Run Task…**, choose **D3 0 Setup** once, then **D3 1 Server**. Leave it running and choose **D3 2 Agent → Direct / A - B** for a real MCP comparison without a model. **D3 3 Lab** and **D3 4 Tools** cover the checkpoints and rehearsal checks. The guide includes the [live slides](https://romanmykolaichuk.github.io/Marry-Cristmas-Project/day3-live.html), optional Ollama and Groq routes, and the 60-minute demonstration. No separate download of the teaching kit is needed.
 
 Open http://127.0.0.1:8000/demo after local launch. See [S8 guide](docs/instructor/s8.md). Actual direct evidence can be captured without any model. Live model traces and rehearsal timing remain pending.
 

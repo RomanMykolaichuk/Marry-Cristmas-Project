@@ -1,0 +1,195 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "D3 0 Setup",
+      "type": "process",
+      "command": "python3.12",
+      "args": ["-m", "day3.menu", "setup"],
+      "windows": {
+        "command": "py",
+        "args": ["-3.12", "-m", "day3.menu", "setup"]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true,
+        "close": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "D3 1 Server",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "day3.server"],
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true,
+        "close": false,
+        "group": "day3-live"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "D3 2 Agent",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "day3.menu", "${input:agent}"],
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "OLLAMA_TIMEOUT_SECONDS": "20",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true,
+        "close": false,
+        "group": "day3-live"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "D3 3 Lab",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "day3.menu", "${input:lab}"],
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true,
+        "close": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "D3 4 Tools",
+      "type": "process",
+      "command": "python3.12",
+      "args": ["-m", "day3.menu", "${input:tools}"],
+      "windows": {
+        "command": "py",
+        "args": ["-3.12", "-m", "day3.menu", "${input:tools}"]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true,
+        "close": false
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "agent",
+      "type": "pickString",
+      "description": "Choose a single request. Groq cloud sends prompts and any tool results to Groq. Use synthetic data only.",
+      "options": [
+        { "label": "Direct / A - B", "value": "direct" },
+        { "label": "Ollama / No tools", "value": "o0" },
+        { "label": "Ollama / A - B", "value": "o3" },
+        { "label": "Ollama / B - A", "value": "o4" },
+        { "label": "Ollama / Records A", "value": "o1" },
+        { "label": "Ollama / Gain B", "value": "o2" },
+        { "label": "Groq cloud / No tools", "value": "g0" },
+        { "label": "Groq cloud / A - B", "value": "g3" },
+        { "label": "Groq cloud / B - A", "value": "g4" },
+        { "label": "Groq cloud / Records A", "value": "g1" },
+        { "label": "Groq cloud / Gain B", "value": "g2" }
+      ]
+    },
+    {
+      "id": "lab",
+      "type": "pickString",
+      "description": "Select a Research checkpoint and action",
+      "options": [
+        { "label": "CP0 / Calculate", "value": "cp0_calc" },
+        { "label": "CP0 / Test", "value": "cp0_test" },
+        { "label": "CP1 / List tools", "value": "cp1_list" },
+        { "label": "CP1 / Show calls", "value": "cp1_calls" },
+        { "label": "CP1 / Test", "value": "cp1_test" },
+        { "label": "CP2 / List tools", "value": "cp2_list" },
+        { "label": "CP2 / Calculate", "value": "cp2_calc" },
+        { "label": "CP2 / Test", "value": "cp2_test" },
+        { "label": "R21 / Test", "value": "r21_test" },
+        { "label": "CP3 / List tools", "value": "cp3_list" },
+        { "label": "CP3 / Show calls", "value": "cp3_calls" },
+        { "label": "CP3 / Test", "value": "cp3_test" },
+        { "label": "CP4 / List tools", "value": "cp4_list" },
+        { "label": "CP4 / Show calls", "value": "cp4_calls" },
+        { "label": "CP4 / Test", "value": "cp4_test" },
+        { "label": "Backup / Direct HTTP", "value": "direct" }
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "pickString",
+      "description": "Prepare or check the demonstration",
+      "options": [
+        { "label": "Check data", "value": "check" },
+        { "label": "Test agent", "value": "tests" },
+        { "label": "Ollama / Download llama3.2:3b", "value": "pull" },
+        { "label": "Ollama / Show model", "value": "show" },
+        { "label": "CP0 / Python only", "value": "plain" }
+      ]
+    }
+  ]
+}

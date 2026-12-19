@@ -5,7 +5,7 @@
 
 **S16 route briefing:** Days 2 and 4: Essential 40 minutes each (35–45 acceptable); Advanced 180 minutes total each, including Essential. Day 2: adapt two personal read-only tools from CP2 and save a private checkpoint (commit or reviewed ZIP). Day 4: continue the same Day 2 folder, add the third tool, test all three and save a private checkpoint. CP3/CP4 are separate recovery references; never overwrite the personal project.
 
-**VS Code route.** For the [two-terminal Research demonstration](../../../day3/README.md), use the first 60 minutes to show the finished CP4 interaction, rewind to CP0 and compare each checkpoint. Use minutes 60–75 for the Day 2 debrief and transport discussion, then rejoin the Day 4 briefing at minute 75. The browser route below remains available.
+**VS Code route.** For the [Research demonstration with the VS Code task menu](../../../day3/README.md), use the first 60 minutes to show the finished CP4 interaction, rewind to CP0 and compare each checkpoint. Use minutes 60–75 for the Day 2 debrief and transport discussion, then rejoin the Day 4 briefing at minute 75. The browser route below remains available.
 
 **Before sharing:** open the [technical presentation](../../../web/day3-presentation.html), [speaker notes](day3-speaker-notes.md) and relevant tabs; keep a timer and the worksheet handy. Share only the intended window. All numeric answers below are expected checks until observed. Use the [recovery card](../s13.md#recovery-decision-card). Optional technologies never block the Essential route.
 

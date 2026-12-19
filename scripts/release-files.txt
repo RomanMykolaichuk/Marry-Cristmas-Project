@@ -6,6 +6,8 @@
 .github/workflows/release.yml
 .gitignore
 .python-version
+.vscode/settings.json
+.vscode/tasks.json
 CHANGELOG.md
 README.md
 app/README.md
@@ -25,7 +27,16 @@ app/static/style.css
 day3/README.md
 day3/__init__.py
 day3/agent.py
+day3/lab.py
+day3/menu.py
+day3/r21/data/research_data.csv
+day3/r21/expected.json
+day3/r21/functions.py
+day3/r21/probe.py
+day3/r21/schemas.py
+day3/r21/server.py
 day3/server.py
+day3/show_calls.py
 docs/decisions.md
 docs/instructor/START-HERE.md
 docs/instructor/evidence/s1.md
@@ -140,6 +151,7 @@ starters/research/functions.py
 starters/research/schemas.py
 tests/test_day1_presentation.py
 tests/test_day3_agent.py
+tests/test_day3_menu.py
 tests/test_demo.py
 tests/test_demo_ui.cjs
 tests/test_diagnostics.py

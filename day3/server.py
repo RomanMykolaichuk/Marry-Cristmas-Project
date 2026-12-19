@@ -8,23 +8,20 @@ import socket
 import sys
 from tempfile import NamedTemporaryFile
 
-import uvicorn
-
 from day3 import HOST, LAB, PORT, TOKEN_FILE, URL
-from hub.server import create_app
-from scripts.package_starters import content
+from day3.lab import checkpoints
 
 
 def prepare_lab(root):
-    """Create missing examples once. Never overwrite a participant's edits."""
-    for stage in range(5):
-        for name, data in content("research", stage).items():
-            path = root / f"CP{stage}" / name
+    """Create missing examples. Preserve edits and refuse a modified live server."""
+    for folder, files in checkpoints():
+        for name, data in files.items():
+            path = root / folder / name
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.exists():
                 with path.open("xb") as stream:
                     stream.write(data)
-            elif stage == 4 and name.endswith(".py") and path.read_bytes() != data:
+            elif folder == "CP4" and name.endswith(".py") and path.read_bytes() != data:
                 raise ValueError(f"CP4/{name} differs from the starter. Move your CP4 folder "
                                  "aside and restart for a fresh reference.")
 
@@ -57,6 +54,9 @@ def load_cp4(folder):
 
 
 def main():
+    import uvicorn
+    from hub.server import create_app
+
     with socket.socket() as sock:
         try:
             sock.bind((HOST, PORT))
@@ -76,7 +76,7 @@ def main():
         try:
             print(f"Research Data Analyst | CP4 | {URL} | local only, 120 minutes", flush=True)
             print("Live data: build/day3/CP4/data/research_data.csv", flush=True)
-            print("Start the agent in terminal 2. Ctrl+C stops this server.", flush=True)
+            print("Start the agent with D3 2 Agent. Use Terminal > Terminate Task or Ctrl+C to stop.", flush=True)
             uvicorn.Server(config).run(sockets=[sock])
         finally:
             TOKEN_FILE.unlink(missing_ok=True)

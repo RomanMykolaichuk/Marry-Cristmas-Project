@@ -18,7 +18,7 @@ PROMPTS = {
     "3": QUESTION,
     "4": "Compare the mean learning gains in reverse order. Give B minus A in score points.",
 }
-RECOVERY = "Start python -m day3.server in terminal 1. Check port 8766 and the two-hour session."
+RECOVERY = "Choose D3 1 Server in Run Task or run python -m day3.server. Check port 8766 and the two-hour session."
 
 
 def client():
