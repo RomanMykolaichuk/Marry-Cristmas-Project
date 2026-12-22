@@ -12,13 +12,18 @@ from day3.lab import DATA
 CONFIG = json.loads((ROOT / ".vscode/tasks.json").read_text(encoding="utf-8"))
 
 
-def test_presenter_can_find_local_settings_without_exposing_private_directory():
+def test_presenter_can_show_example_and_lab_without_exposing_local_settings():
     settings = json.loads((ROOT / ".vscode/settings.json").read_text(encoding="utf-8"))
-    assert settings["files.exclude"][".env"] is False
+    excluded = settings["files.exclude"]
+    assert excluded[".env"] is True
+    assert excluded["private"] is True
+    # The generated CP folders live under build/, which Git ignores.
     assert settings["explorer.excludeGitIgnore"] is False
-    assert settings["files.exclude"]["private"] is True
+    for path in (".env.example", "build", "build/day3"):
+        assert not excluded.get(path), path
+    assert (ROOT / ".env.example").is_file()
     ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
-    assert ".env" in ignored and "private/" in ignored
+    assert {".env", "private/", "build/", "!.env.example"} <= set(ignored)
 
 
 def test_tasks_use_workspace_and_known_actions():

@@ -74,7 +74,7 @@ The remaining material supports troubleshooting and optional experiments outside
 
 ### Rehearse with real Ollama
 
-6. Before sharing, check the root `.env` in Explorer if it exists. It remains ignored by Git. On an older checkout, use **File → Open File…** and enter its path. No `.env` is required for the default local Day 3 model. Keep the real file closed during the session. Show only the example settings below.
+6. The default local Day 3 model needs no `.env`. VS Code Explorer hides the root `.env` and `private/` while keeping `.env.example` and the generated `build/day3` folders visible. To check local settings before screen sharing, choose **File → Open File…**, enter the path to the root `.env` and close it when finished. Git ignores `.env` and `private/`. During the session, show only the example settings below.
 
    ```dotenv
    OLLAMA_MODEL=llama3.2:3b

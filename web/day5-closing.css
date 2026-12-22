@@ -1,0 +1,90 @@
+/* Same controls as the daily decks. The illustrations leave space for live text. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #031722; color: #fff6dc; font: 16px/1.35 Georgia, "Times New Roman", serif; }
+[hidden] { display: none !important; }
+.toolbar, nav { display: flex; align-items: center; justify-content: center; gap: .65rem; }
+.toolbar { padding: .45rem 2vw; justify-content: space-between; background: #061e29; }
+.toolbar a, button { color: inherit; font: inherit; text-underline-offset: .25em; white-space: nowrap; }
+button { padding: .35rem .75rem; border: 1px solid #71868a; border-radius: .3rem; background: none; min-height: 40px; min-width: 40px; }
+button:enabled { cursor: pointer; }
+button:enabled:hover { background: #1f414c; }
+button:disabled { opacity: .45; }
+#next, #previous { font-size: 1.2rem; line-height: 1; }
+#slide-status { min-width: 2.5em; text-align: center; }
+:focus-visible { outline: 3px solid #ffcf71; outline-offset: 2px; }
+#deck { width: 100%; margin: auto; container-type: inline-size; }
+.presenting #deck { width: min(100%, (100dvh - var(--toolbar-height, 58px)) * 16 / 9); }
+.presenting { display: flex; flex-direction: column; min-height: 100dvh; }
+.slide {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  padding: 0 6.4%;
+  background-size: cover;
+  background-position: center;
+  font-size: 2.32cqw;
+  line-height: 1.32;
+}
+.slide + .slide { margin-top: 1rem; }
+.presenting .slide { margin: 0; }
+.night { background-color: #052432; background-image: url("day5-christmas.webp"); padding-bottom: 3%; }
+.paper { background-color: #ffefce; background-image: url("day5-letter.webp"); color: #122f34; }
+.night > div { width: 47cqw; }
+.paper > div { width: 59cqw; }
+p, blockquote, h1, h2 { margin: 0; text-wrap: pretty; }
+h1, h2 { font-weight: 400; line-height: 1.08; letter-spacing: -.035em; }
+h1 { font-size: 8.3cqw; line-height: .99; margin: 2.5cqw 0 3cqw; }
+h2 { font-size: 4.4cqw; }
+.course { font-size: 1.6cqw; text-transform: uppercase; letter-spacing: .115em; }
+.date { font-size: 2cqw; }
+.night em, .wish, .night h2 { color: #ffd58b; }
+.night h2 { font-size: 6.1cqw; }
+.night p:not(.course, .date) { margin-top: 2.6cqw; max-width: 43cqw; text-wrap: balance; }
+.wish { font-style: italic; }
+.context { margin-top: 1.2cqw; font-size: 2cqw; }
+blockquote { font-size: 3.15cqw; font-style: italic; line-height: 1.23; margin: 4.8cqw 0; max-width: 55cqw; color: #842f22; }
+#note ~ blockquote { font-size: 3.9cqw; line-height: 1.42; }
+.prompt { font-weight: bold; }
+table { margin: 3.2cqw 0; border-collapse: collapse; width: 91%; font-variant-numeric: tabular-nums; font-size: 2.8cqw; }
+td, th { text-align: right; padding: .55cqw .35cqw; }
+th:first-child { text-align: left; }
+th { font-weight: normal; }
+thead { font-size: 1.95cqw; border-bottom: 1px solid #736649; }
+tbody tr + tr { border-top: 1px solid #c8ab79; }
+strong { color: #862c1f; }
+@media screen and (max-width: 700px) {
+  .toolbar, nav { gap: .3rem; font-size: .9rem; flex-wrap: wrap; }
+  button { padding: .25rem .4rem; }
+  .toolbar { padding: .5rem 2vw; }
+}
+@media screen and (max-aspect-ratio: 1/1) {
+  .presenting #deck { width: 100%; }
+  .slide { aspect-ratio: auto; min-height: calc(100svh - var(--toolbar-height, 60px)); padding: 8% 7%; font-size: clamp(19px, 5.3cqw, 32px); }
+  .night { padding-bottom: min(81vw, 42svh);
+    background-image: linear-gradient(#052432, transparent 18%), url("day5-christmas.webp");
+    background-position: right bottom; background-size: 100% min(81vw, 42svh), auto min(81vw, 42svh); background-repeat: no-repeat; }
+  .paper { background-position: left center; background-size: auto 100%; }
+  .night > div, .paper > div, .night p:not(.course, .date), blockquote { width: 100%; max-width: none; }
+  h1 { font-size: 14cqw; margin: 5cqw 0; }
+  h2, .night h2 { font-size: 8cqw; }
+  .course { font-size: 3.6cqw; }
+  .date, .context { font-size: .93em; }
+  .night p:not(.course, .date), .context { margin-top: 1em; text-wrap: pretty; }
+  blockquote, #note ~ blockquote { font-size: 1.2em; margin: 1.6em 0; }
+  table { font-size: 1.1em; width: 100%; margin: 1.5em 0; }
+  thead { font-size: .83em; }
+  td, th { padding: .35em 0; }
+}
+@media screen and (min-aspect-ratio: 1/1) and (hover: hover) {
+  :fullscreen .toolbar { position: fixed; inset: 0 0 auto; z-index: 1; opacity: 0; }
+  :fullscreen .toolbar:hover, :fullscreen .toolbar:has(:focus-visible) { opacity: 1; }
+  :fullscreen .presenting #deck { width: min(100%, 177.7778dvh); }
+}
+@page { size: 320mm 180mm; margin: 0; }
+@media print {
+  body, body.presenting { display: block; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .toolbar { display: none; }
+  #deck, .presenting #deck { width: 320mm; margin: 0; }
+  .slide, .slide[hidden] { display: flex !important; height: 180mm; break-inside: avoid; }
+  .slide + .slide { margin: 0; break-before: page; }
+}

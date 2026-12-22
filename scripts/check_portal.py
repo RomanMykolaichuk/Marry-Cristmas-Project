@@ -97,6 +97,15 @@ def main():
     assert set(live.refs) == {"favicon.svg", "index.html#day3", "starter-lab.html#research", "missions.html#mission4"}
     assert "day3-live.html" in parser.refs
     assert {"day4-mcp.html", "day4-test.html"} <= set(parser.refs)
+    assert "day5-closing.html" in parser.refs
+    for name in ("missions.html", "day5-presentation.html"):
+        day5 = Portal()
+        day5.feed((WEB / name).read_text(encoding="utf-8"))
+        assert "day5-closing.html" in day5.refs, name
+    closing = Portal()
+    closing.feed((WEB / "day5-closing.html").read_text(encoding="utf-8"))
+    assert {"opening", "question", "answer", "note", "greeting"} <= set(closing.ids)
+    assert "index.html#day5" in closing.refs
     check_day4("mcp", 2, 2)
     check_day4("test", 12, 9)
     assert 'href="day3-live.html"' in (WEB / "missions.html").read_text(encoding="utf-8")

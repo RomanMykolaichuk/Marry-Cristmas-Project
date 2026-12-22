@@ -12,6 +12,7 @@ WEB = ROOT / "web"
 FILES = (
     "index.html", "missions.html", "cases.html", "playground.html", "demo-guide.html",
     "help.html", "fallback.html", "vscode-lab.html", "starter-lab.html", "get-ready.html", "readiness-reply.txt", "day1-presentation.html", "day2-presentation.html", "day3-live.html", "day3-presentation.html", "day4-presentation.html", "day5-presentation.html", "advanced.html", "vibe-coding.html", "advanced-checkpoint.txt", "day1-presentation.css", "day1-presentation.js",
+    "day5-closing.html", "day5-closing.css", "day5-christmas.webp", "day5-letter.webp",
     "day4-mcp.html", "day4-test.html", "day4-player.css", "day4-player.js",
     "day4-mcp-scorm12.zip", "day4-test-scorm12.zip",
     "config/copilot-remote.example.json", "config/copilot-loopback.example.json",

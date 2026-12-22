@@ -104,12 +104,14 @@ def verify_slide_layout(page, slide, label):
 
 
 def verify_all_decks(page, url, evidence):
-    """Exercise each of the 33 slides at desktop, compact and mobile sizes."""
-    counts = [(1,10),(2,4),(3,8),(4,5),(5,6)]
+    """Exercise the daily decks and the closing slides at desktop, compact and mobile sizes."""
+    decks = [(day, f"day{day}-presentation.html", count)
+             for day, count in [(1,10),(2,4),(3,8),(4,5),(5,6)]]
+    decks.append(("5-closing", "day5-closing.html", 5))
     for width,height in [(1920,1080),(1366,768),(1280,720),(1024,600),(390,844)]:
         page.set_viewport_size({"width":width,"height":height})
-        for day,count in counts:
-            page.goto(url+f"day{day}-presentation.html")
+        for day, path, count in decks:
+            page.goto(url + path)
             page.evaluate("document.fonts.ready")
             for index in range(count):
                 expect(page.locator("#slide-status")).to_have_text(f"{index+1} / {count}")
@@ -123,8 +125,8 @@ def verify_all_decks(page, url, evidence):
     # Verify print layout and actual PDF page count at the chosen 16:9 paper size.
     import re
     page.set_viewport_size({"width":1366,"height":768})
-    for day,count in counts:
-        page.goto(url+f"day{day}-presentation.html")
+    for day, path, count in decks:
+        page.goto(url + path)
         page.emulate_media(media="print")
         expect(page.locator(".slide:visible")).to_have_count(count)
         # Browser print media has the screen viewport in DOM; the CSS fixes
@@ -135,7 +137,26 @@ def verify_all_decks(page, url, evidence):
         assert len(re.findall(rb"/Type\s*/Page\b",pdf))==count, (day,"PDF page count")
         (evidence/f"day{day}-print.pdf").write_bytes(pdf)
         page.emulate_media(media="screen")
-    print("PASS: all 33 slides at five viewport sizes; print layout and PDF page counts.")
+    print("PASS: all 38 slides at five viewport sizes; print layout and PDF page counts.")
+
+
+def christmas_finale(page, base):
+    """Check the three launch points, the delayed answer and the return to Day 5."""
+    for start in ("index.html#day5", "missions.html#mission5", "day5-presentation.html"):
+        page.goto(base + start)
+        page.locator('a[href="day5-closing.html"]').click()
+        expect(page.locator("#opening")).to_be_visible()
+        page.keyboard.press("ArrowRight")
+        expect(page.locator("#question")).to_be_visible()
+        expect(page.locator("#answer")).to_be_hidden()
+        page.get_by_role("button", name="Next slide").click()
+        expect(page.locator("tbody")).to_contain_text("+20")
+        page.keyboard.press("ArrowRight")
+        expect(page.locator("#note")).to_be_visible()
+        page.keyboard.press("End")
+        expect(page.locator("#greeting")).to_be_visible()
+        page.locator('a[href="index.html#day5"]').click()
+        expect(page).to_have_url(base + "index.html#day5")
 
 
 def day4_course(page):
@@ -299,6 +320,7 @@ def main():
                     page.emulate_media(media="print")
                     expect(page.locator(".slide:visible")).to_have_count(count)
                     page.emulate_media(media="screen")
+                christmas_finale(page, url)
                 verify_all_decks(page, url, evidence)
                 page.set_viewport_size({"width":390,"height":844})
                 for name in FILES:
@@ -322,6 +344,7 @@ def main():
                 page.locator('#day4 a[href="day4-mcp.html"]').click()
                 day4_course(page)
                 day4_assessment(page, 0)
+                christmas_finale(page, offline.as_uri() + "/")
                 page.get_by_role("link", name="Start the first challenge").click()
                 challenge(page)
                 experiments(page)
@@ -350,6 +373,8 @@ def main():
                 expect(page.locator("noscript section")).to_have_count(12)
                 page.locator("noscript summary").click()
                 expect(page.locator("noscript details li")).to_have_count(12)
+                page.goto((offline/"day5-closing.html").as_uri())
+                expect(page.locator(".slide:visible")).to_have_count(5)
                 for day, count in [(1,10),(2,4),(3,8),(4,5),(5,6)]:
                     page.goto((offline/f"day{day}-presentation.html").as_uri())
                     expect(page.locator(".slide:visible")).to_have_count(count)

@@ -53,3 +53,11 @@ The course comes from the [English MCP example in ContentCreator Studio 1.3](htt
 The [course ZIP](day4-mcp-scorm12.zip) and [test ZIP](day4-test-scorm12.zip) are separate SCORM 1.2 imports. Configure the LMS to require a pass in both. Neither the offline portal archive nor the starter downloads are LMS packages.
 
 Run `python scripts/check_portal.py` for package and content checks, `python -m scripts.check_offline` for the offline pack and `python -m scripts.check_journey_browser` with Playwright Chromium for learner journeys.
+
+## Day 5 Christmas finale
+
+Open [the closing slides](day5-closing.html) in the last three minutes of Day 5.
+The five slides are separate from the six discussion slides. Use the arrow keys,
+Home, End, Fullscreen or Print / PDF. All slides remain readable without JavaScript.
+Both illustrations ship with the offline pack. The deck collects no responses.
+See [the three-minute script](../docs/instructor/rehearsal/day5.md#8790--christmas-finale).
